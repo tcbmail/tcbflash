@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111617">
+  <meta name="description" content="A single-screen kitchen arcade game. Walk the racks, drop the ingredients, and get the last burgers out before closing.">
+  <title>Last Order at the Chrome Diner</title>
+  <link rel="icon" href="assets/burger.webp" type="image/webp">
+  <link rel="stylesheet" href="diner.css">
+  <script src="sound.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="cabinet">
+    <header class="marquee">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <div><h1>Last Order <span>at the Chrome Diner</span></h1></div>
+      </div>
+      <div class="marquee-tools">
+        <span class="night"><i></i> Night service</span>
+        <button type="button" class="icon-button" id="mute" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 9c2 2 2 4 0 6m3-9c4 4 4 8 0 12"/><path class="cross" d="m16 9 5 6m0-6-5 6"/></svg>
+        </button>
+        <button type="button" class="icon-button" id="pause" aria-label="Pause game" title="Pause (Esc)" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="console" aria-label="Kitchen console">
+      <div class="dashboard">
+        <div class="shift">
+          <div class="panel-label" id="shiftNumber">Shift 01 / 03</div>
+          <div class="shift-name" id="shiftName">First Ticket</div>
+          <div class="shift-steps" id="shiftSteps" aria-hidden="true"><i></i><i></i><i></i></div>
+        </div>
+        <div class="pass" id="tickets" aria-label="Order tickets"></div>
+        <div class="pepper-meter">
+          <div class="panel-label"><span>Pepper</span><span id="pepperLabel">Ready</span></div>
+          <div class="gauge" role="progressbar" aria-label="Pepper recharge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="pepperGauge"><div id="pepperFill"></div></div>
+          <span class="rail-status" id="railIndicator"><i></i><span><span class="rail-prefix">Rail · </span><span id="railStatus">Home</span></span></span>
+        </div>
+      </div>
+
+      <div class="screen" id="screen">
+        <canvas id="stage" width="1200" height="520" tabindex="0" aria-label="Diner kitchen game. Left and right arrows walk, up and down climb, Space peppers, Escape pauses, and R restarts."></canvas>
+        <div class="overlay" id="overlay">
+          <div class="modal" id="modal" role="dialog" aria-labelledby="modalTitle">
+            <div class="modal-copy">
+              <div class="eyebrow" id="modalKicker">The kitchen is open</div>
+              <h2 id="modalTitle">Midnight<br>shift.</h2>
+              <p id="modalText">Walk across the ingredients to drop them. Build the burgers on the tickets.</p>
+              <div class="modal-actions"><button class="action" id="primary" type="button">Start shift</button><button class="secondary" id="restartPaused" type="button" hidden>Restart shift</button></div>
+            </div>
+            <img class="hero-burger" src="assets/burger.webp" alt="A double smash burger with glossy American cheese" width="470" height="420" fetchpriority="high">
+          </div>
+        </div>
+      </div>
+
+      <div class="controls" aria-label="Controls">
+        <div class="tip" id="tip" aria-live="polite">Walk across the whole bun to drop it.</div>
+        <div class="key-guide">
+          <span><kbd>←</kbd><kbd>→</kbd> Walk</span>
+          <span><kbd>↑</kbd><kbd>↓</kbd> Climb</span>
+          <span><kbd class="wide-key">Space</kbd> Pepper</span>
+          <span><kbd class="wide-key">Esc</kbd> Pause</span>
+          <span><kbd>R</kbd> Restart</span>
+        </div>
+      </div>
+    </section>
+    <div class="touch-controls" id="touchControls" aria-label="Touch controls">
+      <div id="dpad" class="dpad" role="group" aria-label="Hold or slide to move">
+        <button type="button" data-key="ArrowUp" aria-label="Climb up">↑</button>
+        <button type="button" data-key="ArrowLeft" aria-label="Walk left">←</button>
+        <button type="button" data-key="ArrowDown" aria-label="Climb down">↓</button>
+        <button type="button" data-key="ArrowRight" aria-label="Walk right">→</button>
+      </div>
+      <button type="button" class="touch-pepper" id="touchPepper">Pepper<span id="touchPepperStatus">Ready</span></button>
+    </div>
+  </main>
+</body>
+</html>

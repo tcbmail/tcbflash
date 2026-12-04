@@ -89,20 +89,33 @@ for (const [name, expectedHash] of Object.entries(integrity.images)) {
   const metadata = await sharp(file).metadata();
   assert(!metadata.exif && !metadata.xmp && !metadata.iptc, 'Private image metadata');
 }
+const dinerImages = ['base', 'burger', 'cart', 'cheese', 'cook', 'kitchen', 'patty', 'scrub', 'tomato', 'top'].map(name => `diner/assets/${name}.webp`);
+const dinerExpected = [...dinerImages, ...['index.html', 'diner.css', 'game.js', 'scene.js', 'sound.js'].map(file => `diner/${file}`)];
+const dinerFiles = [];
 const allFiles = await readdir(root, { recursive: true });
 for (const file of allFiles) {
   const absolute = path.join(root, file);
   if (!(await stat(absolute)).isFile()) continue;
   assert(!/\.(zip|md|map|env|log|png)$/i.test(file), 'Private/source artifact in build: ' + file);
   assert(!/START-HERE|NOTES|Reading-Edition|private-review|fireplace-review|river-review|IMG_\d/i.test(file));
-  if (/\.(jpe?g|webp)$/i.test(file)) assert(file.replaceAll('\\', '/') === 'social-card.jpg' || file.replaceAll('\\', '/').startsWith('assets/photos/'));
+  const relative = file.replaceAll('\\', '/');
+  if (relative.startsWith('diner/')) dinerFiles.push(relative);
+  if (/\.(jpe?g|webp)$/i.test(relative)) {
+    assert(relative === 'social-card.jpg' || relative.startsWith('assets/photos/') || dinerImages.includes(relative), 'Unexpected image in build: ' + relative);
+  }
+  if (dinerImages.includes(relative)) {
+    const metadata = await sharp(absolute).metadata();
+    assert.equal(metadata.format, 'webp', 'Invalid diner sprite: ' + relative);
+    assert(!metadata.exif && !metadata.xmp && !metadata.iptc, 'Private diner image metadata: ' + relative);
+  }
   if (file.endsWith('.css')) {
     const css = await readFile(absolute, 'utf8');
     for (const font of css.matchAll(/url\(([^)]+)\)/g)) assert((await stat(path.resolve(path.dirname(absolute), font[1].replace(/["']/g, '')))).isFile());
   }
 }
+assert.deepEqual(dinerFiles.sort(), dinerExpected.sort(), 'Unexpected or missing diner output');
 const social = await sharp(path.join(root, 'social-card.jpg')).metadata();
 assert.equal(social.width, 1200); assert.equal(social.height, 630);
 assert(pageHtml.get('/press/').includes('id="press-bio"'), 'Selectable short bio missing');
 assert(!(await readdir(path.join(root, 'press'))).some(file => file !== 'index.html'), 'Standalone press asset in build');
-console.log(JSON.stringify({ result: 'PASS', pages: pages.length, verbatimCopyBlocks: checkedBlocks, ordinaryLinkAndAssetPaths: checkedPaths, legacyBookmarks: Object.keys(legacyDestinations).length, unchangedSuppliedImages: images.length, unapprovedEditorialDrafts: true }));
+console.log(JSON.stringify({ result: 'PASS', pages: pages.length, verbatimCopyBlocks: checkedBlocks, ordinaryLinkAndAssetPaths: checkedPaths, legacyBookmarks: Object.keys(legacyDestinations).length, unchangedSuppliedImages: images.length, dinerFiles: dinerFiles.length, unapprovedEditorialDrafts: true }));
