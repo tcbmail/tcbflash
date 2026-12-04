@@ -14,7 +14,7 @@ const FOOD = {
   top: { label: 'Brioche lid', w: 149, h: 61, plateHeight: 52, stack: 41, color: '#ffbb65' },
 };
 const STOPS = ['Home', 'Pass'];
-const VILLAINS = { scrub: 'Evil Egg', cart: 'Pickle' };
+const VILLAINS = { scrub: 'Scott', cart: 'Pickle' };
 
 const SHIFTS = [
   {
@@ -56,13 +56,15 @@ const SHIFTS = [
 
 const byId = id => document.getElementById(id);
 const stage = byId('stage');
+const dpad = byId('dpad');
+const directionButtons = Array.from(dpad.querySelectorAll('button'));
 const keys = new Set();
-const touchDirections = new Map();
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 const prefersReducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sound = new DinerSound();
 const scene = new DinerScene(stage);
 let state;
+let touchDirection = null;
 let mode = 'intro';
 let previousTime = 0;
 let pepperPercent = -1;
@@ -76,7 +78,7 @@ function loadShift(index) {
     enemies.push({ kind: 'cart', x: cx, y: cy, waypoint: (shift.cart.start + 1) % shift.cart.route.length, direction: -1, rest: .7, stun: 0, nextSound: 0, active: false });
   }
   state = {
-    index, shift, time: 0, player: { x, y, direction: 1, ladder: null, climbLock: 0, stride: 0, move: 0, hit: 0, grace: 0 },
+    index, shift, time: 0, player: { x, y, direction: 1, ladder: null, ladderDirection: 0, climbLock: 0, stride: 0, move: 0, hit: 0, grace: 0 },
     orders: shift.orders.map((order, i) => ({ ...order, i, x: order.slots[0], filled: [], impact: 0, launch: 0 })),
     items: shift.stock.map(([kind, x, y, link], i) => ({ kind, i, x, row: y, y, link, phase: 'rack', marks: 0, time: 0, speed: 0 })),
     enemies, rail: 0, railPosition: 0, railGoal: null, pedalDown: false, pepper: 0, puffs: [], sparks: [],
@@ -209,7 +211,7 @@ function setMode(next) {
     return;
   }
   const views = {
-    intro: ['The kitchen is open', 'Midnight\nshift.', 'Walk the racks. Fill the tickets. Watch out for Evil Egg and Pickle.', 'Start shift'],
+    intro: ['The kitchen is open', 'Midnight\nshift.', 'Fill the tickets. Watch out for Scott the Evil Egg and Pickle.', 'Start shift'],
     paused: ['On break', 'Paused.', 'Your orders are right where you left them.', 'Resume'],
     clear: ['Order up!', 'Shift clear.', state.cleanCombo ? 'Both orders on one drop. That’s good service.' : 'The pass is clear. There’s another ticket coming in.', 'Next shift'],
     won: ['Closing time · All three shifts clear', 'Last order\nserved.', 'Five burgers out. The Chrome Diner is closed for the night.', 'Play again'],
@@ -264,48 +266,73 @@ window.addEventListener('keydown', event => {
   if (arrow) keys.add(code);
   if (code === 'Space' && !event.repeat) pepper();
 });
-function releaseKey(code) {
-  keys.delete(code);
-  if (code === 'ArrowUp' || code === 'ArrowDown') state.player.climbLock = 0;
-}
-
-const pressed = code => keys.has(code) || [...touchDirections.values()].includes(code);
+const climbKey = code => code === 'ArrowUp' || code === 'ArrowDown';
+const pressed = code => keys.has(code) || touchDirection?.code === code;
 
 function clearMovement() {
   keys.clear();
-  touchDirections.clear();
-  byId('dpad').querySelectorAll('[data-held]').forEach(button => button.removeAttribute('data-held'));
+  setTouchDirection(null);
 }
 
-window.addEventListener('keyup', event => releaseKey(event.code));
+window.addEventListener('keyup', event => {
+  keys.delete(event.code);
+  if (climbKey(event.code) && !pressed(event.code)) state.player.climbLock = 0;
+});
 window.addEventListener('blur', () => { clearMovement(); state.player.climbLock = 0; });
+window.addEventListener('pagehide', clearMovement);
 document.addEventListener('visibilitychange', () => { if (document.hidden && mode === 'playing') setMode('paused'); });
 
-const dpad = byId('dpad');
-function setTouchDirection(pointerId, button) {
-  const before = touchDirections.get(pointerId);
-  touchDirections.set(pointerId, button && dpad.contains(button) ? button.dataset.key : null);
-  if ((before === 'ArrowUp' || before === 'ArrowDown') && !pressed(before)) state.player.climbLock = 0;
-  for (const direction of dpad.querySelectorAll('button')) direction.toggleAttribute('data-held', pressed(direction.dataset.key));
+function setTouchDirection(next) {
+  const before = touchDirection;
+  touchDirection = next;
+  if (climbKey(before?.code) && !keys.has(before.code) && (before.pointerId !== next?.pointerId || before.code !== next?.code)) {
+    state.player.climbLock = 0;
+  }
+  for (const button of directionButtons) button.toggleAttribute('data-held', button.dataset.key === next?.code);
+}
+
+function directionAt(x, y) {
+  let direction = null;
+  let nearest = 16;
+  for (const button of directionButtons) {
+    const box = button.getBoundingClientRect();
+    const dx = Math.max(box.left - x, x - box.right, 0);
+    const dy = Math.max(box.top - y, y - box.bottom, 0);
+    const distance = Math.hypot(dx, dy);
+    if (distance < nearest) {
+      nearest = distance;
+      direction = button.dataset.key;
+    }
+  }
+  return direction;
 }
 
 dpad.addEventListener('pointerdown', event => {
+  if (mode !== 'playing' || event.button !== 0) return;
   event.preventDefault();
-  if (mode !== 'playing') return;
-  dpad.setPointerCapture(event.pointerId);
-  setTouchDirection(event.pointerId, event.target.closest('button'));
+  // The D-pad belongs to the latest thumb press. Pepper has its own pointer.
+  setTouchDirection({ pointerId: event.pointerId, code: directionAt(event.clientX, event.clientY) });
+  try {
+    dpad.setPointerCapture(event.pointerId);
+  } catch (error) {
+    if (error.name !== 'NotFoundError') throw error;
+  }
 });
-dpad.addEventListener('pointermove', event => {
-  if (!touchDirections.has(event.pointerId)) return;
-  setTouchDirection(event.pointerId, document.elementFromPoint(event.clientX, event.clientY)?.closest('button'));
+window.addEventListener('pointermove', event => {
+  if (touchDirection?.pointerId !== event.pointerId) return;
+  const code = directionAt(event.clientX, event.clientY);
+  if (code !== touchDirection.code) setTouchDirection({ pointerId: event.pointerId, code });
 });
-for (const eventName of ['lostpointercapture', 'pointerup', 'pointercancel']) {
-  dpad.addEventListener(eventName, event => {
-    if (!touchDirections.has(event.pointerId)) return;
-    setTouchDirection(event.pointerId, null);
-    touchDirections.delete(event.pointerId);
-  });
+
+function releaseTouchDirection(event) {
+  if (touchDirection?.pointerId === event.pointerId) setTouchDirection(null);
 }
+
+window.addEventListener('pointerup', releaseTouchDirection, true);
+window.addEventListener('pointercancel', releaseTouchDirection, true);
+dpad.addEventListener('lostpointercapture', event => {
+  if (event.target === dpad) releaseTouchDirection(event);
+});
 byId('touchPepper').addEventListener('pointerdown', event => {
   event.preventDefault();
   if (mode === 'playing') pepper();
@@ -322,6 +349,7 @@ function moveCook(dt) {
       [p.x, p.y] = state.shift.spawn;
       p.direction = 1;
       p.ladder = null;
+      p.ladderDirection = 0;
       p.climbLock = 0;
       p.grace = 2.1;
       p.move = 0;
@@ -336,17 +364,20 @@ function moveCook(dt) {
 
   if (p.ladder) {
     const [x, top, bottom] = p.ladder;
-    p.y = clamp(p.y + vertical * 172 * dt, top, bottom);
+    if (vertical) p.ladderDirection = vertical;
+    const climb = vertical || (horizontal ? p.ladderDirection : 0);
+    p.y = clamp(p.y + climb * 172 * dt, top, bottom);
     const nearEnd = p.y - top <= 24 ? top : bottom - p.y <= 24 ? bottom : null;
-    const steppingOff = horizontal && nearEnd !== null && platformAt(x + horizontal * 5, nearEnd);
+    const towardEnd = vertical < 0 ? top : bottom;
+    const steppingOff = horizontal && nearEnd !== null && (!vertical || nearEnd === towardEnd) && platformAt(x + horizontal * 5, nearEnd);
     if (steppingOff || p.y === top || p.y === bottom) {
       p.y = steppingOff ? nearEnd : p.y;
       p.ladder = null;
       p.climbLock = vertical;
       p.grace = Math.max(p.grace, .3);
     }
-    p.move = vertical;
-    if (vertical) p.stride += dt * 10;
+    p.move = p.ladder ? climb : horizontal;
+    if (climb) p.stride += dt * 10;
     return;
   }
 
@@ -359,6 +390,7 @@ function moveCook(dt) {
     near.sort((a, b) => Math.abs(a[0] - p.x) - Math.abs(b[0] - p.x));
     if (near.length) {
       p.ladder = near[0];
+      p.ladderDirection = vertical;
       p.x = p.ladder[0];
       p.y += vertical * 172 * dt;
       p.move = vertical;
@@ -549,7 +581,10 @@ function updateEnemies(dt) {
       enemy.active = true;
       enemy.nextSound = state.time + 1.35;
       sound.play(scrub ? 'scrub' : 'cart');
-      if (scrub && state.index === 0) setTip('Evil Egg is on the lower rack. Pepper in the direction you face.');
+      if (scrub && state.index === 0) {
+        callout('SCOTT THE EVIL EGG', '#ffc190', 2);
+        setTip('Scott the Evil Egg is on the lower rack. Pepper in the direction you face.');
+      }
     }
     enemy.stun = Math.max(0, enemy.stun - dt);
     if (enemy.stun > 0) continue;

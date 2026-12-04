@@ -352,6 +352,7 @@ class DinerScene {
     this.sprite(enemy.kind, 0, 0, w, h);
     c.restore();
     let marker = VILLAINS[enemy.kind].toUpperCase();
+    if (scrub && !this.compact && !enemy.stun) marker += ' · EVIL EGG';
     if (enemy.stun) {
       marker = this.compact ? 'STALLED' : `${marker} · STALLED`;
     } else if (enemy.rest) {
