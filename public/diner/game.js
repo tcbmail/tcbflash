@@ -6,6 +6,8 @@ const [TOP, MID, LOW, FLOOR] = [145, 250, 353, 468];
 const PLATE_Y = 438;
 const PEPPER_TIME = 2.35;
 const PEPPER_REACH = 146;
+const ENEMY_RETURN_TIME = .8;
+const ENEMY_REGEN_TIME = 3;
 const FOOD = {
   base: { label: 'Bottom bun', w: 151, h: 49, plateHeight: 29, stack: 20, color: '#f5b765' },
   patty: { label: 'Patty', w: 152, h: 44, plateHeight: 23, stack: 16, color: '#cc9167' },
@@ -23,7 +25,7 @@ const SHIFTS = [
     ladders: [[122, TOP, MID], [520, TOP, MID], [858, TOP, MID], [374, MID, LOW], [1051, MID, LOW], [113, LOW, FLOOR], [614, LOW, FLOOR], [1063, LOW, FLOOR]],
     orders: [{ name: 'Counter Classic', slots: [253, 253], recipe: ['base', 'patty', 'top'] }],
     stock: [['base', 253, LOW], ['patty', 253, MID], ['top', 253, TOP]],
-    scrub: { span: [420, 1047], row: LOW, start: 795, speed: 109, delay: 1.5 },
+    scrub: { span: [220, 1047], row: LOW, start: 795, speed: 109, delay: 1.5 },
     tip: 'Walk across the whole bun to drop it.',
   },
   {
@@ -516,6 +518,7 @@ function updateFood(dt) {
       item.speed += 2200 * dt;
       const nextY = item.y + item.speed * dt;
       const hit = landing(item);
+      hitEnemiesWithDrop(item, Math.min(nextY, hit.y));
       if (nextY < hit.y) { item.y = nextY; continue; }
       item.y = hit.y;
       if (hit.kind === 'rack') {
@@ -542,6 +545,39 @@ function updateFood(dt) {
   }
 }
 
+function hitEnemiesWithDrop(item, bottom) {
+  if (bottom <= item.y) return;
+  const reach = FOOD[item.kind].w / 2 + 18;
+  for (const enemy of state.enemies) {
+    if (!enemy.active || enemy.recovery || Math.abs(enemy.x - item.x) >= reach) continue;
+    if (item.y >= enemy.y - 8 || bottom < enemy.y - 67) continue;
+    enemy.recovery = { elapsed: 0, fromX: enemy.x, fromY: enemy.y };
+    enemy.stun = 0;
+    burst(enemy.x, enemy.y - 50, FOOD[item.kind].color, 22, 142);
+    callout(`${VILLAINS[enemy.kind].toUpperCase()} KNOCKED OUT`, '#ffd490', 1.4);
+    sound.play('knockout');
+  }
+}
+
+function regenerateEnemy(enemy, dt) {
+  const recovery = enemy.recovery;
+  recovery.elapsed += dt;
+  const progress = Math.min(1, recovery.elapsed / ENEMY_RETURN_TIME);
+  const slide = 1 - (1 - progress) ** 2;
+  const centerY = enemy.kind === 'scrub' ? state.shift.scrub.row : MID;
+  enemy.x = recovery.fromX + (WIDTH / 2 - recovery.fromX) * slide;
+  enemy.y = recovery.fromY + (centerY - recovery.fromY) * slide;
+  if (recovery.elapsed < ENEMY_RETURN_TIME + ENEMY_REGEN_TIME) return;
+  enemy.recovery = null;
+  enemy.wakeUntil = state.time + .55;
+  enemy.rest = 0;
+  enemy.direction = 1;
+  if (enemy.kind === 'cart') enemy.waypoint = 0;
+  enemy.nextSound = state.time + 1.15;
+  burst(enemy.x, enemy.y - 21, '#a5f2d9', 14, 104);
+  sound.play('regen');
+}
+
 function pepper() {
   const p = state.player;
   if (state.pepper > 0 || p.hit > 0) return;
@@ -560,7 +596,7 @@ function updatePepper(dt) {
     const reach = Math.min(PEPPER_REACH, 24 + puff.time * 690);
     for (const enemy of state.enemies) {
       const distance = (enemy.x - puff.x) * puff.direction;
-      if (!enemy.active || puff.hit.has(enemy) || distance < -5 || distance > reach || Math.abs(enemy.y - (puff.y + 29)) > 33) continue;
+      if (!enemy.active || enemy.recovery || puff.hit.has(enemy) || distance < -5 || distance > reach || Math.abs(enemy.y - (puff.y + 29)) > 33) continue;
       puff.hit.add(enemy);
       enemy.stun = 2.65;
       burst(enemy.x, enemy.y - 28, '#f8dc9c', 13, 96);
@@ -585,8 +621,12 @@ function updateEnemies(dt) {
       sound.play(scrub ? 'scrub' : 'cart');
       if (scrub && state.index === 0) {
         callout('SCOTT THE EVIL EGG', '#ffc190', 2);
-        setTip('Scott the Evil Egg is on the lower rack. Pepper in the direction you face.');
+        setTip('Drop food on Scott the Evil Egg to knock him out, or stall him with Pepper.');
       }
+    }
+    if (enemy.recovery) {
+      regenerateEnemy(enemy, dt);
+      continue;
     }
     enemy.stun = Math.max(0, enemy.stun - dt);
     if (enemy.stun > 0) continue;
@@ -622,7 +662,7 @@ function updateEnemies(dt) {
       enemy.nextSound = state.time + (scrub ? 1.8 : 2.6);
       sound.play(scrub ? 'motor' : 'rattle');
     }
-    if (state.clearIn === null && !p.ladder && p.grace === 0 && p.hit === 0 && Math.abs(p.x - enemy.x) < 30 && Math.abs(p.y - enemy.y) < 19) {
+    if (state.clearIn === null && state.time >= (enemy.wakeUntil ?? 0) && !p.ladder && p.grace === 0 && p.hit === 0 && Math.abs(p.x - enemy.x) < 30 && Math.abs(p.y - enemy.y) < 19) {
       p.hit = .62;
       burst(p.x, p.y - 26, '#ffc58b', 16, 110);
       callout('BACK ON YOUR FEET', '#ffd1a1', 1.3);

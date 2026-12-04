@@ -345,6 +345,11 @@ class DinerScene {
     const w = 78;
     const h = scrub ? 84 : 88;
     c.save(); c.translate(enemy.x, y);
+    if (enemy.recovery) {
+      this.drawRecoveringEnemy(enemy, w, h);
+      c.restore();
+      return;
+    }
     if (!prefersReducedMotion && !enemy.stun && !enemy.rest) c.translate(0, Math.sin(state.time * 23) * .8);
     c.fillStyle = '#090e0c81'; ellipse(c, 0, 0, w * .58, 6); c.fill();
     c.scale(enemy.direction, 1);
@@ -362,6 +367,29 @@ class DinerScene {
     }
     const ink = enemy.stun ? '#ffe4a6' : scrub ? '#ffc190' : '#b7f492';
     tag(c, marker, enemy.x, y - h - 7, '#172622f2', ink, this.compact ? 15 : 11);
+  }
+
+  drawRecoveringEnemy(enemy, w, h) {
+    const c = this.ctx;
+    const elapsed = enemy.recovery.elapsed;
+    const transit = elapsed < ENEMY_RETURN_TIME;
+    const count = Math.max(1, Math.ceil(ENEMY_RETURN_TIME + ENEMY_REGEN_TIME - elapsed));
+    const name = VILLAINS[enemy.kind].toUpperCase();
+    c.save();
+    if (!transit) {
+      c.strokeStyle = '#a5f2d9af';
+      c.lineWidth = 2;
+      ellipse(c, 0, 1, w * .64, 8); c.stroke();
+    } else if (!prefersReducedMotion) {
+      const arc = Math.sin(elapsed / ENEMY_RETURN_TIME * Math.PI);
+      c.translate(0, -20 * arc);
+      c.rotate(.19 * arc);
+    }
+    c.globalAlpha = transit ? .66 : .37;
+    c.scale(enemy.direction, 1);
+    this.sprite(enemy.kind, 0, 0, w, h);
+    c.restore();
+    tag(c, transit ? `${name} · KO` : `${name} · REGEN ${count}`, 0, -h - 10, '#172622f2', transit ? '#ffcf8c' : '#a5f2d9', this.compact ? 15 : 11);
   }
 
   drawEffects(state) {
