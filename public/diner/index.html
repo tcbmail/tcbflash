@@ -21,7 +21,7 @@
         <div><h1>Last Order <span>at the Chrome Diner</span></h1></div>
       </div>
       <div class="marquee-tools">
-        <span class="night"><i></i> Night service</span>
+        <div class="scoreboard"><span>Score</span><output id="score" aria-label="Score">0</output></div>
         <button type="button" class="icon-button" id="mute" aria-label="Mute sound" aria-pressed="false" title="Mute sound">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="waves" d="M16 9c2 2 2 4 0 6m3-9c4 4 4 8 0 12"/><path class="cross" d="m16 9 5 6m0-6-5 6"/></svg>
         </button>
@@ -34,14 +34,14 @@
     <section class="console" aria-label="Kitchen console">
       <div class="dashboard">
         <div class="shift">
-          <div class="panel-label" id="shiftNumber">Shift 01 / 03</div>
+          <div class="panel-label" id="shiftNumber">Shift 01 / 06</div>
           <div class="shift-name" id="shiftName">First Ticket</div>
-          <div class="shift-steps" id="shiftSteps" aria-hidden="true"><i></i><i></i><i></i></div>
+          <div class="shift-steps" id="shiftSteps" aria-hidden="true"></div>
         </div>
         <div class="pass" id="tickets" aria-label="Order tickets"></div>
         <div class="pepper-meter">
-          <div class="panel-label"><span>Pepper</span><span id="pepperLabel">Ready</span></div>
-          <div class="gauge" role="progressbar" aria-label="Pepper recharge" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="pepperGauge"><div id="pepperFill"></div></div>
+          <div class="panel-label"><span>Pepper</span><span id="pepperLabel">6 left</span></div>
+          <div class="gauge" role="progressbar" aria-label="Next pepper shot readiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="pepperGauge"><div id="pepperFill"></div></div>
           <span class="rail-status" id="railIndicator"><i></i><span><span class="rail-prefix">Rail · </span><span id="railStatus">Home</span></span></span>
         </div>
       </div>
@@ -79,7 +79,7 @@
         <button type="button" data-key="ArrowDown" aria-label="Climb down"><span class="dpad-arrow" aria-hidden="true"></span></button>
         <button type="button" data-key="ArrowRight" aria-label="Walk right"><span class="dpad-arrow" aria-hidden="true"></span></button>
       </div>
-      <button type="button" class="touch-pepper" id="touchPepper">Pepper<span id="touchPepperStatus">Ready</span></button>
+      <button type="button" class="touch-pepper" id="touchPepper" aria-label="Pepper" aria-describedby="touchPepperStatus">Pepper<span id="touchPepperStatus">6 left</span></button>
     </div>
   </main>
 </body>

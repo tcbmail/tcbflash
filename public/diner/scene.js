@@ -8,7 +8,7 @@ class DinerScene {
     this.back.width = 1200;
     this.back.height = 520;
     this.images = {};
-    for (const name of ['kitchen', 'base', 'patty', 'tomato', 'cheese', 'top', 'cook', 'scrub', 'cart']) {
+    for (const name of ['kitchen', 'base', 'patty', 'tomato', 'cheese', 'top', 'cook', 'scrub', 'cart', 'ketchup', 'mustard', 'mayo']) {
       const image = new Image();
       image.addEventListener('load', () => { this.backShift = null; });
       image.src = `assets/${name}.webp`;
@@ -43,6 +43,7 @@ class DinerScene {
     for (const item of state.items) this.drawPath(state, item);
     this.drawRail(state);
     for (const item of state.items) this.drawStock(state, item);
+    for (const bonus of state.bonuses) this.drawBonus(state, bonus);
     for (const enemy of state.enemies) this.drawEnemy(state, enemy);
     this.drawCook(state);
     this.drawEffects(state);
@@ -317,6 +318,22 @@ class DinerScene {
     if (img.naturalWidth) this.ctx.drawImage(img, x - w / 2, y - h, w, h);
   }
 
+  drawBonus(state, bonus) {
+    if (bonus.collected) return;
+    const c = this.ctx;
+    const { w, h, color, label, points } = CONDIMENTS[bonus.kind];
+    const bob = prefersReducedMotion ? 0 : 2.4 * Math.sin(state.time * 4 + bonus.x);
+    const y = bonus.y - 4 + bob;
+    c.fillStyle = '#111b17ac';
+    ellipse(c, bonus.x, bonus.y, w * .74, 4); c.fill();
+    c.save();
+    c.shadowColor = color;
+    c.shadowBlur = 6;
+    this.sprite(bonus.kind, bonus.x, y, w, h);
+    c.restore();
+    tag(c, this.compact ? `+${points}` : `${label.toUpperCase()} +${points}`, bonus.x, y - h - 9, '#1d2620ed', color, this.compact ? 16 : 11);
+  }
+
   drawCook(state) {
     const c = this.ctx;
     const p = state.player;
@@ -360,12 +377,14 @@ class DinerScene {
     if (scrub && !this.compact && !enemy.stun) marker += ' · EVIL EGG';
     if (enemy.stun) {
       marker = this.compact ? 'STALLED' : `${marker} · STALLED`;
+    } else if (enemy.chasing) {
+      marker = `${VILLAINS[enemy.kind].toUpperCase()} · CHASE ${enemy.direction > 0 ? '›' : '‹'}`;
     } else if (enemy.rest) {
       const next = scrub ? null : state.shift.cart.route[enemy.waypoint];
       const glyph = next && next[1] !== enemy.y ? (next[1] < enemy.y ? '↑' : '↓') : enemy.direction > 0 ? '›' : '‹';
       marker += ` ${glyph}`;
     }
-    const ink = enemy.stun ? '#ffe4a6' : scrub ? '#ffc190' : '#b7f492';
+    const ink = enemy.stun ? '#ffe4a6' : enemy.chasing ? '#ff987a' : scrub ? '#ffc190' : '#b7f492';
     tag(c, marker, enemy.x, y - h - 7, '#172622f2', ink, this.compact ? 15 : 11);
   }
 

@@ -6,8 +6,11 @@ const [TOP, MID, LOW, FLOOR] = [145, 250, 353, 468];
 const PLATE_Y = 438;
 const PEPPER_TIME = 2.35;
 const PEPPER_REACH = 146;
+const PEPPER_SHOTS = 6;
 const ENEMY_RETURN_TIME = .8;
 const ENEMY_REGEN_TIME = 3;
+const POINTS = { burger: 1000, knockout: 250, double: 750 };
+const formatScore = new Intl.NumberFormat('en-US');
 const FOOD = {
   base: { label: 'Bottom bun', w: 151, h: 49, plateHeight: 29, stack: 20, color: '#f5b765' },
   patty: { label: 'Patty', w: 152, h: 44, plateHeight: 23, stack: 16, color: '#cc9167' },
@@ -17,6 +20,11 @@ const FOOD = {
 };
 const STOPS = ['Home', 'Pass'];
 const VILLAINS = { scrub: 'Scott', cart: 'Pickle' };
+const CONDIMENTS = {
+  ketchup: { label: 'Ketchup', points: 100, w: 24, h: 40, color: '#ff9a8a' },
+  mustard: { label: 'Mustard', points: 150, w: 24, h: 40, color: '#ffe38b' },
+  mayo: { label: 'Mayo', points: 200, w: 32, h: 32, color: '#aff0e2' },
+};
 
 const SHIFTS = [
   {
@@ -25,6 +33,7 @@ const SHIFTS = [
     ladders: [[122, TOP, MID], [520, TOP, MID], [858, TOP, MID], [374, MID, LOW], [1051, MID, LOW], [113, LOW, FLOOR], [614, LOW, FLOOR], [1063, LOW, FLOOR]],
     orders: [{ name: 'Counter Classic', slots: [253, 253], recipe: ['base', 'patty', 'top'] }],
     stock: [['base', 253, LOW], ['patty', 253, MID], ['top', 253, TOP]],
+    bonuses: [['ketchup', 460, MID]],
     scrub: { span: [220, 1047], row: LOW, start: 795, speed: 109, delay: 1.5 },
     tip: 'Walk across the whole bun to drop it.',
   },
@@ -37,12 +46,13 @@ const SHIFTS = [
       { name: 'Red Stack', slots: [747, 879], recipe: ['base', 'patty', 'tomato', 'top'] },
     ],
     stock: [['base', 279, LOW], ['base', 747, LOW], ['patty', 279, MID], ['patty', 747, MID], ['cheese', 411, MID], ['tomato', 879, MID], ['top', 411, TOP, 'lids'], ['top', 879, TOP, 'lids']],
+    bonuses: [['mustard', 960, FLOOR]],
     scrub: { span: [408, 699], row: LOW, start: 659, speed: 105, delay: 2.8 },
     cart: { start: 4, speed: 117, delay: 5, route: [[1043, MID], [715, MID], [1043, MID], [1043, TOP], [794, TOP], [1043, TOP]] },
     tip: 'Start both burgers at Home. The brass pedal moves them to Pass.',
   },
   {
-    name: 'Last Call', spawn: [96, LOW], pedal: 594,
+    name: 'Late Seating', spawn: [96, LOW], pedal: 594,
     decks: [[103, 532, TOP], [680, 1126, TOP], [59, 1141, MID], [57, 519, LOW], [674, 1150, LOW], [45, 1155, FLOOR]],
     ladders: [[141, TOP, MID], [498, TOP, MID], [725, TOP, MID], [1051, TOP, MID], [116, MID, LOW], [476, MID, LOW], [690, MID, LOW], [1051, MID, LOW], [120, LOW, FLOOR], [481, LOW, FLOOR], [710, LOW, FLOOR], [1085, LOW, FLOOR]],
     orders: [
@@ -50,9 +60,52 @@ const SHIFTS = [
       { name: 'Night Special', slots: [765, 921], recipe: ['base', 'cheese', 'patty', 'tomato', 'top'] },
     ],
     stock: [['base', 267, LOW], ['base', 765, LOW], ['patty', 267, MID], ['tomato', 423, LOW], ['cheese', 423, MID], ['cheese', 921, LOW], ['patty', 921, MID], ['tomato', 765, MID], ['top', 423, TOP, 'lids'], ['top', 921, TOP, 'lids']],
+    bonuses: [['mayo', 1031, TOP]],
     scrub: { span: [349, 845], row: FLOOR, start: 752, speed: 123, delay: 2.5 },
     cart: { start: 3, speed: 125, delay: 4, route: [[1051, MID], [541, MID], [1051, MID], [1051, TOP], [765, TOP], [1051, TOP]] },
     tip: 'Read both tickets. Dropping onto an aligned ingredient knocks it loose.',
+  },
+  {
+    name: 'Midnight Rush', spawn: [103, LOW], pedal: 573, pursuit: { range: 190, speed: 150, reaction: .44 },
+    decks: [[89, 555, TOP], [691, 1115, TOP], [68, 1134, MID], [62, 1140, LOW], [45, 1155, FLOOR]],
+    ladders: [[153, TOP, MID], [518, TOP, MID], [726, TOP, MID], [1057, TOP, MID], [123, MID, LOW], [580, MID, LOW], [1057, MID, LOW], [109, LOW, FLOOR], [549, LOW, FLOOR], [1090, LOW, FLOOR]],
+    orders: [
+      { name: 'Rush Melt', slots: [288, 433], recipe: ['base', 'patty', 'tomato', 'top'] },
+      { name: 'House Special', slots: [756, 901], recipe: ['base', 'cheese', 'patty', 'top'] },
+    ],
+    stock: [['base', 288, LOW], ['base', 756, LOW], ['patty', 288, MID], ['cheese', 756, MID], ['tomato', 433, MID], ['patty', 901, LOW], ['top', 433, TOP, 'lids'], ['top', 901, TOP, 'lids']],
+    bonuses: [['ketchup', 169, LOW], ['mustard', 983, MID]],
+    scrub: { span: [375, 960], row: LOW, start: 865, speed: 123, delay: 3.3 },
+    cart: { start: 4, speed: 126, delay: 4.3, route: [[1057, MID], [668, MID], [1057, MID], [1057, TOP], [783, TOP], [1057, TOP]] },
+    tip: 'Watch for the chase labels. Use the upper racks to get away from Scott.',
+  },
+  {
+    name: 'Split Ticket', spawn: [99, LOW], pedal: 587, pursuit: { range: 270, speed: 170, reaction: .28 },
+    decks: [[82, 523, TOP], [705, 1138, TOP], [58, 1142, MID], [57, 527, LOW], [660, 1150, LOW], [45, 1155, FLOOR]],
+    ladders: [[150, TOP, MID], [490, TOP, MID], [752, TOP, MID], [1059, TOP, MID], [112, MID, LOW], [494, MID, LOW], [684, MID, LOW], [1059, MID, LOW], [116, LOW, FLOOR], [497, LOW, FLOOR], [688, LOW, FLOOR], [1065, LOW, FLOOR]],
+    orders: [
+      { name: 'Switchback', slots: [243, 427], recipe: ['base', 'cheese', 'patty', 'top'] },
+      { name: 'Turnaround', slots: [747, 931], recipe: ['base', 'patty', 'tomato', 'top'] },
+    ],
+    stock: [['base', 243, LOW], ['base', 747, LOW], ['cheese', 427, LOW], ['patty', 931, MID], ['patty', 243, MID], ['tomato', 747, MID], ['top', 427, TOP, 'lids'], ['top', 931, TOP, 'lids']],
+    bonuses: [['mustard', 153, MID], ['mayo', 991, LOW]],
+    scrub: { span: [332, 885], row: FLOOR, start: 815, speed: 132, delay: 2.6 },
+    cart: { start: 3, speed: 133, delay: 4, route: [[1059, MID], [493, MID], [1059, MID], [1059, TOP], [786, TOP], [1059, TOP]] },
+    tip: 'Build at Home, switch to Pass, then bring the plates back for the second fillings.',
+  },
+  {
+    name: 'Last Call', spawn: [107, LOW], pedal: 606, pursuit: { range: 360, speed: 190, reaction: .15 },
+    decks: [[102, 1123, TOP], [61, 1141, MID], [57, 541, LOW], [664, 1150, LOW], [45, 1155, FLOOR]],
+    ladders: [[149, TOP, MID], [533, TOP, MID], [711, TOP, MID], [1073, TOP, MID], [121, MID, LOW], [522, MID, LOW], [683, MID, LOW], [1073, MID, LOW], [118, LOW, FLOOR], [516, LOW, FLOOR], [691, LOW, FLOOR], [1084, LOW, FLOOR]],
+    orders: [
+      { name: 'Midnight Stack', slots: [277, 448], recipe: ['base', 'patty', 'tomato', 'cheese', 'top'] },
+      { name: 'Closing Special', slots: [763, 934], recipe: ['base', 'tomato', 'cheese', 'patty', 'top'] },
+    ],
+    stock: [['base', 277, LOW], ['base', 763, LOW], ['patty', 277, MID], ['tomato', 763, MID], ['tomato', 448, LOW], ['cheese', 448, MID], ['cheese', 934, LOW], ['patty', 934, MID], ['top', 448, TOP, 'lids'], ['top', 934, TOP, 'lids']],
+    bonuses: [['ketchup', 581, TOP], ['mustard', 324, FLOOR], ['mayo', 644, MID]],
+    scrub: { span: [290, 935], row: FLOOR, start: 801, speed: 140, delay: 2.1 },
+    cart: { start: 3, speed: 140, delay: 3.7, route: [[1073, MID], [502, MID], [1073, MID], [1073, TOP], [623, TOP], [1073, TOP]] },
+    tip: 'Time a drop to clear a lane. Two fillings can fall together when they share a rack column.',
   },
 ];
 
@@ -69,9 +122,9 @@ let state;
 let touchDirection = null;
 let mode = 'intro';
 let previousTime = 0;
-let pepperPercent = -1;
+let pepperHud = '';
 
-function loadShift(index) {
+function loadShift(index, startingScore = 0) {
   const shift = SHIFTS[index];
   const [x, y] = shift.spawn;
   const enemies = [{ kind: 'scrub', x: shift.scrub.start, y: shift.scrub.row, direction: -1, rest: 0, stun: 0, nextSound: 0, active: false }];
@@ -80,18 +133,31 @@ function loadShift(index) {
     enemies.push({ kind: 'cart', x: cx, y: cy, waypoint: (shift.cart.start + 1) % shift.cart.route.length, direction: -1, rest: .7, stun: 0, nextSound: 0, active: false });
   }
   state = {
-    index, shift, time: 0, player: { x, y, direction: 1, ladder: null, ladderDirection: 0, climbLock: 0, stride: 0, move: 0, hit: 0, grace: 0 },
+    index, shift, time: 0, score: startingScore, startingScore, player: { x, y, direction: 1, ladder: null, ladderDirection: 0, climbLock: 0, stride: 0, move: 0, hit: 0, grace: 0 },
     orders: shift.orders.map((order, i) => ({ ...order, i, x: order.slots[0], filled: [], impact: 0, launch: 0 })),
     items: shift.stock.map(([kind, x, y, link], i) => ({ kind, i, x, row: y, y, link, phase: 'rack', marks: 0, time: 0, speed: 0 })),
-    enemies, rail: 0, railPosition: 0, railGoal: null, pedalDown: false, pepper: 0, puffs: [], sparks: [],
+    bonuses: shift.bonuses.map(([kind, x, y]) => ({ kind, x, y, collected: false })),
+    enemies, rail: 0, railPosition: 0, railGoal: null, pedalDown: false, pepper: 0, pepperShots: PEPPER_SHOTS, puffs: [], sparks: [],
     lastStep: 0, lastRelease: 0, firstLanding: null, cleanCombo: false, clearIn: null, flash: null,
   };
-  byId('shiftNumber').textContent = `Shift 0${index + 1} / 03`;
+  byId('shiftNumber').textContent = `Shift ${String(index + 1).padStart(2, '0')} / ${String(SHIFTS.length).padStart(2, '0')}`;
   byId('shiftName').textContent = shift.name;
-  Array.from(byId('shiftSteps').children).forEach((step, i) => { step.className = i < index ? 'finished' : i === index ? 'current' : ''; });
+  byId('shiftSteps').replaceChildren(...SHIFTS.map((_, i) => {
+    const step = document.createElement('i');
+    step.className = i < index ? 'finished' : i === index ? 'current' : '';
+    return step;
+  }));
+  showScore();
   buildTickets();
   updateGuidance();
   updateMeter();
+}
+
+function showScore() { byId('score').textContent = formatScore.format(state.score); }
+
+function award(points) {
+  state.score += points;
+  showScore();
 }
 
 function buildTickets() {
@@ -187,13 +253,17 @@ function updateGuidance() {
 function callout(text, color = '#fff0d7', time = 1.7) { state.flash = { text, color, time }; }
 
 function updateMeter() {
-  const percent = Math.round((1 - state.pepper / PEPPER_TIME) * 100);
-  if (pepperPercent === percent) return;
-  pepperPercent = percent;
+  const remaining = state.pepperShots;
+  const percent = remaining ? Math.round((1 - state.pepper / PEPPER_TIME) * 100) : 0;
+  const display = `${remaining}:${percent}`;
+  if (pepperHud === display) return;
+  pepperHud = display;
+  const label = remaining ? `${remaining} left` : 'Empty';
   byId('pepperFill').style.transform = `scaleX(${percent / 100})`;
   byId('pepperGauge').setAttribute('aria-valuenow', percent);
-  byId('pepperLabel').textContent = percent === 100 ? 'Ready' : 'Recharging';
-  byId('touchPepperStatus').textContent = percent === 100 ? 'Ready' : 'Recharging';
+  byId('pepperLabel').textContent = label;
+  byId('pepperLabel').classList.toggle('empty', remaining === 0);
+  byId('touchPepperStatus').textContent = label;
   byId('touchPepper').style.setProperty('--charge', `${percent}%`);
 }
 
@@ -216,7 +286,7 @@ function setMode(next) {
     intro: ['The kitchen is open', 'Midnight\nshift.', 'Fill the tickets. Watch out for Scott the Evil Egg and Pickle.', 'Start shift'],
     paused: ['On break', 'Paused.', 'Your orders are right where you left them.', 'Resume'],
     clear: ['Order up!', 'Shift clear.', state.cleanCombo ? 'Both orders on one drop. That’s good service.' : 'The pass is clear. There’s another ticket coming in.', 'Next shift'],
-    won: ['Closing time · All three shifts clear', 'Last order\nserved.', 'Five burgers out. The Chrome Diner is closed for the night.', 'Play again'],
+    won: ['Closing time · All shifts clear', 'Last order\nserved.', `Final score ${formatScore.format(state.score)}. The Chrome Diner is closed for the night.`, 'Play again'],
   };
   const [kicker, title, description, action] = views[next];
   const small = next === 'paused' || next === 'clear';
@@ -230,11 +300,13 @@ function setMode(next) {
   if (next !== 'intro') byId('primary').focus({ preventScroll: true });
 }
 
-function startShift(index) {
-  loadShift(index);
+function startShift(index, score = 0) {
+  loadShift(index, score);
   setMode('playing');
   sound.play('start');
 }
+
+function restartShift() { startShift(state.index, state.startingScore); }
 
 function togglePause() {
   if (mode === 'playing') setMode('paused');
@@ -244,10 +316,10 @@ function togglePause() {
 byId('primary').addEventListener('click', () => {
   sound.wake();
   if (mode === 'intro' || mode === 'won') startShift(0);
-  else if (mode === 'clear') startShift(state.index + 1);
+  else if (mode === 'clear') startShift(state.index + 1, state.score);
   else if (mode === 'paused') setMode('playing');
 });
-byId('restartPaused').addEventListener('click', () => startShift(state.index));
+byId('restartPaused').addEventListener('click', restartShift);
 byId('pause').addEventListener('click', togglePause);
 byId('mute').addEventListener('click', () => {
   sound.muted = !sound.muted;
@@ -263,7 +335,7 @@ window.addEventListener('keydown', event => {
   const arrow = ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(code);
   if (arrow || (code === 'Space' && (mode === 'playing' || event.target.tagName !== 'BUTTON'))) event.preventDefault();
   if (code === 'Escape' && !event.repeat) togglePause();
-  if (code === 'KeyR' && !event.repeat && mode !== 'intro') startShift(state.index);
+  if (code === 'KeyR' && !event.repeat && mode !== 'intro') restartShift();
   if (mode !== 'playing') return;
   if (arrow) keys.add(code);
   if (code === 'Space' && !event.repeat) pepper();
@@ -420,6 +492,15 @@ function moveCook(dt) {
       if (before !== item.marks) { item.pressedAt = state.time; sound.play('tick'); }
       if (item.marks === 31) walkRelease(item);
     }
+    for (const bonus of state.bonuses) {
+      if (bonus.collected || bonus.y !== p.y || Math.abs(bonus.x - p.x) > 22) continue;
+      const condiment = CONDIMENTS[bonus.kind];
+      bonus.collected = true;
+      award(condiment.points);
+      burst(bonus.x, bonus.y - 23, condiment.color, 14, 102);
+      callout(`${condiment.label.toUpperCase()}  ·  +${condiment.points}`, condiment.color, 1.25);
+      sound.play('bonus');
+    }
   }
   const onPedal = state.shift.pedal !== undefined && p.y === FLOOR && Math.abs(p.x - state.shift.pedal) < 31;
   if (onPedal && !state.pedalDown) {
@@ -494,15 +575,20 @@ function serve(item, order) {
   if (state.index === 0 && item.kind === 'patty') setTip('Patty down. Finish with the brioche lid on the top rack.');
   if (order.filled.length !== order.recipe.length) return;
   order.launch = item.launch;
+  award(POINTS.burger);
+  const burgerPoints = `+${formatScore.format(POINTS.burger)}`;
   sound.play('bell');
   if (state.orders.every(other => other.filled.length === other.recipe.length)) {
     state.cleanCombo = state.orders.length === 2 && state.orders.every(other => other.launch === order.launch);
     setTip(state.orders.length === 2 ? 'Both orders served.' : 'Order served.');
-    callout(state.cleanCombo ? 'DOUBLE SERVICE!  ·  TWO ON ONE DROP' : 'ORDER UP!', '#a5f2d9', 2.2);
-    if (state.cleanCombo) sound.play('combo');
+    if (state.cleanCombo) {
+      award(POINTS.double);
+      sound.play('combo');
+    }
+    callout(state.cleanCombo ? `DOUBLE SERVICE!  ·  +${POINTS.double} BONUS` : `ORDER UP!  ·  ${burgerPoints}`, '#a5f2d9', 2.2);
     state.clearIn = 1.45;
   } else {
-    callout(`${order.name.toUpperCase()} SERVED`, '#a5f2d9');
+    callout(`${order.name.toUpperCase()} SERVED  ·  ${burgerPoints}`, '#a5f2d9');
   }
 }
 
@@ -553,8 +639,11 @@ function hitEnemiesWithDrop(item, bottom) {
     if (item.y >= enemy.y - 8 || bottom < enemy.y - 67) continue;
     enemy.recovery = { elapsed: 0, fromX: enemy.x, fromY: enemy.y };
     enemy.stun = 0;
+    enemy.chasing = false;
+    enemy.alert = 0;
+    award(POINTS.knockout);
     burst(enemy.x, enemy.y - 50, FOOD[item.kind].color, 22, 142);
-    callout(`${VILLAINS[enemy.kind].toUpperCase()} KNOCKED OUT`, '#ffd490', 1.4);
+    callout(`${VILLAINS[enemy.kind].toUpperCase()} KNOCKED OUT  ·  +${POINTS.knockout}`, '#ffd490', 1.4);
     sound.play('knockout');
   }
 }
@@ -581,9 +670,15 @@ function regenerateEnemy(enemy, dt) {
 function pepper() {
   const p = state.player;
   if (state.pepper > 0 || p.hit > 0) return;
+  if (!state.pepperShots) {
+    callout('OUT OF PEPPER', '#ffc498', 1.1);
+    return;
+  }
   const horizontal = Number(pressed('ArrowRight')) - Number(pressed('ArrowLeft'));
   if (horizontal) p.direction = horizontal;
   state.pepper = PEPPER_TIME;
+  state.pepperShots--;
+  updateMeter();
   state.puffs.push({ x: p.x, y: p.y - 29, direction: p.direction, time: 0, hit: new Set() });
   sound.play('pepper');
 }
@@ -601,11 +696,36 @@ function updatePepper(dt) {
       enemy.stun = 2.65;
       burst(enemy.x, enemy.y - 28, '#f8dc9c', 13, 96);
       sound.play('stall');
-      if (state.railGoal === null) setTip(`${VILLAINS[enemy.kind]} stalled. Pepper refills on its own.`);
+      if (state.railGoal === null) setTip(`${VILLAINS[enemy.kind]} stalled. ${state.pepperShots} Pepper ${state.pepperShots === 1 ? 'shot' : 'shots'} left this shift.`);
     }
   }
   state.puffs = state.puffs.filter(puff => puff.time < .44);
   updateMeter();
+}
+
+function pursueCook(enemy, spec, dt) {
+  const pursuit = state.shift.pursuit;
+  if (!pursuit) return false;
+  const p = state.player;
+  const rack = platformAt(enemy.x, enemy.y);
+  const distance = Math.abs(p.x - enemy.x);
+  const withinArea = !spec.span || (spec.span[0] <= p.x && p.x <= spec.span[1]);
+  const inSight = !p.ladder && !p.hit && rack && rack === platformAt(p.x, p.y) && withinArea;
+  if (!inSight || distance > pursuit.range + (enemy.chasing ? 45 : 0)) {
+    enemy.alert = 0;
+    enemy.chasing = false;
+    return false;
+  }
+  enemy.alert = (enemy.alert ?? 0) + dt;
+  if (enemy.alert < pursuit.reaction) return false;
+  if (!enemy.chasing) sound.play('chase');
+  enemy.chasing = true;
+  enemy.rest = 0;
+  const dx = p.x - enemy.x;
+  if (dx) enemy.direction = Math.sign(dx);
+  const step = pursuit.speed * dt;
+  enemy.x += clamp(dx, -step, step);
+  return true;
 }
 
 function updateEnemies(dt) {
@@ -629,9 +749,13 @@ function updateEnemies(dt) {
       continue;
     }
     enemy.stun = Math.max(0, enemy.stun - dt);
-    if (enemy.stun > 0) continue;
+    if (enemy.stun > 0) {
+      enemy.chasing = false;
+      enemy.alert = 0;
+      continue;
+    }
     enemy.rest = Math.max(0, enemy.rest - dt);
-    if (enemy.rest === 0) {
+    if (!pursueCook(enemy, spec, dt) && enemy.rest === 0) {
       if (scrub) {
         enemy.x += spec.speed * enemy.direction * dt;
         if (enemy.x <= spec.span[0] || enemy.x >= spec.span[1]) {
@@ -643,18 +767,18 @@ function updateEnemies(dt) {
       } else {
         const [x, y] = spec.route[enemy.waypoint];
         const dx = x - enemy.x;
-        const dy = y - enemy.y;
-        const step = spec.speed * dt * (dy ? .75 : 1);
-        if (dx) enemy.direction = Math.sign(dx);
-        if (Math.hypot(dx, dy) <= step) {
-          enemy.x = x;
-          enemy.y = y;
+        if (dx) {
+          enemy.direction = Math.sign(dx);
+          const step = spec.speed * dt;
+          enemy.x += clamp(dx, -step, step);
+        } else {
+          const step = spec.speed * dt * .75;
+          enemy.y += clamp(y - enemy.y, -step, step);
+        }
+        if (enemy.x === x && enemy.y === y) {
           enemy.waypoint = (enemy.waypoint + 1) % spec.route.length;
           enemy.rest = .46;
           sound.play('cart');
-        } else {
-          enemy.x += Math.sign(dx) * step;
-          enemy.y += Math.sign(dy) * step;
         }
       }
     }

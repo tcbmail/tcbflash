@@ -89,7 +89,7 @@ for (const [name, expectedHash] of Object.entries(integrity.images)) {
   const metadata = await sharp(file).metadata();
   assert(!metadata.exif && !metadata.xmp && !metadata.iptc, 'Private image metadata');
 }
-const dinerImages = ['base', 'burger', 'cart', 'cheese', 'cook', 'kitchen', 'patty', 'scrub', 'tomato', 'top'].map(name => `diner/assets/${name}.webp`);
+const dinerImages = ['base', 'burger', 'cart', 'cheese', 'cook', 'ketchup', 'kitchen', 'mayo', 'mustard', 'patty', 'scrub', 'tomato', 'top'].map(name => `diner/assets/${name}.webp`);
 const dinerExpected = [...dinerImages, ...['index.html', 'diner.css', 'game.js', 'scene.js', 'sound.js'].map(file => `diner/${file}`)];
 const dinerFiles = [];
 const allFiles = await readdir(root, { recursive: true });

@@ -63,6 +63,8 @@ class DinerSound {
       case 'knock': this.tone(140, 49, .16, .20, 'triangle'); this.noise(625, .11, .10); break;
       case 'knockout': this.tone(210, 43, .29, .25, 'triangle'); this.noise(420, .14, .15); this.tone(610, 290, .2, .08, 'square', .08); break;
       case 'regen': this.tone(244, 366, .12, .072, 'triangle'); this.tone(410, 615, .20, .085, 'triangle', .09); break;
+      case 'chase': this.tone(250, 390, .10, .092, 'triangle'); this.tone(396, 515, .16, .078, 'triangle', .095); break;
+      case 'bonus': this.tone(698, 748, .12, .104, 'triangle'); this.tone(1047, 1058, .18, .086, 'sine', .085); break;
       case 'rail': this.noise(330, .26, .16); this.tone(98, 62, .27, .11, 'sawtooth'); this.tone(870, 420, .12, .13, 'triangle', .25); break;
       case 'pepper': this.noise(2550, .34, .21); this.noise(640, .19, .05); break;
       case 'stall': this.tone(218, 64, .28, .13, 'square'); this.noise(1260, .18, .12); break;
