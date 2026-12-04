@@ -125,11 +125,20 @@ kbd.wide-key { padding: 0 5px; }
 @media (pointer: coarse), (max-width: 620px) {
   body { -webkit-text-size-adjust: 100%; }
   .cabinet { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-  .touch-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; padding-inline: 6px; touch-action: none; user-select: none; }
+  .touch-controls { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 14px; padding-inline: 6px; touch-action: none; }
+  .touch-controls, .touch-controls * { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
   .touch-controls[inert] { opacity: .43; }
   .touch-controls button { color: var(--cream); background: #27332e; border: 1px solid #68766b; border-radius: 8px; font-size: 1.35rem; font-weight: 800; touch-action: none; -webkit-tap-highlight-color: transparent; }
   .touch-controls button[data-held], .touch-controls button:active { background: #566c5e; border-color: #c8e0cc; }
   .dpad { display: grid; grid-template: repeat(2, 49px) / repeat(3, clamp(49px, 13vw, 67px)); gap: 4px; touch-action: none; }
+  .dpad button { display: grid; place-items: center; padding: 0; }
+  .dpad-arrow { position: relative; width: .9em; height: .9em; pointer-events: none; }
+  .dpad-arrow::before, .dpad-arrow::after { content: ''; position: absolute; top: 50%; }
+  .dpad-arrow::before { left: 1px; right: 3px; height: 2px; border-radius: 1px; background: currentColor; transform: translateY(-50%); }
+  .dpad-arrow::after { right: 3px; width: .34em; height: .34em; border-top: 2px solid currentColor; border-right: 2px solid currentColor; transform: translateY(-50%) rotate(45deg); }
+  .dpad [data-key="ArrowUp"] .dpad-arrow { transform: rotate(-90deg); }
+  .dpad [data-key="ArrowLeft"] .dpad-arrow { transform: rotate(180deg); }
+  .dpad [data-key="ArrowDown"] .dpad-arrow { transform: rotate(90deg); }
   .dpad button:first-child { grid-column: 2; }
   .dpad button:nth-child(2) { grid-area: 2 / 1; }
   .dpad button:nth-child(3) { grid-area: 2 / 2; }

@@ -337,7 +337,9 @@ byId('touchPepper').addEventListener('pointerdown', event => {
   event.preventDefault();
   if (mode === 'playing') pepper();
 });
-byId('touchControls').addEventListener('contextmenu', event => event.preventDefault());
+for (const eventName of ['contextmenu', 'selectstart']) {
+  byId('touchControls').addEventListener(eventName, event => event.preventDefault());
+}
 
 function platformAt(x, y) { return state.shift.decks.find(([left, right, row]) => y === row && left <= x && x <= right); }
 
