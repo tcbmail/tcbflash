@@ -114,6 +114,19 @@ for (const file of allFiles) {
   }
 }
 assert.deepEqual(dinerFiles.sort(), dinerExpected.sort(), 'Unexpected or missing diner output');
+const dinerHtml = await readFile(path.join(root, 'diner/index.html'), 'utf8');
+const dinerBase = dinerHtml.match(/<base href="([^"]+)">/)?.[1];
+assert.equal(dinerBase, '/diner/', 'Diner assets must resolve under /diner/ without a trailing slash in the page URL');
+assert(dinerHtml.indexOf('<base ') < dinerHtml.search(/<(link|script)\b/), 'Diner base must precede resource references');
+const dinerResources = [...dinerHtml.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => match[1]).filter(reference => reference !== dinerBase);
+for (const route of ['/diner', '/diner/']) {
+  const origin = 'https://tcbflash.com';
+  const base = new URL(dinerBase, new URL(route, origin));
+  for (const reference of dinerResources) {
+    const resource = new URL(reference, base);
+    assert(resource.origin === origin && dinerFiles.includes(resource.pathname.slice(1)), `Broken diner asset on ${route}: ${reference}`);
+  }
+}
 const social = await sharp(path.join(root, 'social-card.jpg')).metadata();
 assert.equal(social.width, 1200); assert.equal(social.height, 630);
 assert(pageHtml.get('/press/').includes('id="press-bio"'), 'Selectable short bio missing');
