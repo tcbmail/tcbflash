@@ -191,7 +191,7 @@ kbd.wide-key { padding: 0 5px; }
   .screen { height: min(calc(100dvh - 165px), 285px); aspect-ratio: auto; }
   .controls { min-height: 33px; padding: 4px 8px; justify-content: center; }
   .touch-controls { display: contents; }
-  .dpad { grid-area: 2 / 1; align-self: center; grid-template: repeat(2, 45px) / repeat(3, clamp(38px, 6vw, 52px)); }
+  .dpad { grid-area: 2 / 1; align-self: center; grid-template: repeat(2, 45px) / repeat(3, clamp(44px, 6vw, 52px)); }
   .touch-controls .touch-pepper { grid-area: 2 / 3; align-self: center; width: clamp(62px, 12vw, 102px); min-height: 58px; }
   .modal { min-height: 0; width: min(400px, 94%); }
   .modal-copy { padding: 10px 12px; width: 62%; }
