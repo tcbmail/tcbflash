@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="/toilet/">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fff7e6">
+  <meta name="description" content="Drive a turbo toilet, round up the poops, and flush King Clog in a three-round bathroom arcade game.">
+  <title>Dylan’s Turbo Toilet</title>
+  <link rel="icon" type="image/webp" href="assets/duck.webp">
+  <link rel="preload" href="assets/lilita.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/cover.webp" as="image">
+  <link rel="stylesheet" href="style.css">
+  <script src="audio.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="machine" id="machine" data-screen="menu">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-icon"><img src="assets/duck.webp" alt="" width="26" height="27"></span>
+        <span>Dylan’s Turbo Toilet</span>
+      </div>
+      <div class="utilities">
+        <button type="button" class="utility" id="mute" aria-pressed="false">
+          <span class="sound-icon" aria-hidden="true"><i></i></span><span id="mute-label">Sound on</span>
+        </button>
+        <button type="button" class="utility" id="pause" hidden>
+          <span class="pause-icon" aria-hidden="true"></span><span>Pause</span>
+        </button>
+      </div>
+    </header>
+
+    <section id="menu" aria-labelledby="title">
+      <div class="poster">
+        <div class="poster-copy">
+          <h1 id="title"><span>Dylan’s</span><strong>Turbo<br> Toilet</strong></h1>
+          <p>Round up the poops.<br> Flush them all at once!</p>
+          <button type="button" class="primary" id="play"><span class="play-icon" aria-hidden="true"></span>Play</button>
+        </div>
+        <div class="poster-art" aria-hidden="true"></div>
+      </div>
+      <div class="controls-legend opening-legend">
+        <span class="desktop-copy"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> <b>Steer</b></span>
+        <span class="desktop-copy"><kbd>Space</kbd> <b>Flush</b></span>
+        <span class="touch-copy">Use the D-pad to steer and FLUSH to let it rip.</span>
+      </div>
+    </section>
+
+    <section id="game" aria-label="Bathroom arena" hidden>
+      <div class="hud">
+        <div class="round-status">
+          <div class="round-steps" aria-label="Round 1 of 3">
+            <span class="current">1</span><span>2</span><span>3</span>
+          </div>
+          <strong class="round-title" id="round-title">The Cowboy</strong>
+        </div>
+        <div class="tank">
+          <span id="tank-label">Tank ready</span>
+          <div class="tank-meter" aria-hidden="true"><i id="tank-fill"></i></div>
+        </div>
+        <div class="count">
+          <small>In range</small>
+          <strong id="in-range">0</strong>
+        </div>
+        <div class="count best">
+          <small>Biggest flush</small>
+          <strong id="best-count">0</strong>
+        </div>
+      </div>
+
+      <div class="playfield">
+        <div class="arena">
+          <canvas id="board" width="960" height="640" tabindex="0" aria-label="Toilet arena. Arrow keys steer. Space flushes. Escape pauses."></canvas>
+          <div class="hint" id="hint" hidden></div>
+          <div class="overlay" id="overlay" hidden>
+            <div class="dialog" id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+              <img class="victory-duck" id="victory-duck" src="assets/duck.webp" alt="" width="56" height="60" hidden>
+              <h2 id="dialog-title">Paused</h2>
+              <div class="results" id="results" hidden>
+                <div><span>Biggest flush</span><strong id="run-best">0</strong></div>
+                <div><span>Personal record</span><strong id="record">0</strong></div>
+              </div>
+              <button type="button" class="primary" id="dialog-action"><span class="play-icon" aria-hidden="true"></span><span id="action-label">Resume</span></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="pad" id="pad" role="group" aria-label="Steer">
+          <button type="button" data-direction="ArrowUp" aria-label="Up"></button>
+          <button type="button" data-direction="ArrowLeft" aria-label="Left"></button>
+          <span class="pad-center" aria-hidden="true"></span>
+          <button type="button" data-direction="ArrowRight" aria-label="Right"></button>
+          <button type="button" data-direction="ArrowDown" aria-label="Down"></button>
+        </div>
+        <button type="button" class="flush-button" id="flush">
+          <span>FLUSH</span><small id="touch-tank">Ready</small>
+        </button>
+      </div>
+      <div class="controls-legend gameplay-legend">
+        <span><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd> <b>Steer</b></span>
+        <span><kbd>Space</kbd> <b>Flush</b></span>
+        <span><kbd>Esc</kbd> <b>Pause</b></span>
+      </div>
+      <span role="status" class="visually-hidden" id="announcement"></span>
+    </section>
+  </main>
+</body>
+</html>

@@ -89,9 +89,23 @@ for (const [name, expectedHash] of Object.entries(integrity.images)) {
   const metadata = await sharp(file).metadata();
   assert(!metadata.exif && !metadata.xmp && !metadata.iptc, 'Private image metadata');
 }
-const dinerImages = ['base', 'burger', 'cart', 'cheese', 'cook', 'ketchup', 'kitchen', 'mayo', 'mustard', 'patty', 'scrub', 'tomato', 'top'].map(name => `diner/assets/${name}.webp`);
-const dinerExpected = [...dinerImages, ...['index.html', 'diner.css', 'game.js', 'scene.js', 'sound.js'].map(file => `diner/${file}`)];
-const dinerFiles = [];
+const games = [
+  {
+    path: 'diner',
+    images: ['base', 'burger', 'cart', 'cheese', 'cook', 'ketchup', 'kitchen', 'mayo', 'mustard', 'patty', 'scrub', 'tomato', 'top'],
+    files: ['index.html', 'diner.css', 'game.js', 'scene.js', 'sound.js'],
+  },
+  {
+    path: 'toilet',
+    images: ['bathroom', 'clog', 'cover', 'cowboy', 'duck', 'toilet'],
+    files: [
+      'index.html', 'style.css', 'art.js', 'audio.js', 'game.js',
+      'assets/dm-sans.woff2', 'assets/dm-sans-LICENSE.txt', 'assets/lilita.woff2', 'assets/lilita-LICENSE.txt',
+    ],
+  },
+];
+const gameImages = new Set(games.flatMap(game => game.images.map(name => game.path + '/assets/' + name + '.webp')));
+const gameFiles = Object.fromEntries(games.map(game => [game.path, []]));
 const allFiles = await readdir(root, { recursive: true });
 for (const file of allFiles) {
   const absolute = path.join(root, file);
@@ -99,36 +113,42 @@ for (const file of allFiles) {
   assert(!/\.(zip|md|map|env|log|png)$/i.test(file), 'Private/source artifact in build: ' + file);
   assert(!/START-HERE|NOTES|Reading-Edition|private-review|fireplace-review|river-review|IMG_\d/i.test(file));
   const relative = file.replaceAll('\\', '/');
-  if (relative.startsWith('diner/')) dinerFiles.push(relative);
+  const game = relative.split('/')[0];
+  if (Object.hasOwn(gameFiles, game)) gameFiles[game].push(relative);
   if (/\.(jpe?g|webp)$/i.test(relative)) {
-    assert(relative === 'social-card.jpg' || relative.startsWith('assets/photos/') || dinerImages.includes(relative), 'Unexpected image in build: ' + relative);
+    assert(relative === 'social-card.jpg' || relative.startsWith('assets/photos/') || gameImages.has(relative), 'Unexpected image in build: ' + relative);
   }
-  if (dinerImages.includes(relative)) {
+  if (gameImages.has(relative)) {
     const metadata = await sharp(absolute).metadata();
-    assert.equal(metadata.format, 'webp', 'Invalid diner sprite: ' + relative);
-    assert(!metadata.exif && !metadata.xmp && !metadata.iptc, 'Private diner image metadata: ' + relative);
+    assert.equal(metadata.format, 'webp', 'Invalid game image: ' + relative);
+    assert(!metadata.exif && !metadata.xmp && !metadata.iptc, 'Private game image metadata: ' + relative);
   }
   if (file.endsWith('.css')) {
     const css = await readFile(absolute, 'utf8');
     for (const font of css.matchAll(/url\(([^)]+)\)/g)) assert((await stat(path.resolve(path.dirname(absolute), font[1].replace(/["']/g, '')))).isFile());
   }
 }
-assert.deepEqual(dinerFiles.sort(), dinerExpected.sort(), 'Unexpected or missing diner output');
-const dinerHtml = await readFile(path.join(root, 'diner/index.html'), 'utf8');
-const dinerBase = dinerHtml.match(/<base href="([^"]+)">/)?.[1];
-assert.equal(dinerBase, '/diner/', 'Diner assets must resolve under /diner/ without a trailing slash in the page URL');
-assert(dinerHtml.indexOf('<base ') < dinerHtml.search(/<(link|script)\b/), 'Diner base must precede resource references');
-const dinerResources = [...dinerHtml.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => match[1]).filter(reference => reference !== dinerBase);
-for (const route of ['/diner', '/diner/']) {
-  const origin = 'https://tcbflash.com';
-  const base = new URL(dinerBase, new URL(route, origin));
-  for (const reference of dinerResources) {
-    const resource = new URL(reference, base);
-    assert(resource.origin === origin && dinerFiles.includes(resource.pathname.slice(1)), `Broken diner asset on ${route}: ${reference}`);
+for (const game of games) {
+  const prefix = game.path + '/';
+  const expected = [...game.files.map(file => prefix + file), ...[...gameImages].filter(file => file.startsWith(prefix))];
+  const files = gameFiles[game.path];
+  assert.deepEqual(files.sort(), expected.sort(), 'Unexpected or missing game output: ' + game.path);
+  const html = await readFile(path.join(root, prefix, 'index.html'), 'utf8');
+  const baseHref = html.match(/<base href="([^"]+)">/)?.[1];
+  assert(html.indexOf('<base ') < html.search(/<(link|script)\b/), 'Game base must precede resource references: ' + game.path);
+  const resources = [...html.matchAll(/\b(?:href|src)="([^"]+)"/g)].map(match => match[1]).filter(reference => reference !== baseHref);
+  assert.equal(baseHref, '/' + prefix, 'Game assets must resolve under ' + prefix + ' without a trailing slash in the page URL');
+  for (const route of ['/' + game.path, '/' + prefix]) {
+    const origin = 'https://tcbflash.com';
+    const base = new URL(baseHref, new URL(route, origin));
+    for (const reference of resources) {
+      const resource = new URL(reference, base);
+      assert(resource.origin === origin && files.includes(resource.pathname.slice(1)), 'Broken game asset on ' + route + ': ' + reference);
+    }
   }
 }
 const social = await sharp(path.join(root, 'social-card.jpg')).metadata();
 assert.equal(social.width, 1200); assert.equal(social.height, 630);
 assert(pageHtml.get('/press/').includes('id="press-bio"'), 'Selectable short bio missing');
 assert(!(await readdir(path.join(root, 'press'))).some(file => file !== 'index.html'), 'Standalone press asset in build');
-console.log(JSON.stringify({ result: 'PASS', pages: pages.length, verbatimCopyBlocks: checkedBlocks, ordinaryLinkAndAssetPaths: checkedPaths, legacyBookmarks: Object.keys(legacyDestinations).length, unchangedSuppliedImages: images.length, dinerFiles: dinerFiles.length, unapprovedEditorialDrafts: true }));
+console.log(JSON.stringify({ result: 'PASS', pages: pages.length, verbatimCopyBlocks: checkedBlocks, ordinaryLinkAndAssetPaths: checkedPaths, legacyBookmarks: Object.keys(legacyDestinations).length, unchangedSuppliedImages: images.length, dinerFiles: gameFiles.diner.length, toiletFiles: gameFiles.toilet.length, unapprovedEditorialDrafts: true }));

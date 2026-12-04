@@ -3,3 +3,4 @@ content/*.md -text
 # Preserve the exact reviewed asset bytes across checkout platforms.
 favicon.svg -text
 public/assets/fonts/*-LICENSE.txt -text
+public/toilet/** -text
