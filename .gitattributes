@@ -4,3 +4,4 @@ content/*.md -text
 favicon.svg -text
 public/assets/fonts/*-LICENSE.txt -text
 public/toilet/** -text
+public/grandmasgoodies/** -text

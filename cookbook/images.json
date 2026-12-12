@@ -1,0 +1,2032 @@
+{
+  "quick-and-easy-rolls": {
+    "files": [
+      "quick-and-easy-rolls-480.webp",
+      "quick-and-easy-rolls-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "df770e19e23738aa063ac1e374d253c2fc84729ef31952eaa7deb99d69dd880a",
+    "webHashes": [
+      "282009cc08a44bc4879855ab473a3956085dba7bf084519b7abfe28f5a43ad21",
+      "f4c6b25282bc337a83732b7cbc351a2b1504a12f4cfdd60e6df2a7fe6b81c8f8"
+    ],
+    "review": "visually verified",
+    "alt": "Soft golden pull-apart yeast rolls with a yellow crumb",
+    "original": "exec-1858a62a-4d60-4670-975b-92a396d1db09.png"
+  },
+  "banana-bread": {
+    "files": [
+      "banana-bread-480.webp",
+      "banana-bread-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "844ecc5ccb396c381e30a1310ba49580f756b15400bc11402b883963c5142cf6",
+    "webHashes": [
+      "e6a1804b0f5644a28dedade2923c65a13a8519ced848e622da13a2856d3deec3",
+      "dcee9484d295b411df50097471559b5a1f60bf72970886ae14051251d3c26873"
+    ],
+    "review": "visually verified",
+    "alt": "Slices of banana bread with chopped nuts on a board",
+    "original": "exec-89055d8a-3801-4f22-a30a-546c2f5ba0dc.png"
+  },
+  "poppy-seed-bread": {
+    "files": [
+      "poppy-seed-bread-480.webp",
+      "poppy-seed-bread-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "4ff6720379737376a0fce639e0ec0a849fccddd510aed89b3fab8ae4366dd8fb",
+    "webHashes": [
+      "6a467d4ec34ac4ea8778ec892a55cffe99ca701a55ca5b172dbe41e682c710be",
+      "2743486ae6bbcd61a2847ff8a519c17505642ba65dc815166427404a37618e17"
+    ],
+    "review": "visually verified",
+    "alt": "Yellow loaves speckled with poppy seeds",
+    "original": "exec-fe6aebce-61c5-4898-bd71-cd436c9d4066.png"
+  },
+  "oatmeal-blueberry-muffins": {
+    "files": [
+      "oatmeal-blueberry-muffins-480.webp",
+      "oatmeal-blueberry-muffins-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "c4279b978aa86b2fc031b57127684a7b108e5bd4abf76157bf2d1849e6fd2dbc",
+    "webHashes": [
+      "2a1ac6c5103d45ded921f9c2237878b837a2f12cb0e1d306f4a4fb4ca3800535",
+      "e4350ce4478ae7b134d56cec04d1291448430f271cc92f652bbda6a764592966"
+    ],
+    "review": "visually verified",
+    "alt": "Cinnamon-sugar oatmeal muffins split to show the blueberries",
+    "original": "exec-a539acc8-f2fa-4243-98c1-6de9ce76cf7b.png"
+  },
+  "blueberry-cream-muffins": {
+    "files": [
+      "blueberry-cream-muffins-480.webp",
+      "blueberry-cream-muffins-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "ba6f36ea420d388f1c04854f80d2c126fad9e62ee718cad9df87ee72c7563d40",
+    "webHashes": [
+      "03d14963bd94f09e9d61769ce782996e503eefa8e662eaf92cf88df42fa4c3f4",
+      "561ebf1cd53a2e621fcf1ef49ad847e94dc3e811227ec6c0c1039a5c082ff850"
+    ],
+    "review": "visually verified",
+    "alt": "Sour cream muffins with blueberries baked into the golden tops",
+    "original": "exec-66c7f3d6-586c-4e94-b888-33bd1c31948a.png"
+  },
+  "aebleskivers": {
+    "files": [
+      "aebleskivers-480.webp",
+      "aebleskivers-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "9c3dcb9d60670c3827b7356317cbf4ee4c884e1aad0ddfd5642f8036ba7fcd7c",
+    "webHashes": [
+      "e78b80e5e1c6b12ce740f0dfd41242bd13c1c31e5d0af184906d2de884f90942",
+      "1c09866d664914f6ae6a2f1c4627cbb8ed809a9921786ea73f6734bb52c8372e"
+    ],
+    "review": "visually verified",
+    "alt": "Round Danish pancake puffs with powdered sugar and jam",
+    "original": "exec-d987fc9c-6f6b-41ce-ac69-c54dd46306bb.png"
+  },
+  "pizza-crust": {
+    "files": [
+      "pizza-crust-480.webp",
+      "pizza-crust-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "e5f3d1eabc0c0519db9806a9878c2e92d11bd5cada86da315d794e19d0bf0143",
+    "webHashes": [
+      "333aeb26baf27ee439aee963186425cb7c14c5711baeb7865b68b7ba4d4cd812",
+      "424f10b4030a015ef533a3679153adcc0f58a962ae8edfb841eba81a8158673b"
+    ],
+    "review": "visually verified",
+    "alt": "Two rolled rounds of unbaked pizza dough",
+    "original": "exec-e19f1d80-d239-4987-87ad-c0858ee9c824.png"
+  },
+  "cinnamon-rolls": {
+    "files": [
+      "cinnamon-rolls-480.webp",
+      "cinnamon-rolls-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "generated_images/exec-f19159b2-c2ed-40b4-94c9-b1cc64b3021d.png",
+    "status": "supplied",
+    "sourceHash": "25a5ee27b51c6431bea4de253c5ce0c6d4d08c5e9da8684b94e8f8c12bfbd5b3",
+    "webHashes": [
+      "967c30e4b7ac2855b35bd45d87a1254bcf1faaac148ef59512b420a039091e43",
+      "209215e7cccbbc1dce0144c8f081331078e5e22546ceabe76369b89b42afe474"
+    ],
+    "review": "visually verified",
+    "alt": "Glazed cinnamon rolls baked together in a metal pan"
+  },
+  "pecan-rolls": {
+    "files": [
+      "pecan-rolls-480.webp",
+      "pecan-rolls-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "5dd8a6f5df40237e2b8e9a30d5bb42b7e1f1aabb137a8810ea336e5626380a31",
+    "webHashes": [
+      "078e9ddd42948c392a82177828e6b7f11377e190ec19cf7a3c08d77eb454a9eb",
+      "9b27f26211deb037d309826f934fa9d64c8253657d9c8f127b43db8e4efdf1cb"
+    ],
+    "review": "visually verified",
+    "alt": "Sticky pecan-topped cinnamon spirals turned out on a plate",
+    "original": "exec-a53bbb04-ad0d-4158-93e4-bbfafa041f68.png"
+  },
+  "dinner-rolls": {
+    "files": [
+      "dinner-rolls-480.webp",
+      "dinner-rolls-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "5f99057bba8c8a0f80831e722bae727861837ab8ce1d3943ad8a6874b7ab1fcb",
+    "webHashes": [
+      "4627e07dd7b17f787425b8ca06943a3990b56fa1840b5acc22a5b480526de16c",
+      "58dc0afd18814df928c4586a3906c72072ab3e0620a4a9e1a600c464be390dac"
+    ],
+    "review": "visually verified",
+    "alt": "Golden crescent-shaped dinner rolls in a basket",
+    "original": "exec-d355691b-7064-44cf-af8e-f050ddcc91ee.png"
+  },
+  "basic-bread-dough": {
+    "files": [
+      "basic-bread-dough-480.webp",
+      "basic-bread-dough-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "437689b9b1c0192f042c7f22e0d0eedc37a113f74dfa991e7e9ccab64150c143",
+    "webHashes": [
+      "dd1530978c1301e579e7eedefb73d02e2d0aa2f53f89f5da99cbf393ccdee63d",
+      "fa9968eccbcdcbe868503f23f45c88ddb836dac9b68d6c1ad0270da25f02e1e2"
+    ],
+    "review": "visually verified",
+    "alt": "Bread dough rising under a folded kitchen towel",
+    "original": "exec-14a60615-069e-4fcb-85cb-80d38a7f941b.png"
+  },
+  "good-morning-breakfast-casserole": {
+    "files": [
+      "good-morning-breakfast-casserole-480.webp",
+      "good-morning-breakfast-casserole-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "60d09e9206bad56a263e103d9ce7b5242d2c7de4dd1971330f838aed0a62dc43",
+    "webHashes": [
+      "f6437246111dd76f291305d1d7a6be5c13a699fe07b81c376d901766cd4e80bb",
+      "88bd89a401d24488bd7af31ccfa9bece526413ac0554181a2c0cc32287cdaa96"
+    ],
+    "review": "visually verified",
+    "alt": "Baked eggs with bread cubes, sausage and cheddar",
+    "original": "exec-52aad3b6-de6d-43e2-9795-fabca2dc1a3f.png"
+  },
+  "breakfast-casserole-from-a-brunch-at-the-elk-s": {
+    "files": [
+      "breakfast-casserole-from-a-brunch-at-the-elk-s-480.webp",
+      "breakfast-casserole-from-a-brunch-at-the-elk-s-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "537adc86cd3598f5aac9783877baed67b93f03793f9f72f4fbc26c2bc7986167",
+    "webHashes": [
+      "86dcd27eca2916d076f2225d98c7f140f8ff73a6c850db0366033d4f1defa133",
+      "e4ef895fb2fff30ef5684ea2262668726073d253d8cd5ea7d052a22d9591c8b6"
+    ],
+    "review": "visually verified",
+    "alt": "A slice of breakfast casserole with shredded hash browns on top",
+    "original": "exec-0c2bd11c-7622-47fd-bf4d-28e727f8f7c0.png"
+  },
+  "ham-loaf": {
+    "files": [
+      "ham-loaf-480.webp",
+      "ham-loaf-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "a48d7c30026349eea2444ad0629d64e5e672b59b6fd240f0592268860a10a0c8",
+    "webHashes": [
+      "9fcb8f27faa21faa1c6b5ec48a86fe4104061ca2afd74c001a6ea28d676df01b",
+      "f805acae23551794afbbd555399a495b503652afcacc0fc780488ad5755a27dd"
+    ],
+    "review": "visually verified",
+    "alt": "Sliced ham loaf with a tomato and brown sugar glaze",
+    "original": "exec-0663735f-cff9-40ff-90b2-7100fe68d50b.png"
+  },
+  "enchiladas": {
+    "files": [
+      "enchiladas-480.webp",
+      "enchiladas-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "e59c2e03ec162d24b9a62eb6cac690e6b67363aed761ebfe18787f071c6a5b8c",
+    "webHashes": [
+      "897e873dd114fbb61a779e4493aeb40996d2343a94ba7e4b6205cf4812226a34",
+      "38fb149f9cfebc14e02344108ce90c4508b754ac31ba86eded77373db7076ef7"
+    ],
+    "review": "visually verified",
+    "alt": "Rolled beef enchiladas under red sauce and melted cheddar",
+    "original": "exec-e1abfa76-6f9e-4013-8f95-c70564e61b44.png"
+  },
+  "pepper-steak": {
+    "files": [
+      "pepper-steak-480.webp",
+      "pepper-steak-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "11942823606cab6e80599a6b73a5098d433bf74fbb9f762a2d796d09be70b3fd",
+    "webHashes": [
+      "4d26e8f30aefb33e2b20ffb0086d2fd6c6cfff44f2c0defb11419c8c0e82ebfa",
+      "cbc5e67c4b58b84a31392251886dbbcfff17ebb7c710257f954c4eaab30962f6"
+    ],
+    "review": "visually verified",
+    "alt": "Steak strips with green peppers and tomatoes over rice",
+    "original": "exec-3f030acf-659d-4832-ac37-0e7710ff4744.png"
+  },
+  "baked-chicken-breasts": {
+    "files": [
+      "baked-chicken-breasts-480.webp",
+      "baked-chicken-breasts-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "0024e0c2a4496f8608050071c386822524a6f909e86caad4bc4e24efc111f0fd",
+    "webHashes": [
+      "7f701c6d99fa1021236f06596395c27d7e1ce121610e20a16d0753128b9beff4",
+      "1c18d68e4c134d42a054316e5af738a838826f58e311b56d6f46cd9f111a0ef9"
+    ],
+    "review": "visually verified",
+    "alt": "Baked chicken breasts crusted with crushed potato chips",
+    "original": "exec-3dbab940-a4fb-4941-871a-ba52e1de7a8f.png"
+  },
+  "scalloped-potatoes-and-pork-chops": {
+    "files": [
+      "scalloped-potatoes-and-pork-chops-480.webp",
+      "scalloped-potatoes-and-pork-chops-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "5f55ac2919fc304859fa19926710007042bbd971438f181015e47f9615f9df08",
+    "webHashes": [
+      "ec5e2a427ef10fb5f0accd25d64bfd8419ebcaaf87c584cb633b3075cd60fb8c",
+      "d93ffb70991febecedb32c2025525136f59d4111ac00b282348d5fe1e638ab63"
+    ],
+    "review": "visually verified",
+    "alt": "Browned pork chops over thinly sliced scalloped potatoes",
+    "original": "exec-9e888ce3-34ad-4330-a9ed-a9a610d84ecf.png"
+  },
+  "easy-chicken-pot-pie": {
+    "files": [
+      "easy-chicken-pot-pie-480.webp",
+      "easy-chicken-pot-pie-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "6495bc9b5b4924830c9f4daa730abe4e644f3c0032bd27c13589aac7e26645ec",
+    "webHashes": [
+      "7b2b239b7842d15da1b28c59b7c0d91dae5b9490684e0a37aad943d13331672f",
+      "c7a95f4e4865759a89a89f9df9a0ac77b0bafe758b39c8bdbfc048fee1c87d08"
+    ],
+    "review": "visually verified",
+    "alt": "Chicken and vegetables under a golden poured biscuit topping",
+    "original": "exec-8b57ea63-c70c-48b6-ac78-bbb2fdfd700e.png"
+  },
+  "bubble-pizza": {
+    "files": [
+      "bubble-pizza-260.webp",
+      "bubble-pizza-350.webp"
+    ],
+    "sizes": [
+      260,
+      350
+    ],
+    "source": "grace_work/sources/food/image-1.png (zero-based cell 1)",
+    "status": "cropped",
+    "sourceHash": "5bc96f26225adea86d20672c972c7a933ba7603cb6582c9d5980930c77c2917b",
+    "webHashes": [
+      "7db4fac4647ca77541ab5f5b0a60a13cd613086c423fd9530b8a4186d45c1ee3",
+      "d8561e92b9c6573ad582e6b3323dc251a47f02979c39ed0444fa219ec0b4f5e8"
+    ],
+    "review": "visually verified",
+    "alt": "Puffy biscuit pieces baked with beef, pizza sauce and two cheeses"
+  },
+  "meatless-casserole": {
+    "files": [
+      "meatless-casserole-480.webp",
+      "meatless-casserole-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "756e2ebe657f970684ddd2c45930099d7f11098771f1da28db476be41a4c1e33",
+    "webHashes": [
+      "84543cfa3413ca0bb1a3df7aff9a29f1f0830e6ddf9c06846cf71221577fcadb",
+      "0cd7b99b12862e7393402aa97dc9b09192732e5bd2c84765d97674cb081f85ee"
+    ],
+    "review": "visually verified",
+    "alt": "Macaroni and pimento casserole with mushroom sauce",
+    "original": "exec-6e8d4247-0339-4515-b9fb-38de7177193a.png"
+  },
+  "iowa-ham-balls": {
+    "files": [
+      "iowa-ham-balls-480.webp",
+      "iowa-ham-balls-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "generated_images/exec-d4938e75-b13b-4f30-b8a0-15399836b267.png",
+    "status": "supplied",
+    "sourceHash": "f559fca174fd479bbb6a06970af7a3988b6f9041111c51f3e121590cdf9ac158",
+    "webHashes": [
+      "23baba7d52afaeb77c43abfe5d34f96bd02212ff4fa8cc58b120b813c6f67db2",
+      "fc115c5241c613d0ed7c72cc71a1c8b0c5f8fc3bc301cbcb90d6a86489f0b2c0"
+    ],
+    "review": "visually verified",
+    "alt": "Ham and beef balls in a red brown-sugar sauce"
+  },
+  "cedric-adam-burgers": {
+    "files": [
+      "cedric-adam-burgers-480.webp",
+      "cedric-adam-burgers-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "b64c54fe19b81fa4671af3a588dd99132eb904d4dcb4dc8d9c4a1814b883835e",
+    "webHashes": [
+      "464f1c2e09ddffb570d482f5de2105172d81414556c3fbff060a9db23a81f25e",
+      "13e5e8f4937d297bf425e674e24dabd5191a91febc719169797eddd29fe6eef7"
+    ],
+    "review": "visually verified",
+    "alt": "Loose ground beef and sliced stuffed olives in soft hamburger buns",
+    "original": "exec-dd6922f8-b724-4c8b-a3b0-3972218a2419.png"
+  },
+  "meat-loaf": {
+    "files": [
+      "meat-loaf-480.webp",
+      "meat-loaf-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "75bdffef6c161e792c9840b171ef2503261b7a127fcff56ba082572b22b2ab9c",
+    "webHashes": [
+      "6563b8165fec7bee2bea1e1b9a17122c311b2665490e297596626b02a535aa2a",
+      "117bb62846fe255fef8220233a35b8ecd0dbd89b703325695604d790c65a8b34"
+    ],
+    "review": "visually verified",
+    "alt": "Slices of meat loaf beneath a glossy ketchup glaze",
+    "original": "exec-d449f0c1-a4b5-43f6-8d52-cb1c4e228660.png"
+  },
+  "meat-and-vegetable-casserole": {
+    "files": [
+      "meat-and-vegetable-casserole-480.webp",
+      "meat-and-vegetable-casserole-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "01779b919c1a93a44748dfb7889d9b341eb2f8d11b293e6bc9ef66dcc9f31f04",
+    "webHashes": [
+      "906bcc136a9b2c5c38528bb320fa17a5a84d4a26c4d7251ed13a30197219e048",
+      "69d8398a2a4e1e8ed11a308d8dc8c31a0db8e5dbc0e1ad2506e8deae56dd5633"
+    ],
+    "review": "visually verified",
+    "alt": "Golden biscuits over ground beef and mixed vegetables",
+    "original": "exec-86c14b9c-33bf-4c3c-a52a-fd491de10221.png"
+  },
+  "lasagna": {
+    "files": [
+      "lasagna-480.webp",
+      "lasagna-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "580696c270a7e4594bc0803c451d355d7a386f8cc51068dbd281ba82d447c89f",
+    "webHashes": [
+      "4606ee7dfaffb697433ab9d98f856fda27a9e836208b000a84f2dc781c774ef2",
+      "f9464b53caff1a96b983980675a5f47e09d28b70a1e9fe4d79d643e66743d91d"
+    ],
+    "review": "visually verified",
+    "alt": "A slice of lasagna layered with meat sauce, pasta and cheese",
+    "original": "exec-ba5dbcb3-54b7-4e8b-9767-1e7e6f015c09.png"
+  },
+  "potato-casserole": {
+    "files": [
+      "potato-casserole-480.webp",
+      "potato-casserole-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "6ff0c4e311e70361a9ae224da516a6d53523dca0d0081302709ba6e2c600bc5b",
+    "webHashes": [
+      "86e2b2cd49f07d84ae41dad5e4686da73513729a4df4d76d59ba5e89596c792c",
+      "360833c90d838323f1b2e423b8da78efd7ceffd4c391a0256954d127851d21b9"
+    ],
+    "review": "visually verified",
+    "alt": "Layers of potatoes and crumbled beef under cooked tomatoes",
+    "original": "exec-9cdedde4-eff1-4ae8-8f0b-dd5fe5232634.png"
+  },
+  "oven-fried-chicken": {
+    "files": [
+      "oven-fried-chicken-480.webp",
+      "oven-fried-chicken-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "c00decffa3ed2ca73d95b6ce101f9f27b4bfea92faf59e5f08c6c53941bc5aaa",
+    "webHashes": [
+      "40a686740002f93213550080408a27813dae096f65cdc71bc68038c161cdfbaf",
+      "33af7a36b033f385db54f152a7e89768cd357f3995aedc77f7020ec650da2d09"
+    ],
+    "review": "visually verified",
+    "alt": "Paprika-dusted oven fried chicken on foil",
+    "original": "exec-583ed77f-138f-45fe-b00b-6fa5aec42589.png"
+  },
+  "beef-and-noodles": {
+    "files": [
+      "beef-and-noodles-480.webp",
+      "beef-and-noodles-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "869e7789079b3092f2b4adf1be877372205ae620680b1c7970c0110bc791ba43",
+    "webHashes": [
+      "c6c4e0a04d6e904bc5e4bb37d0acd523912f4581083b04001bc1fcc5628ac6e6",
+      "3aaa61d7efa41a42a14092f939174fd6b4a8bdabf3d8d81f7d46de36c4cb820b"
+    ],
+    "review": "visually verified",
+    "alt": "Beef cubes with broad noodles in roast broth",
+    "original": "exec-5f865727-f6f4-413f-b3be-bd56d5485594.png"
+  },
+  "chicken-and-noodles": {
+    "files": [
+      "chicken-and-noodles-480.webp",
+      "chicken-and-noodles-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "0a27fd0e2375f600af089fea74ff3e22f9a3578e5b430788cc80ad505399008b",
+    "webHashes": [
+      "d3e82481eda2bebc46dde5788b3fed4c1529317e61411a8e43bffc2c03954d59",
+      "e95bd49237773a6a35e8d27920fa8379adba456311f051f4bc3c44dd7da0178a"
+    ],
+    "review": "visually verified",
+    "alt": "Chicken pieces and noodles in creamy broth",
+    "original": "exec-a9fbe919-e988-4bfa-b00b-bb93086d616e.png"
+  },
+  "fish-batter": {
+    "files": [
+      "fish-batter-480.webp",
+      "fish-batter-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "1d675d3fb2693960f8153695fa25c291d4b933421312f4eec9b54736686126cd",
+    "webHashes": [
+      "9f976ce92f34fe8b092b6d0ecd41db80bde474a486be626198f49b7f7b0b4d09",
+      "f217a6fcd60c40eecbea1d0bbcc491b16ff879f9c346892a990bedfc092dee7d"
+    ],
+    "review": "visually verified",
+    "alt": "A bowl of fish batter beside golden fried fish",
+    "original": "exec-f745d7e0-5e99-404d-ac0e-65b5be85d3af.png"
+  },
+  "cheesy-chowder": {
+    "files": [
+      "cheesy-chowder-260.webp",
+      "cheesy-chowder-350.webp"
+    ],
+    "sizes": [
+      260,
+      350
+    ],
+    "source": "grace_work/sources/food/image-1.png (zero-based cell 6)",
+    "status": "cropped",
+    "sourceHash": "5bc96f26225adea86d20672c972c7a933ba7603cb6582c9d5980930c77c2917b",
+    "webHashes": [
+      "e5fc14824e6f6c041a4659799b14d3b88f5aecb8fb5629bcba50ed48ac832d02",
+      "693325ebbe9120a68f9eab12ad7c36c7b9d4a142f99a10cd6f4c546c625639ee"
+    ],
+    "review": "visually verified",
+    "alt": "Creamy chowder with diced potatoes, carrots and celery"
+  },
+  "oyster-stew": {
+    "files": [
+      "oyster-stew-480.webp",
+      "oyster-stew-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "d69ad604dd9ea94f28163ff764b7cc2ad2829e5663a3ec618ae7f0c44199d148",
+    "webHashes": [
+      "10dac6014d745d61b4726162e80a2397a58968851e7a4b54b5b84a774034edf0",
+      "8d4d0ea1c39fa101929bf1c7a3b4ad53782a64922ec65d720779c1acb2e6a263"
+    ],
+    "review": "visually verified",
+    "alt": "Shucked oysters in milk with butter and pepper",
+    "original": "exec-2f63495a-c85c-4174-b4f2-8593473fbc58.png"
+  },
+  "chili": {
+    "files": [
+      "chili-480.webp",
+      "chili-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "366839fcfb870bf9940f8fda1fee5d1bdf72103604ede8810d1d40c6234bce36",
+    "webHashes": [
+      "c36625c974d757af3eb92434a842122076926e8cf3e44941a51f8e4f9b1057bd",
+      "e446ec83cc2438da3f0763441cff52e8d725a1c7aef90ef4e760e1797c6ce92b"
+    ],
+    "review": "visually verified",
+    "alt": "Ground beef, beans and tomatoes in a bowl of chili",
+    "original": "exec-f729000c-4034-4b6d-b008-e6c6a4c99b8d.png"
+  },
+  "potato-soup": {
+    "files": [
+      "potato-soup-480.webp",
+      "potato-soup-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "06f70499d0e4e2ada4010a40fedb4c882311604430b19c69c0ab08ff9333bbe3",
+    "webHashes": [
+      "b65bb124fc5944baec2bc621c9aed8b2c3b19939383a0e932d923838f4d65eef",
+      "856ff4f8678c948d8a2543556770e378662ac6549c1a45180017fd0dbe89a21e"
+    ],
+    "review": "visually verified",
+    "alt": "Slices of potato in milk broth with parsley",
+    "original": "exec-75959e26-91f2-42f7-80fd-d3379fa7cc7f.png"
+  },
+  "turkey-noodle-soup": {
+    "files": [
+      "turkey-noodle-soup-480.webp",
+      "turkey-noodle-soup-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "6972005cbbbcb7bcd089f88f956489c4fe798602a8d15c25e841a630a0580c2d",
+    "webHashes": [
+      "0ec4b44bc96c13023acfff82b3f8dcd2cefa2d370efe494f820cfc1029b96c2c",
+      "2d75b319553504c441f79735916df0782823e488935169763065367fd260bc4a"
+    ],
+    "review": "visually verified",
+    "alt": "Turkey and noodles with grated carrot and finely chopped celery",
+    "original": "exec-c96cfcb2-889c-4321-8741-9dae04152e9a.png"
+  },
+  "mashed-potatoes": {
+    "files": [
+      "mashed-potatoes-480.webp",
+      "mashed-potatoes-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "521780b5ab5e230b9f76433c93bb664d986f1b3885345a31e988e010b9617cf3",
+    "webHashes": [
+      "0f4f335943987d540892e0af641937052210338c607e7cd2829e2ff557504dfd",
+      "81886fdb1d108cdbea47029f7166fbf5d1f81fef915fc77f1de49520c3f21201"
+    ],
+    "review": "visually verified",
+    "alt": "A pat of butter melting into mashed potatoes",
+    "original": "exec-9d73e3c5-5237-427a-8d58-fb636926c93e.png"
+  },
+  "creamed-potatoes-and-peas": {
+    "files": [
+      "creamed-potatoes-and-peas-480.webp",
+      "creamed-potatoes-and-peas-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "af442504539348c6471ff56aaa88daf30b2d9a2e7a9106960726f4a499c3592f",
+    "webHashes": [
+      "ae4a2cf24535f55d822f28ba1b0fa553199ee390db9e51f591dec63da5483fdf",
+      "743a5677bbb7cfb0a74cf532adb05c04dacf388181d6e2cc68702be58066839b"
+    ],
+    "review": "visually verified",
+    "alt": "Potato cubes and green peas in white sauce",
+    "original": "exec-33825aaa-0410-466e-8ebb-1726044edf9c.png"
+  },
+  "broccoli-casserole": {
+    "files": [
+      "broccoli-casserole-480.webp",
+      "broccoli-casserole-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "585f4008fcbf349448856646247e9c56ae64791f352cb11918f09fce596bf5cf",
+    "webHashes": [
+      "0a99b93548b25dc27ac3aa6bd120f51d08886c14bfc9a526be18b0fc3a1ce3cf",
+      "1dff8b6f0f79a02cbb0cb7cba1af3abe7f8cd61d6c92d3c05491a61dbaa64f1b"
+    ],
+    "review": "visually verified",
+    "alt": "Broccoli and rice casserole with golden crumbs",
+    "original": "exec-fb8b688f-4e82-47f0-a4bc-d95ce7c5a857.png"
+  },
+  "scalloped-pineapple": {
+    "files": [
+      "scalloped-pineapple-480.webp",
+      "scalloped-pineapple-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "d504b6b77d1f1f3e50836500d990fc15ed7c208e828882673b3d817a79b1d584",
+    "webHashes": [
+      "554d640938e4f7eb1ab28685ad95f2b0af9b0801822d60132fda3534af1cd2fb",
+      "3a04c705d7321966ed274fffcb1059512bd6d8330d4832eb6256ea29e0ee1980"
+    ],
+    "review": "visually verified",
+    "alt": "Cubed bread baked in pineapple custard",
+    "original": "exec-6421e2fe-a4d6-4991-9c5d-40e5e775f17b.png"
+  },
+  "corn-casserole": {
+    "files": [
+      "corn-casserole-260.webp",
+      "corn-casserole-350.webp"
+    ],
+    "sizes": [
+      260,
+      350
+    ],
+    "source": "grace_work/sources/food/image-1.png (zero-based cell 5)",
+    "status": "cropped",
+    "sourceHash": "5bc96f26225adea86d20672c972c7a933ba7603cb6582c9d5980930c77c2917b",
+    "webHashes": [
+      "248a0442fb3c7219c30fdf562f3226883bcc403a86e35fe4d4590a375e5c5cba",
+      "ba2b11b864ba1501d7dd6792123f1141f79c28c74a188b1519f3b526dbe2cda4"
+    ],
+    "review": "visually verified",
+    "alt": "Corn kernels under a golden corn muffin crust"
+  },
+  "easy-scalloped-corn": {
+    "files": [
+      "easy-scalloped-corn-480.webp",
+      "easy-scalloped-corn-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "bc3792bf947677d2b7f3b57334de1b74c12894ac9142beb572d57186e3993bb9",
+    "webHashes": [
+      "4171f023e916311897cf32aab4172e861d052e64ba2362411bf13892fec3ecc1",
+      "bf29d78254069d50c28ba2a8111f720e49cbd0bca76e32cec793944cbba3e35d"
+    ],
+    "review": "visually verified",
+    "alt": "Corn and elbow macaroni in melted cheese",
+    "original": "exec-8a5fdcf8-6e3a-4916-8885-7161005dccc1.png"
+  },
+  "potatoes-deluxe": {
+    "files": [
+      "potatoes-deluxe-480.webp",
+      "potatoes-deluxe-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "df0e72876939f46165b1e9a6397f4ee19d8fc4cab96fedee2e6caccd7474bf59",
+    "webHashes": [
+      "fac3e4dc26df0dfbcc350878f3e91ea0592cefe64688cbc6c77befb085c8b451",
+      "4d8a00384b081e7e4a52069858e7e5574063f1c7c8a4ac2717ae2d1ef1edb559"
+    ],
+    "review": "visually verified",
+    "alt": "Hash brown casserole with melted cheese on top",
+    "original": "exec-c841f3e9-800d-450c-a1b2-a517d4667903.png"
+  },
+  "dip": {
+    "files": [
+      "dip-480.webp",
+      "dip-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "437075e6bb695e530b0a04586590b4b2e7f18491a7fb6d88e192f3134fc8f71f",
+    "webHashes": [
+      "348c599c1688819f656e53a3bd6549b2585ad0f08836e52bb063c678c18cc1db",
+      "b35781e1fb232dcefb1ae8ff84a20b7824588ec6828f43806306bae455870946"
+    ],
+    "review": "visually verified",
+    "alt": "Creamy beef, cheese and salsa dip with chips",
+    "original": "exec-21c91b77-6187-4a14-9f91-11e974a87872.png"
+  },
+  "gravy": {
+    "files": [
+      "gravy-480.webp",
+      "gravy-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "68e6bad586995a503fcdd5dbe435eecb88cb5ff9b4b26be7b032662aae0d63ca",
+    "webHashes": [
+      "b5c8be25728cd23c1baf1d471b32e8479298f698ac08d4b2f5fd42f607feea68",
+      "2b28a08449ee97a7cf0d72158a1665dbfd6e13c5bd42f40d0258f1fb1d80880c"
+    ],
+    "review": "visually verified",
+    "alt": "Brown roast gravy and pale skillet gravy in matching gravy boats",
+    "original": "exec-150fa270-1183-4f37-bdeb-c16c993ee2dc.png"
+  },
+  "caesar-salad": {
+    "files": [
+      "caesar-salad-480.webp",
+      "caesar-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "1c06f9a2431f2c4c696b031ab1177866c361538454c3071032345e412f860897",
+    "webHashes": [
+      "1aa39465b32b00b31b8bf506b7631eb6dd1005779edab35a7608eeb091217b72",
+      "17d8f706331bc125b68befa1b39c76482b92ee1c21a6543f7eb43d7f7e16f119"
+    ],
+    "review": "visually verified",
+    "alt": "Romaine with Parmesan and croutons",
+    "original": "exec-d17bd4da-02a3-4349-b20f-9c051650ca4f.png"
+  },
+  "confetti-salad": {
+    "files": [
+      "confetti-salad-480.webp",
+      "confetti-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "3806c2af9b4eeb9145dd9366cd8e7157f34b362f2f3684acf5d18d33392bf9b2",
+    "webHashes": [
+      "26aae19c04b4844e80e094d4a276d8b4beba3df3eea1740c1cb728e91bbecc55",
+      "219c0a23c83f3480f087f0bf06c79ac2c519890553f220e87126eb59ee79363d"
+    ],
+    "review": "visually verified",
+    "alt": "Creamy lemon gelatin with shredded carrots and diced vegetables",
+    "original": "exec-16f6bb36-b9c2-4ee6-b8f1-94d973e747a0.png"
+  },
+  "crab-salad": {
+    "files": [
+      "crab-salad-480.webp",
+      "crab-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "0b436f9996c76092bdd4a8ad2328a1a4bc26bf88d7741080d65bfaf4ea251e4e",
+    "webHashes": [
+      "1913f8f574c686c646ff02f8dce92a514c838e2c2de52d33eb27a33381043b94",
+      "0949fc32bb94a2c3973835a7b8d02847311e751a423cfcb1e1646c2298751765"
+    ],
+    "review": "visually verified",
+    "alt": "Rotini with crab, green peas and red pepper",
+    "original": "exec-2e643eed-4118-485b-8dba-b32d4f664604.png"
+  },
+  "frog-eye-salad": {
+    "files": [
+      "frog-eye-salad-480.webp",
+      "frog-eye-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "6253c9765b7918e5b7deb88d8bd44bbcfa63bf8f5168dd7d43a377cf35e29e8a",
+    "webHashes": [
+      "1c8fbcaedaca6b73a9f4b7a16a724072ba3657380e4dad7329dd7e9bbccbf555",
+      "fd606ae1af1fd5f91eef5afa19fd710e2e6a85fe66b89b02f468da37f9ed826c"
+    ],
+    "review": "visually verified",
+    "alt": "Tiny pasta, pineapple, mandarins and marshmallows in whipped dressing",
+    "original": "exec-ce80951b-b328-40f5-8ab7-0a11ef6b2009.png"
+  },
+  "taco-salad": {
+    "files": [
+      "taco-salad-480.webp",
+      "taco-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "b75131e23df4a447282696fcaf156e2793cedbf4a27823da756258db6e07fe6e",
+    "webHashes": [
+      "922ad0600b74e02135e3da022e38e1646960ce6bfcfef360c505346ca00d9cb9",
+      "2f32bf5b2fcf854d795516bec2b6dafcc5ea8675fcaa5ac0afbbb16c921e860e"
+    ],
+    "review": "visually verified",
+    "alt": "Rotini, beans, vegetables and grated cheese in taco sauce",
+    "original": "exec-fdd91d07-73d6-474c-b5bc-8f288ccb7790.png"
+  },
+  "lemon-salad": {
+    "files": [
+      "lemon-salad-480.webp",
+      "lemon-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "2162551e1a6c36af7c69fd70d22b5979924fb627fe45ee3d3cf14cf664d05c07",
+    "webHashes": [
+      "c3fa980f0d5cb0e19c286b37fa89f83d7e0b1e55d767240b407af345ddf6ed98",
+      "aec143789d6f584d8b6010afa06231ef2677a20966488507d7b6dcc499ada9a3"
+    ],
+    "review": "visually verified",
+    "alt": "Lemon and pineapple salad topped with grated cheese",
+    "original": "exec-b2128b00-285e-45cd-99d6-4bc41f6c3dfe.png"
+  },
+  "strawberry-pretzel-dessert": {
+    "files": [
+      "strawberry-pretzel-dessert-480.webp",
+      "strawberry-pretzel-dessert-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "85f4b4eeabed44136c7e21163c74be4feea08b536f24136a20fc6a84f218e11b",
+    "webHashes": [
+      "5d148b972fc8eb2a86d2fa9b1f8796b63be86677d05a1d78ce40bc186fef5019",
+      "f1c8979b1f5d6db3475eb6510a54a2730698749353bf3b8b9038e4e5bd11d65f"
+    ],
+    "review": "visually verified",
+    "alt": "Strawberry gelatin and cream cheese on a pretzel crumb base",
+    "original": "exec-2e1c74f0-88b7-46b9-a1e1-fcbaaf1d6596.png"
+  },
+  "nippy-salad": {
+    "files": [
+      "nippy-salad-480.webp",
+      "nippy-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "1460bb8e4bc9d55eb5b4f83a1174b37a816544cd020bed189aced5f9cc8239b0",
+    "webHashes": [
+      "2d0317a34fa979c379417260f879cdab98067cec40b57c3f2e63887b1dbacada",
+      "76ad926e0ac2b6995a7495d8991ee9538a03fd8318ca5256844c0c7bf6759598"
+    ],
+    "review": "visually verified",
+    "alt": "Pale lime gelatin with cottage cheese and crushed pineapple",
+    "original": "exec-f2f17957-a730-4443-b7d7-8f79927370c3.png"
+  },
+  "my-christmas-salad": {
+    "files": [
+      "my-christmas-salad-260.webp",
+      "my-christmas-salad-350.webp"
+    ],
+    "sizes": [
+      260,
+      350
+    ],
+    "source": "grace_work/sources/food/image-1.png (zero-based cell 4)",
+    "status": "cropped",
+    "sourceHash": "5bc96f26225adea86d20672c972c7a933ba7603cb6582c9d5980930c77c2917b",
+    "webHashes": [
+      "aa0d28649e79772d5915e7d16d16681870b67023490a5b77cc8fa1148bd8dd1c",
+      "33b14e1fb6e90cc84ad5e68714f503d5f6a69f948410b21d4dfbce03fd03c85b"
+    ],
+    "review": "visually verified",
+    "alt": "Green, creamy white and red layers of Christmas salad"
+  },
+  "cottage-cheese-salad": {
+    "files": [
+      "cottage-cheese-salad-480.webp",
+      "cottage-cheese-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "11fa8431b528e694074742087e519ffe4737d1e084091a770e732f65180b80db",
+    "webHashes": [
+      "2e23ca2440a54d7444c091ca8d7f25968afa556e275a2f380a297b3a3f0340c0",
+      "479c68c9b374ee083978e6b7ca6cad5cb5522342a7068e7209793ccdfac1f482"
+    ],
+    "review": "visually verified",
+    "alt": "Cottage cheese mixed with radishes and green onions",
+    "original": "exec-c289ee71-a66d-462a-ab6a-68a60d7e40fa.png"
+  },
+  "cabbage-slaw": {
+    "files": [
+      "cabbage-slaw-480.webp",
+      "cabbage-slaw-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "18b43681a240d6633c217049293d5d42ba21c61a6e5595aae5f51c922fdcc6fe",
+    "webHashes": [
+      "6f9d7fcf63aced5ed95691d09ecd8c249e8680d02805130295af52a123495f4c",
+      "bb3ae3d815558b2743aa3d0d706d503d718392f679e4fc58fd4241b2b334ed2e"
+    ],
+    "review": "visually verified",
+    "alt": "Creamy slaw with cabbage, carrot and green pepper",
+    "original": "exec-46a0c16a-914d-48d0-94a9-46f24fe1e022.png"
+  },
+  "cabbage-salad": {
+    "files": [
+      "cabbage-salad-480.webp",
+      "cabbage-salad-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "da0546edaff821c292ab487d2511235163de88d8f8f13c76d10263d4593835c8",
+    "webHashes": [
+      "6b78c26c3dc1c522e342dc310fd1f764a701cd2d35dfa886464f831f760425ac",
+      "90ebe9f0fcd339e25bc8c0efe5faceefab9147997866daf9c12cc96a593b7018"
+    ],
+    "review": "visually verified",
+    "alt": "Mixed cabbage salad with cucumber and tomato",
+    "original": "exec-95786cc0-fc03-408e-a58c-da029b115941.png"
+  },
+  "creamed-cucumbers": {
+    "files": [
+      "creamed-cucumbers-480.webp",
+      "creamed-cucumbers-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "ec90c3d82ddd640428b18f8b13e0575363cebd501e26fa015683bb900c8dbbfa",
+    "webHashes": [
+      "2423e501d95795352eeb5299d8e70500d8c109a4fa02393507e89e9bcc50b714",
+      "ef7fac736aa1cb231801dba9071d9843e014fee1457e914135b27ed3b4df0a7d"
+    ],
+    "review": "visually verified",
+    "alt": "Thinly sliced cucumber in a creamy dressing",
+    "original": "exec-1809ad66-9651-42f7-8a11-86725ceaa9a1.png"
+  },
+  "vegetable-pizza": {
+    "files": [
+      "vegetable-pizza-480.webp",
+      "vegetable-pizza-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "72fda94f2c17aa5b91efa80a9a62bf74735904900eb46a20632ff7b5b04ff571",
+    "webHashes": [
+      "39ca6edaf61686567755385b43851a43c8a19f100f2a47ab0b3d7ec6519b110e",
+      "6539f0226922a7dcf69a06a81b9027c3c1db9a5b303deaf84a37e5131ccf884b"
+    ],
+    "review": "visually verified",
+    "alt": "Squares of crescent crust with cream cheese and chopped vegetables",
+    "original": "exec-37ae2032-347a-4d5e-8566-a1e2139baf81.png"
+  },
+  "fruit-dip": {
+    "files": [
+      "fruit-dip-480.webp",
+      "fruit-dip-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "99ccaa5d6b43ead529e6a0a75dcee27e555541c0eea3ee46733e1f58b62afe59",
+    "webHashes": [
+      "ff6b2b691709f63f556fd33cf3b19060ca30d7aa9e64189d0812949360823f42",
+      "2998574fb3316caa6062ca1c49cddd06effcc7e04b004da83628f33e263ba880"
+    ],
+    "review": "visually verified",
+    "alt": "Smooth brown sugar and cream cheese fruit dip",
+    "original": "exec-ba5bb529-c3c3-4b9a-92e5-09c9b17e6e8b.png"
+  },
+  "chocolate-meringue-pie": {
+    "files": [
+      "chocolate-meringue-pie-480.webp",
+      "chocolate-meringue-pie-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "400bec4cf805145c3e9daa312e4e8946345241ffd1457d858ed092d1969ca679",
+    "webHashes": [
+      "15f42cf37416431e84b00d76c11f4781178b37fca8d1ef8c8cbbe8c2828f2e61",
+      "931dd94e7137a319ab3434d120d19477a11422c94e2468630206c75739271205"
+    ],
+    "review": "visually verified",
+    "alt": "Chocolate custard pie under browned meringue",
+    "original": "exec-6e849967-963a-4e9c-901a-45684ad3e9c0.png"
+  },
+  "angel-food-jell-o-dessert": {
+    "files": [
+      "angel-food-jell-o-dessert-480.webp",
+      "angel-food-jell-o-dessert-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "f5f0d2026902f2fdbd105a665adce26540237ff1b57586cbca1854c51e0468fc",
+    "webHashes": [
+      "e8c6b19e9638eb1aac198666efbb2fa332f763cda3f33b760065e403bde64cbf",
+      "d2a2a5fccd7ef3a65394bfc94248cf7a97b20786947c4c78632634d2870b8ec5"
+    ],
+    "review": "visually verified",
+    "alt": "Angel food cake pieces in fluffy lime gelatin",
+    "original": "exec-f8d48bee-bf3c-4c96-a39b-d8c7fd6dc6cd.png"
+  },
+  "butterscotch-pie": {
+    "files": [
+      "butterscotch-pie-480.webp",
+      "butterscotch-pie-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "generated_images/exec-845c0bbc-1401-4089-b7c3-418c2aaf5789.png",
+    "status": "supplied",
+    "sourceHash": "fa071d39a439ca53dcee22456e71f226b631815b9b284678d5589e98b1d37791",
+    "webHashes": [
+      "61f67c2db606d75a05ee047e547fd2157fb542fbac830cccdea22243ba6a4eda",
+      "2c768248b0ed78fb65dd25284bcc8f52ef1412178fe542c92020f74e2da87218"
+    ],
+    "review": "visually verified",
+    "alt": "Butterscotch pie topped with toasted meringue"
+  },
+  "fresh-strawberry-pie": {
+    "files": [
+      "fresh-strawberry-pie-480.webp",
+      "fresh-strawberry-pie-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "5fb43af7ff3b5ed945d0be075fb4f18b2d966ef52a40c6de187a1448ca122f4f",
+    "webHashes": [
+      "48c89c73f75f705091f5cf0a56c33fe7df636588c3b40e036163b39c7682fb30",
+      "6d11f1000a3670c7706cfdca5eba56a02a92d7e0b9de780473549ec4e0d74a94"
+    ],
+    "review": "visually verified",
+    "alt": "Fresh strawberry pie with red glaze and whipped topping",
+    "original": "exec-7bd57ccb-69f2-4496-bbee-4fc64122226c.png"
+  },
+  "lemon-meringue-pie": {
+    "files": [
+      "lemon-meringue-pie-480.webp",
+      "lemon-meringue-pie-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "17b788a7371505247ccd3eef2fd9f98e30175063eff099b0bb99b118daffdab8",
+    "webHashes": [
+      "699abda6d7e61e172a2e8ce788c736ba956f075891ce68b2eb0756ffff535b20",
+      "e620878cae5decfd32a99c22f99adcbb1237af3e9f8cae8d25c2ed6400d900b6"
+    ],
+    "review": "visually verified",
+    "alt": "Lemon pie slice with peaks of meringue",
+    "original": "exec-043f5fe8-1071-484a-bb0b-c38d5310a167.png"
+  },
+  "pecan-pie": {
+    "files": [
+      "pecan-pie-480.webp",
+      "pecan-pie-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "b631cde0a6cef05da6f39e8daeebe9e356f63f146681935f9014ca100e1c372b",
+    "webHashes": [
+      "7f54688ffb02c0f34bdf43c5bfe2c535a17fb3b6d30cb63756b24966e627b2b5",
+      "ffa36b13b7c34b99f3269b4a21fc845538d544092eb7a78424bdbf84714aa264"
+    ],
+    "review": "visually verified",
+    "alt": "Pecans baked in dark syrup filling",
+    "original": "exec-a0d3efaf-d0bf-497b-acf7-2edb398ec3c6.png"
+  },
+  "pumpkin-pie": {
+    "files": [
+      "pumpkin-pie-480.webp",
+      "pumpkin-pie-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "7fa7c6d3a93fdf384082b1508ca2f349a3b14305aa86896c5f4ffc0fbe44f63c",
+    "webHashes": [
+      "54777d422d0f49f710dc25f91e7babd2f30f644f4f7eb79c3e86b0fa54bf6354",
+      "f399d6a0b73a745978b64c759919d1ada6232a9c50aa4890ed8d53effa18b4e9"
+    ],
+    "review": "visually verified",
+    "alt": "Smooth pumpkin filling in a crimped pie shell",
+    "original": "exec-25447ba2-c3dc-4187-866a-4c746e1507fa.png"
+  },
+  "pie-crust": {
+    "files": [
+      "pie-crust-480.webp",
+      "pie-crust-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "d79e8feb159b39c1f2c765e3d1791457ad47c70f04d54716058da1ebb53cfe12",
+    "webHashes": [
+      "5fb0f6346f4d69d5bd71b9152f1057e8b1b8ac4e665c081076a9bff02d750d33",
+      "cc0f592a0a8b08ff25294202de74ade2225a9bbb498e0b93c5201fab0fab8c70"
+    ],
+    "review": "visually verified",
+    "alt": "Pie dough rolled out on a floured board",
+    "original": "exec-34016e7c-87c4-42bc-9aef-954c1d9b3557.png"
+  },
+  "pat-a-pie-oil-pastry": {
+    "files": [
+      "pat-a-pie-oil-pastry-480.webp",
+      "pat-a-pie-oil-pastry-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "b2ac7c621a102cd9c1438cf1235d48b589da84789c08fdb42c2cd36ec8629977",
+    "webHashes": [
+      "2d272fd7a44ba7257430e84f84ce9c755d0abd107db6ca9630ff68f6a71d5517",
+      "421eb017bd74e30703d056a79f364172a7df012ba62fbbce99ca6723b28da7e9"
+    ],
+    "review": "visually verified",
+    "alt": "An empty baked pastry shell with a hand-crimped edge",
+    "original": "exec-80b2065a-95db-4261-b969-7402e3d0d1e8.png"
+  },
+  "fruit-pizza": {
+    "files": [
+      "fruit-pizza-480.webp",
+      "fruit-pizza-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "bb4c2076ff2d98d117d71d2a608bd475082a01c8350b3848b429e1f8a1416f5b",
+    "webHashes": [
+      "6448240622df8a4db454044213e5ea3532a32e0a7c9b5cad8551bb8d83a66191",
+      "35917e56d54ccc2c0c54af37aeb35646696f0569ce76e817b2109d31082af374"
+    ],
+    "review": "visually verified",
+    "alt": "Fruit arranged on pudding and a sugar cookie crust",
+    "original": "exec-08c1f68b-89cf-44d9-a78e-5bfd95839e26.png"
+  },
+  "chocolate-sheet-cake": {
+    "files": [
+      "chocolate-sheet-cake-480.webp",
+      "chocolate-sheet-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "b1c865bcaa1584eb42ca8d314d4e3d3cba9de58e2dbcede0b5d6b8f70b8778c8",
+    "webHashes": [
+      "2e2fd7b50f30179abbd183bf5a974bf0d5def4b4da60394074a170fc372acc7d",
+      "51844f3b09b86471733e9c738f033d0056eb762f65bfebf2b690da4b31f48332"
+    ],
+    "review": "visually verified",
+    "alt": "Chocolate sheet cake with frosting and chopped nuts",
+    "original": "exec-04f3c534-4bca-4f19-b36d-bb5128232d37.png"
+  },
+  "cookies-and-cream-cake": {
+    "files": [
+      "cookies-and-cream-cake-480.webp",
+      "cookies-and-cream-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "1723514e9a9e771e56c6eebe063b1ef5d5283a6d104cecc1923acded8a2c7a96",
+    "webHashes": [
+      "147a16f623219fdc16ba9ba4283d59aaa945fe80ae3c0d337679a2bc2462e2fd",
+      "681df10c5f3048da3f1e86e55a477a8c2d7722aa66c420e3234a9f369fd1ed37"
+    ],
+    "review": "visually verified",
+    "alt": "Cake with chocolate sandwich cookie pieces under whipped topping and syrup",
+    "original": "exec-974c4ed8-ebba-4627-a477-8a4c11cb177b.png"
+  },
+  "moon-cake": {
+    "files": [
+      "moon-cake-480.webp",
+      "moon-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "7777b0d01d5e19868efacabde4ebd67054c65b02461e3bd9052d5b06274741c7",
+    "webHashes": [
+      "7a25f027863ea80d9aa222e7f64e42e9a731d7d2d2af5bb1155508783f2c6dea",
+      "4f767249f181b49c3eefee77737425f3500f4117108190846b447f6293711b80"
+    ],
+    "review": "visually verified",
+    "alt": "Puffy pastry base, vanilla pudding and whipped topping with chocolate syrup",
+    "original": "exec-6f5ab267-874b-4260-a2e8-05f35159c466.png"
+  },
+  "hawaiian-wedding-cake": {
+    "files": [
+      "hawaiian-wedding-cake-480.webp",
+      "hawaiian-wedding-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "aa9775763fecbe6290592f46236282629cb303f0d6c2ec29e960bed58879c0fc",
+    "webHashes": [
+      "2656b6c70cdeddf8a5b2e03f8d88df1087a246961f37b0b4e2c1e0ca2b3b9806",
+      "821375c1f5e980230b4fcae3025aafd547cc89f35823041551df969efe5e55ac"
+    ],
+    "review": "visually verified",
+    "alt": "Yellow cake with pineapple, chopped nuts and coconut",
+    "original": "exec-a8377e60-8bf7-4be5-a5df-eb57be2829c4.png"
+  },
+  "7-up-lemon-cake": {
+    "files": [
+      "7-up-lemon-cake-480.webp",
+      "7-up-lemon-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "4ffe898c0bc4b2fdbc103cc30cb28cf3e97747c8e46010613eae3e03ead001a1",
+    "webHashes": [
+      "519e15fcdc565e638cf455285eebe3a88cbed53e941821495c74454fed3b98e5",
+      "c79c8a7e0268371f39c982ce073459c062452ce68005d3069a04ac3b34d23ef7"
+    ],
+    "review": "visually verified",
+    "alt": "Orange gelatin streaks in yellow cake with whipped topping",
+    "original": "exec-fdd20d8f-7e76-4868-8b6e-ee559e438ef1.png"
+  },
+  "fluffy-marshmallow-frosting": {
+    "files": [
+      "fluffy-marshmallow-frosting-480.webp",
+      "fluffy-marshmallow-frosting-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "a4c2ae7a97467b74fb42e010e37bd5402a9ee4f5d990bf5a7e85508e00528abc",
+    "webHashes": [
+      "2f51abede0fe459ba07d490e346f256b55b0b05e4268cca5c5a71a86ea600225",
+      "ff8b3ae2ed3820d096a2bc1f9c57f33d4a1f3ec72c9937874023276e65ada6c6"
+    ],
+    "review": "visually verified",
+    "alt": "White marshmallow frosting holding soft peaks on the beaters",
+    "original": "exec-bc3097e4-af6e-4d6b-aa7c-4d6782f9a06d.png"
+  },
+  "german-chocolate-cake": {
+    "files": [
+      "german-chocolate-cake-480.webp",
+      "german-chocolate-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "4881729bcff9dc49d10995ed471c9659d01fc3638e5024528024d478848c6d63",
+    "webHashes": [
+      "ac492029f82d93582026790315b5875c8ced14698b028f407a482edc5705a6ef",
+      "4e05177bc9b74a011033e83342b42f561096ecf42df993f083429110f5f55702"
+    ],
+    "review": "visually verified",
+    "alt": "Chocolate layers with coconut pecan frosting between and on top",
+    "original": "exec-cf68388d-d136-4b6b-9f6b-be667458d365.png"
+  },
+  "coconut-pecan-frosting": {
+    "files": [
+      "coconut-pecan-frosting-480.webp",
+      "coconut-pecan-frosting-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "9f691f2c0c630ce4e88b5abbf38d0588286298f3516693ddaf0ad35d0fe90c5c",
+    "webHashes": [
+      "21f018fd3f4487b3411b9136d7886f2a62fb86817c0580b103f5315379946267",
+      "55d3b4e0397c5ee46471787f9240f5940e0ff180b27524e194f1d1c50e85b153"
+    ],
+    "review": "visually verified",
+    "alt": "A bowl of golden frosting with coconut and chopped pecans",
+    "original": "exec-3bcb7c23-cd36-41dc-9016-19ec214fca77.png"
+  },
+  "chocolate-fudge-frosting": {
+    "files": [
+      "chocolate-fudge-frosting-480.webp",
+      "chocolate-fudge-frosting-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "0100a104f8944e14fb5339522af62825954266f85e163d703863c180e91aee74",
+    "webHashes": [
+      "1e271aa66589e90a68783e06915417861e9fd6fe7f5b2c86e296083a40a620ee",
+      "2fb762caa9cff422b0422728193d136a5be1b3ed1777b039c7b00cbe8e577a8b"
+    ],
+    "review": "visually verified",
+    "alt": "Thick chocolate fudge frosting on a spatula",
+    "original": "exec-3b33fa99-ab5a-4a98-b06a-9167d985daed.png"
+  },
+  "red-devil-s-food-cake": {
+    "files": [
+      "red-devil-s-food-cake-480.webp",
+      "red-devil-s-food-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "58540236637a5f1841f609ee17331b33cccc8dad7248e402d2b71a3a26b9e1fb",
+    "webHashes": [
+      "55c14ef9a46c9ebb8d885859f9a1a1113ce867540cead50a2c515ea8250a9e68",
+      "72206a06e4e34ae96649be3d689145fbf52d112900985936610e069ccfb6030f"
+    ],
+    "review": "visually verified",
+    "alt": "A square of plain reddish brown cocoa cake",
+    "original": "exec-429947bf-bf07-4283-9aa6-3858183f296e.png"
+  },
+  "carrot-cake": {
+    "files": [
+      "carrot-cake-480.webp",
+      "carrot-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "generated_images/exec-4cc0ccbe-7dda-42d0-bd18-a163bbc82557.png",
+    "status": "supplied",
+    "sourceHash": "41f4ca8bcf0569a31104d27143be01540cec9fb935e7607ae09ae98ad886e7aa",
+    "webHashes": [
+      "3551bfcc10d13e0841b92bec19abfc8558fa00fea8d1d4e47dabac1227c5fcc6",
+      "69f9682ca3a2d72f44795b102d9c5d93c27a979c2450be9f11c992c9ef2d3dc2"
+    ],
+    "review": "visually verified",
+    "alt": "Carrot cake with chopped nuts in cream cheese icing"
+  },
+  "frosting-for-cinnamon-rolls": {
+    "files": [
+      "frosting-for-cinnamon-rolls-480.webp",
+      "frosting-for-cinnamon-rolls-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "7060c6e4dabefa5ec6c0eb8ec2fb131c2cbb6d287fe26f91f65dbd9f66f6bc12",
+    "webHashes": [
+      "15a30614405013bb4d2f298d42a5b1868b87a58159b5b91f65e1e60b360817cc",
+      "e710234e9e7bf91248d2260a90f5bd2056c6f8d8f29d4f5c3470b703594baac8"
+    ],
+    "review": "visually verified",
+    "alt": "Pale maple-flavored glaze falling from a spoon",
+    "original": "exec-f0925526-0d0f-4d65-bcb2-9683167b265c.png"
+  },
+  "easy-coffee-cake": {
+    "files": [
+      "easy-coffee-cake-480.webp",
+      "easy-coffee-cake-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "deaed105ba3c7ea27632af093020c1cc360b4171253c400833ec599adb4d34be",
+    "webHashes": [
+      "e26ee80f7a8869209d7f48b9baf5b39554db070f278ac3c32f27dabf5770752e",
+      "7b49c337c44aa4eb2190d21be81ca6482bcd2bd52ac99de9f040c5a9a85f2205"
+    ],
+    "review": "visually verified",
+    "alt": "A square of coffee cake sprinkled with cinnamon sugar",
+    "original": "exec-4080b5af-3476-487a-9a67-2f1899a90ef6.png"
+  },
+  "oatmeal-refrigerator-cookies": {
+    "files": [
+      "oatmeal-refrigerator-cookies-480.webp",
+      "oatmeal-refrigerator-cookies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "d0b2968561922c66c327830c2db84b2c49444e850af13296fa23d422e9ee1f8b",
+    "webHashes": [
+      "de271ca0a28cc5921722e0aee645f9071657a6525beeefd3873909b8389f9360",
+      "b2100b549ebeb69c365ba55c19da83614ffcc9ceba70ffd383b0d9e8ebcb0fd9"
+    ],
+    "review": "visually verified",
+    "alt": "Thin rounds of sliced oatmeal cookies",
+    "original": "exec-815f6252-d3d9-412a-a95f-05117cd75409.png"
+  },
+  "kringla": {
+    "files": [
+      "kringla-480.webp",
+      "kringla-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "generated_images/exec-7251d8aa-934d-49ac-8313-ae8a0f0f1daa.png",
+    "status": "supplied",
+    "sourceHash": "a5a8a0d50551a7baf49021950542a1738ad16c8b5826aa1e850815a15bf1b85a",
+    "webHashes": [
+      "17aaf4bfa13556ab867dda331b2b4c4e983c55c8142690c54bd31960240a87c8",
+      "7a855219d90fad2f0a4da7699b2771191d824a2bb707520497ee04c484863634"
+    ],
+    "review": "visually verified",
+    "alt": "Soft pale figure-eight Kringla on a plate"
+  },
+  "oatmeal-chocolate-chip-cookies": {
+    "files": [
+      "oatmeal-chocolate-chip-cookies-480.webp",
+      "oatmeal-chocolate-chip-cookies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "07e5ef7f1690a5d9d61697f593d4c715c906e5285a653d863895ea439f59068b",
+    "webHashes": [
+      "2d0612f6df2986612b7285cbccc152893949b945d00c8099b67ed1e83ad6c154",
+      "1c1c69cd29a6eae7483ed8c8e048abc6914f0bac59353aa6850e268dd5b5b6f4"
+    ],
+    "review": "visually verified",
+    "alt": "Oatmeal drop cookies with chocolate chips",
+    "original": "exec-36208dad-2432-44af-af90-cb19f410d7a0.png"
+  },
+  "chocolate-chip-cookies": {
+    "files": [
+      "chocolate-chip-cookies-480.webp",
+      "chocolate-chip-cookies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "generated_images/exec-e9fb3b8d-cc8e-4c14-907f-ba0043096d10.png",
+    "status": "supplied",
+    "sourceHash": "a9c3811579f3067ed424b9311ccff7275f13878147ab0064266831de9ccef8d5",
+    "webHashes": [
+      "f866d000450d71ca79f55dbfb9a1f7d27c9bb4f4749aa94969356ab3b33d1623",
+      "0c7d7068a969ce63255792a64f224ad0dcca3e879d076ad08802d576a140d250"
+    ],
+    "review": "visually verified",
+    "alt": "Chocolate chip cookies on a plate and cooling rack"
+  },
+  "cherry-chocolate-bars": {
+    "files": [
+      "cherry-chocolate-bars-480.webp",
+      "cherry-chocolate-bars-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "a79ccf09862a44527653d3b7c3d13bed17f9bb27655691b70123c81eb12c4cb9",
+    "webHashes": [
+      "a1cf72e7913c48e6f8e53dcfd6cd0fe1c33ff4e214b8c0ae96b470b7f2405f0f",
+      "d2ab840e867372cc1e767c247fd578e060055232545d0b53a9a5e0a5baa04fc7"
+    ],
+    "review": "visually verified",
+    "alt": "Frosted chocolate bars with cherries baked into the crumb",
+    "original": "exec-973026b3-3cd3-479e-bc78-d80d5ff13439.png"
+  },
+  "bars": {
+    "files": [
+      "bars-480.webp",
+      "bars-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "9b3473a18efc0795e00e695cf69a7838243c5248b8fcbdd3d22259ee54ca0ccd",
+    "webHashes": [
+      "640392a65f936e5e18833d9335c25fae17e8950b5fc7fb3a40daca5ba8ca5b2c",
+      "0339b8ba9a3d7b01e931b491494954d0f99b8f2b3cf9efe9d07eac19747884e8"
+    ],
+    "review": "visually verified",
+    "alt": "Golden cake mix bars with a baked cream cheese layer",
+    "original": "exec-a68e605a-c855-45ae-8483-23a6825ce078.png"
+  },
+  "peanut-butter-cookies": {
+    "files": [
+      "peanut-butter-cookies-480.webp",
+      "peanut-butter-cookies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "8eeb0b6876fb685deadda1254a3d78292a42bbad8e99dffa5290d5088da99347",
+    "webHashes": [
+      "b02da6fc512663b5da6f64392849a5eb73257963d1efe2745fe388c2624f022d",
+      "73e1dff59339731fed92282c2a4a88f8f5879b89bc880abaee1fdce48f883774"
+    ],
+    "review": "visually verified",
+    "alt": "Peanut butter cookies pressed with a fork",
+    "original": "exec-4147da82-5431-4db8-9e66-3cb8c87dd2fe.png"
+  },
+  "blonde-brownies": {
+    "files": [
+      "blonde-brownies-480.webp",
+      "blonde-brownies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "7efdd10a4a8c60bd3d57a4df1729eff5fc3722688f94c9cccff41bf783ec7675",
+    "webHashes": [
+      "505696107e23ddc3f5ce332088abc474f8ae41280ec326ac8cf8302ebdeac6cb",
+      "3260cf7ee45004005a2b939ca0bba27826db65d631a854150c263557351b7549"
+    ],
+    "review": "visually verified",
+    "alt": "Golden brown sugar bars with chocolate chips",
+    "original": "exec-aa28759e-edba-46b8-b39f-8ef23aa1719e.png"
+  },
+  "banana-bars": {
+    "files": [
+      "banana-bars-480.webp",
+      "banana-bars-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "38d275b329d0104716f8c8dd86150085e9e05629f90a9780133d889f02529748",
+    "webHashes": [
+      "395808ed91497398fc4fb5a34402a1d30012523b28633aa75a39ccddf1e4c3a5",
+      "bb7298f1c9074517b68aa6e10f25bfe73d131c16b8d8feb9d8aba0604a2e3140"
+    ],
+    "review": "visually verified",
+    "alt": "Banana bars with pecans and powdered sugar",
+    "original": "exec-27fdf4f9-f010-451e-a329-ee6435f8ddac.png"
+  },
+  "krispy-treats": {
+    "files": [
+      "krispy-treats-480.webp",
+      "krispy-treats-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "4a7e59c408947ef719458a486ed833e79935ceeee2ece3aba74c31c554bc59c4",
+    "webHashes": [
+      "a37253bf5a532d40dd96dc1ab5c0a25a7fb3347c5617f724b64fb389742c03dc",
+      "e8fe2f4dcd746da43675a220a6a600bda06c9f11ddb2b7858968594714f476eb"
+    ],
+    "review": "visually verified",
+    "alt": "Caramel-coated marshmallows rolled in crisp rice cereal",
+    "original": "exec-0f9a5733-0bb5-49b6-8730-f1cd34474d7e.png"
+  },
+  "thumbprint-cookies": {
+    "files": [
+      "thumbprint-cookies-480.webp",
+      "thumbprint-cookies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "5b283e21473005a558852d7a870c389173a4b75fa3c31c9f98d39631bbf37ec0",
+    "webHashes": [
+      "641fb5a404889d65da4a0c289ff5c6880e6603e0e936b9bd50e6ac8784723076",
+      "93b23541da3f63c9d5df981a09f19797c5b943dfdbb31d71a7fa319ee070362c"
+    ],
+    "review": "visually verified",
+    "alt": "Nut-coated thumbprint cookies with frosting centers",
+    "original": "exec-1b829a4e-711e-473e-a6ac-14f9c51e245d.png"
+  },
+  "sugar-cookies": {
+    "files": [
+      "sugar-cookies-480.webp",
+      "sugar-cookies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "66991e89a9dd8d641ead39490ee40fcd232b168f5e9f2b579057c77a2f2dbec3",
+    "webHashes": [
+      "3e66fbac818c70c273c648f22a0f8024ec7f2af937cb0171856fa57edde29d69",
+      "478b903eb629b68bb30fe57b27e25bcaac1cfadbbabf7f3e9052fb2ec81f4dc1"
+    ],
+    "review": "visually verified",
+    "alt": "Flattened round sugar cookies sparkling with sugar",
+    "original": "exec-884f93d5-01aa-41c7-ab53-431398003c33.png"
+  },
+  "opal-s-soft-applesauce-cookies": {
+    "files": [
+      "opal-s-soft-applesauce-cookies-480.webp",
+      "opal-s-soft-applesauce-cookies-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "73292b9df0cefd3f8276c5c968d2a84a6db5222fdb7747a951c44cdaf06f64cd",
+    "webHashes": [
+      "f1c3e825d7d33e926914a8f114c0af2757710dd05e29b29e12ea2d8cf2dfdb84",
+      "5a97b335db98f5086c1db168bf9c9ed4169a33fc05bac79ddef892a12b0e5716"
+    ],
+    "review": "visually verified",
+    "alt": "Soft applesauce cookies with raisins and cinnamon sugar",
+    "original": "exec-dedeebf8-cc94-4a53-a2c0-f470c6254faa.png"
+  },
+  "puppy-chow": {
+    "files": [
+      "puppy-chow-480.webp",
+      "puppy-chow-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "1de71fb543b1d7c7c34bdfa885e27d51e40a3b425f4ff03a9186269ecd9c8057",
+    "webHashes": [
+      "018b06cb70ed3dd9639283aa44ec4f3c946a402e4f212e0c94a449b6eba153f0",
+      "f8d1947e211f7fc0d6cb580a94d2f200e569bc63a9e8854f0e45e260f59a6713"
+    ],
+    "review": "visually verified",
+    "alt": "Cereal squares coated in chocolate, peanut butter and powdered sugar",
+    "original": "exec-a864a01a-98bc-49e3-9f14-b0db2774fa42.png"
+  },
+  "caramel-popcorn-or-balls": {
+    "files": [
+      "caramel-popcorn-or-balls-480.webp",
+      "caramel-popcorn-or-balls-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "43b4c8aaf935d48edbcfadfcd2a35d724010ace41b95388e7a2997543cb82f71",
+    "webHashes": [
+      "b4bac896c5d015ba34bbb87ff00ba87ceac78745ccc3ba55519f838600f24cd9",
+      "a95b2687bb361fd1bc56e3b6c5e42d14191183a7ceb5ac1a9d411a9a987e97ff"
+    ],
+    "review": "visually verified",
+    "alt": "Popcorn shaped into caramel-coated balls",
+    "original": "exec-5b15fe37-8e42-4017-9613-04f11cae10a4.png"
+  },
+  "mints": {
+    "files": [
+      "mints-480.webp",
+      "mints-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "abdf59c4880740aaf150484bee266d4c4295c65f3b28e1b2affbb26197e48da8",
+    "webHashes": [
+      "6f480c20e401a187b340f2146acbdb8a889354d5c7f0eb6d077afda650f28b0a",
+      "464465d95c6e287597c95751ef5a3d92addd2d4667c9f33e83cc759f2c896ce2"
+    ],
+    "review": "visually verified",
+    "alt": "White molded cream cheese mints in rose and leaf shapes",
+    "original": "exec-2d341ef8-a052-4b84-b14e-2e627ebcf027.png"
+  },
+  "salsa": {
+    "files": [
+      "salsa-480.webp",
+      "salsa-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "e2134176b88a5bfd42e3a0e73dfc3d569214c88047cdfd1d20389932c8748e44",
+    "webHashes": [
+      "3872f6b787bee668dc6b19596a1683fea29ebafa527471de005479a0467d636b",
+      "5768f2e2ec4a385d7aebe2e81524308ed12c149965c1f90f49128490b1bd58db"
+    ],
+    "review": "visually verified",
+    "alt": "Thick cooked tomato salsa with peppers and onion",
+    "original": "exec-f16025be-6f39-4151-9cba-9f25487ed698.png"
+  },
+  "sweetened-condensed-milk": {
+    "files": [
+      "sweetened-condensed-milk-480.webp",
+      "sweetened-condensed-milk-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "0d80c0bb327ea255c7a0ea62e0731f8662998adae946bcb3629d0474785308d0",
+    "webHashes": [
+      "13a0f16c208e2124c4f2d74e2e026ce3c6bacf0b5a23b126e1751a2e8a4eef7a",
+      "3fc1aa4463fbd610134d69b26022512f71f5c30a6605fdb8d188c82e2b85417d"
+    ],
+    "review": "visually verified",
+    "alt": "A spoonful of thick homemade sweetened condensed milk",
+    "original": "exec-3a9be368-9bdf-450d-8293-ac1581aac210.png"
+  },
+  "strawberry-or-raspberry-freezer-jam": {
+    "files": [
+      "strawberry-or-raspberry-freezer-jam-480.webp",
+      "strawberry-or-raspberry-freezer-jam-1120.webp"
+    ],
+    "sizes": [
+      480,
+      1120
+    ],
+    "source": "Native ImageGen",
+    "status": "generated",
+    "sourceHash": "633af26cbe7caf6f1ed9a6c0a9d21a6beeaf1ecea6a2f04d2d87fd0a2db4fe9b",
+    "webHashes": [
+      "3e07f1eb55eb3b1c230b26dc247556f5b990e7e132a562476da2930df977207a",
+      "043dd83f1d7fc25c885786ff9407c59e956dbf234ba6ba8d2d50d927b8b5a58f"
+    ],
+    "review": "visually verified",
+    "alt": "Strawberry jam in a freezer container",
+    "original": "exec-f817c2fe-f490-4695-ae77-de4f728b9b4a.png"
+  }
+}

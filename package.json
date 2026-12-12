@@ -9,10 +9,10 @@
   "scripts": {
     "dev": "vite",
     "generate:editorial": "node scripts/generate-editorial.mjs",
-    "build": "npm run generate:editorial && vite build",
+    "build": "npm run generate:editorial && vite build && node cookbook/build.mjs",
     "lint": "npm run generate:editorial && html-validate index.html story/index.html carmen/index.html vision/index.html hour/index.html press/index.html writing/index.html",
     "preview": "vite preview",
-    "check:build": "node scripts/check-build.mjs",
+    "check:build": "node scripts/check-build.mjs && node cookbook/check.mjs",
     "build:review": "npm run build",
     "preview:review": "vite preview",
     "preview:local": "powershell -NoProfile -File scripts/preview-local.ps1"
