@@ -19,6 +19,23 @@
           "value": "nosniff"
         }
       ]
+    },
+    {
+      "source": "/mombook/downloads/use-them-with-my-love.pdf",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/pdf"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=\"use-them-with-my-love.pdf\""
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,59 @@
+{
+  "heading": "Cooking & Keeping Food",
+  "intro": "Use a food thermometer to check these minimum internal temperatures.",
+  "rows": [
+    [
+      "Beef, pork, veal and lamb steaks, chops and roasts",
+      "145°F, then rest 3 minutes"
+    ],
+    [
+      "Ground meat, except poultry",
+      "160°F"
+    ],
+    [
+      "Poultry, including ground poultry and stuffing",
+      "165°F"
+    ],
+    [
+      "Fish",
+      "145°F"
+    ],
+    [
+      "Egg dishes",
+      "160°F"
+    ],
+    [
+      "Casseroles and reheated leftovers",
+      "165°F"
+    ]
+  ],
+  "notes": [
+    "Keep the refrigerator at 40°F or below and the freezer at 0°F or below.",
+    "Refrigerate perishable dishes within 2 hours, or within 1 hour when the temperature is above 90°F. Divide large batches among shallow containers for quicker cooling.",
+    "Thaw and marinate food in the refrigerator.",
+    "When holding cooked food hot for serving, keep it at 140°F or higher.",
+    "Use pasteurized eggs in recipes served without fully cooking the eggs."
+  ],
+  "sources": [
+    [
+      "https://www.fda.gov/food/buy-store-serve-safe-food/safe-food-handling",
+      "FDA",
+      "Safe Food Handling"
+    ],
+    [
+      "https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety",
+      "FoodSafety.gov",
+      "4 Steps to Food Safety"
+    ],
+    [
+      "https://ask.fsis.usda.gov/article/At-what-temperature-should-I-hold-hot-foods",
+      "USDA FSIS",
+      "At what temperature should I hold hot foods"
+    ],
+    [
+      "https://www.fda.gov/food/buy-store-serve-safe-food/what-you-need-know-about-egg-safety",
+      "FDA",
+      "What You Need to Know About Egg Safety"
+    ]
+  ]
+}

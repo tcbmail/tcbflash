@@ -5,3 +5,5 @@ favicon.svg -text
 public/assets/fonts/*-LICENSE.txt -text
 public/toilet/** -text
 public/grandmasgoodies/** -text
+public/mombook/** -text
+mombook/** text eol=lf

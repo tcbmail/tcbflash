@@ -106,6 +106,7 @@ const games = [
 ];
 const gameImages = new Set(games.flatMap(game => game.images.map(name => game.path + '/assets/' + name + '.webp')));
 const cookbookImages = new Set(['grace.webp','love.webp',...Object.values(JSON.parse(await readFile('cookbook/images.json','utf8'))).flatMap(row => row.files)].map(file => 'grandmasgoodies/images/' + file));
+const lindaImages = new Set(Object.values(JSON.parse(await readFile('mombook/images.json','utf8'))).flatMap(row => row.files.map(f => 'mombook/images/' + f.file)));
 const gameFiles = Object.fromEntries(games.map(game => [game.path, []]));
 const allFiles = await readdir(root, { recursive: true });
 for (const file of allFiles) {
@@ -117,7 +118,7 @@ for (const file of allFiles) {
   const game = relative.split('/')[0];
   if (Object.hasOwn(gameFiles, game)) gameFiles[game].push(relative);
   if (/\.(jpe?g|webp)$/i.test(relative)) {
-    assert(relative === 'social-card.jpg' || relative.startsWith('assets/photos/') || gameImages.has(relative) || cookbookImages.has(relative), 'Unexpected image in build: ' + relative);
+    assert(relative === 'social-card.jpg' || relative.startsWith('assets/photos/') || gameImages.has(relative) || cookbookImages.has(relative) || lindaImages.has(relative), 'Unexpected image in build: ' + relative);
   }
   if (gameImages.has(relative)) {
     const metadata = await sharp(absolute).metadata();
