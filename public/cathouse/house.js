@@ -435,6 +435,12 @@ function player(c,g){
   const lift=g.jump?Math.sin(g.active/.58*Math.PI)*114:g.stun?5*Math.abs(Math.sin(t*17)):0
   const flop=k.id===0?Math.sin(g.active/.55*Math.PI):0
   o(p.x,p.y+5,30,11,shade)
+  if(g.grace>0){
+    const radius=52+Math.sin(t*7)*2
+    o(p.x,p.y-31,radius,radius,'#9dfff858','#1c7883',5)
+    o(p.x,p.y-31,radius,radius,null,'#98fff7',3)
+    lineHalo(c,p,radius,g.grace)
+  }
   if(g.active)o(p.x,p.y,42,17,'#fff59177',white,2.6)
   c.save()
   if(g.hiding||g.active&&k.id===7)c.globalAlpha=.53
@@ -452,6 +458,10 @@ function player(c,g){
   }else if(!g.active)at(p.x,p.y-lift-88+Math.sin(t*5)*3,0,1,1,()=>path('M-10 -5H10L0 6Z','#ff5370',ink,3))
 }
 
+function lineHalo(c,p,r,grace){
+  c.beginPath();c.arc(p.x,p.y-31,r,-Math.PI/2,Math.PI*2*grace/3-Math.PI/2)
+  c.strokeStyle=white;c.lineWidth=4;c.stroke()
+}
 function effect(c,f,zoom){
   const t=f.age/f.life,{at,oval:o,line}=pen(c)
   c.save()
@@ -510,8 +520,10 @@ export function render(canvas,g,touch){
     item(c,it,t)
     c.globalAlpha=1
   }}))
-  layers.push({y:g.dad.y,draw:()=>dad(c,g)},{y:g.bot.y,draw:()=>vacuum(c,g)},{y:g.jump?2000:p.y,draw:()=>player(c,g)})
+  layers.push({y:g.bot.y,draw:()=>vacuum(c,g)})
+  if(!g.capture)layers.push({y:g.dad.y,draw:()=>dad(c,g)},{y:g.jump?2000:p.y,draw:()=>player(c,g)})
   layers.sort((a,b)=>a.y-b.y).forEach(layer=>layer.draw())
+  if(g.capture)return
   const near=targets(g)[0],{oval:o,at,path}=pen(c)
   for(const it of visible){
     if(it.broken)continue

@@ -45,7 +45,53 @@ for(const id of [0,7]){
   Object.assign(g.dad,{x:320,y:268})
   tick(g,{...swipe,power:id===7})
   assert.equal(g.caught,id===7?0:1)
-  assert.equal(Math.ceil(g.time),id===7?90:86)
+  assert.equal(Math.ceil(g.time),90)
+}
+
+// A capture suspends the simulation, even if the player holds both controls.
+// Exercise three pickups with every cat and check the moment immunity expires.
+for(const k of cats){
+  const sounds=[],round=createRound(k,name=>sounds.push(name))
+  const captions=new Set()
+  assert.equal(round.lives,3)
+  for(let i=0;i<3;i++){
+    const target=round.items.find(it=>!it.broken&&!it.w&&it.room===i+1)
+    const pos={x:target.x,y:target.y}
+    Object.assign(round.p,pos);Object.assign(round.dad,pos)
+    tick(round,swipe)
+    const {capture,score,time,crimes,elapsed,cost}=round
+    assert(capture);assert(target.broken);assert.equal(round.lives,2-i)
+    captions.add(capture.message)
+    const broken=round.items.filter(it=>it.broken)
+    assert.equal(broken.length,i+1)
+    let frames=0
+    while(round.capture&&!round.ended&&frames++<270)tick(round,{x:1,y:1,swipe:true,power:true})
+    assert(frames<270)
+    assert.deepEqual([round.score,round.time,round.crimes,round.elapsed,round.cost],[score,time,crimes,elapsed,cost])
+    assert.deepEqual(round.items.filter(it=>it.broken),broken)
+    assert.equal(round.caught,i+1)
+    if(i===2){
+      assert(round.ended&&round.capture===capture)
+      assert.equal(round.grace,0)
+      assert(time>0)
+      tick(round,swipe,60);assert.equal(round.time,time)
+      break
+    }
+    assert.equal(round.capture,null);assert.equal(round.ended,false)
+    assert.deepEqual([round.p.x,round.p.y,round.grace],[320,268,3])
+    Object.assign(round.dad,{x:320,y:268,wait:5})
+    round.guilt=5
+    tick(round,{x:.2},179)
+    assert.equal(round.grace>0,true);assert.equal(round.caught,i+1)
+    // Clear this synthetic disturbance and end the full three seconds.
+    round.guilt=0;tick(round)
+    assert.equal(round.grace,0)
+  }
+  assert.equal(captions.size,3)
+  assert.equal(captions.has('TIPPY: PLEASE LIFT WITH YOUR LEGS.'),k.id===0)
+  assert.equal(sounds.filter(s=>s==='protest').length,3)
+  assert.equal(sounds.filter(s=>s==='heave').length,k.id===0?3:0)
+  assert.equal(sounds.filter(s=>s==='return').length,2)
 }
 const barney=make(8)
 tick(barney,{...special,x:1},30)
@@ -63,7 +109,7 @@ Object.assign(robot.bot,{x:320,y:268})
 tick(robot);assert(robot.stun>0&&robot.repel>0)
 const quiet=make(0)
 tick(quiet,{},5399);assert(quiet.time>0&&quiet.time<.02)
-tick(quiet,{},2);assert.equal(quiet.time,0)
+tick(quiet,{},2);assert.equal(quiet.time,0);assert(quiet.ended&&!quiet.capture&&quiet.lives===3)
 assert.equal(summary(quiet).rank,'Suspiciously Innocent')
 
 // Flood-fill all walkable cells from spawn. Exercise each item from a legal,
@@ -87,4 +133,4 @@ for(const [it,pos] of found){
   assert(run.items.find(b=>!dist(b,it)).broken)
   assert.equal(run.crimes,1)
 }
-console.log('Cat House PASS: all 10 powers, '+found.size+' reachable crimes, collision, hiding, hazards, combos and timer.')
+console.log('Cat House PASS: 10 powers, '+found.size+' reachable crimes, 30 cuddles, immunity, collision, hiding, hazards, combos and timer.')

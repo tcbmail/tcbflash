@@ -44,17 +44,19 @@ export function pen(c){
   return {oval,box,path,line,grad,at}
 }
 
-export function cat(c,k,time=0,walk=0,pose='normal',portrait=false){
+export function cat(c,k,time=0,walk=0,pose='normal',portrait=false,dangle=1){
   const {oval:o,path:p,line:l,grad:g,at}=pen(c)
   const {id:i,fur:f,stripe:s,eye,collar}=k
   const big=i===0, orange=i<3, tux=i===4||i===5, spot=i>=8, dark=i===7, fancy=i===3
   const bib=dark?'#504a68':tux?'#fffdf3':milk
   const beat=Math.sin(time*(big?13:19))*walk, sit=pose==='sit'
+  const held=pose==='held'||pose==='protest',kick=Math.sin(time*12)
+  const yelling=pose==='protest'
   const flip=fn=>{for(let z of [-1,1])at(0,0,0,z,1,()=>fn(z))}
   const shadow='rgba(104,38,55,.20)'
   const light=orange?'#ffcf64':spot?'#ffd889':i===6?'#d0af89':fancy?'#68515c':'#504c66'
   // Tail, back paws, belly, bib and little front mittens.
-  at(59,85,Math.sin(time*3)*.17,1,1,()=>{
+  at(59,held?96:85,held?dangle*(.85+.67*Math.sin(time*9)):Math.sin(time*3)*.17,1,1,()=>{
     const d='M0 14 Q61 16 64 -25 Q66 -48 51 -52'
     l(d,ink,38);l(d,f,28)
     l('M64 -28 Q66 -48 51 -52',i===4?bib:s,27)
@@ -62,7 +64,16 @@ export function cat(c,k,time=0,walk=0,pose='normal',portrait=false){
   })
   c.save()
   c.translate(0,sit?10:0);c.scale(big?1.19:i===1?.87:1,sit?.9:1)
-  flip(z=>o(62,102+beat*z*6,24,19,f,ink,5,.1))
+  if(held){
+    // Each leg pivots at its own hip. The kicking feet show little pink toe beans.
+    flip(z=>at(54-14*dangle,93,-.24+z*kick*.52,1,.34+.66*dangle,()=>{
+      const length=big?61:74
+      l('M0 0 V58',ink,39);l('M0 0 V58',f,30)
+      o(0,length-7,20,24,bib,ink,4)
+      o(0,length-13,10,8,'#f59997',ink,2)
+      for(let toe=-1;toe<=1;toe++)o(toe*9,length+1,3.6,4,'#f59997',ink,1.3)
+    }))
+  }else flip(z=>o(62,102+beat*z*6,24,19,f,ink,5,.1))
   const body=p('M-57 5 C-113 72 -91 120 0 119 C91 120 113 72 57 5Z',g(24,125,f,f,s),ink,5)
   c.save();c.clip(body)
   flip(()=>{
@@ -74,6 +85,7 @@ export function cat(c,k,time=0,walk=0,pose='normal',portrait=false){
   c.restore()
   c.restore()
   flip(z=>at((big?47:36),100+beat*z*9+(sit?5:0),-.1,1,1,()=>{
+    if(held){c.translate(big?32:24,-35);c.rotate(-1.06+z*kick*.34)}
     if(pose==='swat'&&z===1){c.translate(49,-69);c.rotate(-1.1)}
     p('M-17 -22 Q-27 19 -11 22 Q18 28 19 12 Q21 -3 13 -19',f,ink,4)
     p('M-19 5 Q-1 -9 18 4 Q25 25 0 24 Q-23 24 -19 5',bib,ink,4)
@@ -133,21 +145,30 @@ export function cat(c,k,time=0,walk=0,pose='normal',portrait=false){
       o(0,0,8,8,fancy?'#ffe159':'#ff92be',ink)
     })
     if(i===7)p('M5 -51 A12 12 0 1 0 15 -34 Q-3 -32 5 -51','#f9dd69',null)
-    const blink=(time+i*.37)%4.53>4.39
+    const blink=!held&&(time+i*.37)%4.53>4.39
     flip(z=>{
       const pale=dark||tux||fancy?'#fff2dc':ink
       l('M58 12 L91 5 M61 21 L94 25 M59 28 L82 39',ink,3.6)
       l('M58 12 L75 8 M61 21 L77 23 M59 28 L70 33',pale,2)
       o(48,18,11,6,orange?'#ff7974':'#fa8491',null,0,-.17)
       at(32,i===1?1:-3,0,big?1.12:1,1,()=>{
-        if(blink||(i===2&&z===1)||pose==='sit'||(i===6&&pose==='swat'))l('M-14 2 Q-2 -14 14 2',pale,5)
+        if(held){
+          if(yelling)l('M13 -9 L-9 4 L14 11',pale,5)
+          else{
+            const lid=p('M-17 2 L17 -9 C20 21 -15 27 -17 2Z',eye,ink,3.5)
+            c.save();c.clip(lid)
+            o(z*Math.sin(time*5)*7,1,8,13,ink);o(-2,4,2.6,2.6,'white')
+            c.restore()
+          }
+          l('M-16 -5 L16 -18',pale,5)
+        }else if(blink||(i===2&&z===1)||pose==='sit'||(i===6&&pose==='swat'))l('M-14 2 Q-2 -14 14 2',pale,5)
         else{
           o(0,0,17,19,eye,ink,3.5)
           o(-1*z,-2,big||i===8?15:12,16,'#201931')
           o(-5*z,-9,5.8,6,'white');o(5*z,4,2.9,3,'#fff8ee')
           if(i===9||fancy)l('M13 -10 Q19 -9 20 -16 M9 -15 L13 -21',ink,3.6)
         }
-        if(i===5)l('M-19 -8 L18 -21','#16152c',10)
+        if(i===5&&!held)l('M-19 -8 L18 -21','#16152c',10)
         else if(big)l('M-1 -28 Q-7 -29 -11 -24','#954324',3.4)
         else if(i===8)l('M-11 -27 Q0 -34 9 -28',s,4)
         if(i===6){o(0,2,23,23,'#bfefff27',ink,4);l('M-9 2 L9 2 M-15 -9 L-10 -14','#fff8ed',2)}
@@ -155,11 +176,15 @@ export function cat(c,k,time=0,walk=0,pose='normal',portrait=false){
     })
     if(i===6)l('M-9 -6 Q0 -13 9 -6',ink,4)
     if(!dark){o(-9,18,14,11,bib);o(9,18,14,11,bib)}
-    if([2,8,1].includes(i)||pose==='swat'){
+    if(yelling){
+      o(0,30,15,12,'#79263f',ink,3)
+      o(0,35,9,5,'#ff9396')
+      p('M-11 23 L-8 30 L-4 21 M11 23 L8 30 L4 21',milk,null)
+    }else if(!held&&([2,8,1].includes(i)||pose==='swat')){
       p('M-12 22 Q0 16 12 22 Q10 42 0 42 Q-12 42 -12 22','#652439',ink,3)
       o(0,33,7,6,'#ff8394')
     }
-    l(i===5?'M-14 27 Q-9 21 0 22 Q9 21 14 27':'M-15 21 Q-10 30 0 20 Q9 30 15 21',dark?milk:ink,3.3)
+    if(!yelling)l(held||i===5?'M-14 29 Q-9 21 0 22 Q9 21 14 29':'M-15 21 Q-10 30 0 20 Q9 30 15 21',dark?milk:ink,3.3)
     p('M-6 14 Q-10 7 0 8 Q10 7 6 14 L0 20Z','#ff8890',ink,2.7)
     if(big&&portrait&&Math.sin(time*2)>.8)o(1,28,4,4,'#ff8b91',ink,1.7)
   })

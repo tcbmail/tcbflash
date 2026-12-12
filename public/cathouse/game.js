@@ -2,6 +2,7 @@ import {cats} from './cats.js'
 import {setupMenu,showCat,hero,mug} from './menu.js'
 import {createRound,step,room,rooms,dist,summary,guide} from './engine.js'
 import {render} from './house.js'
+import {drawCuddle,custodyPortrait} from './cuddles.js'
 import {unlock,play,mute,music} from './sound.js'
 
 const $=id=>document.getElementById(id),modal=$('modal')
@@ -71,7 +72,10 @@ function finish(){
   const isBest=g.score>best
   best=Math.max(g.score,best);save('best',best)
   const personal=Math.max(read(k.name),g.score)
-  save(k.name,personal);mug(k)
+  save(k.name,personal)
+  $('gameOver').hidden=g.lives>0
+  if(!g.lives)custodyPortrait($('mug'),k)
+  else mug(k)
   label('rank',rank);label('total',number(g.score)+' pts')
   label('personal',isBest?'New household record!':k.name+'’s best · '+number(personal))
   const facts=[['Estimated damage','$'+number(g.cost)],['Crimes committed',g.crimes],['Favorite crime',favorite],['Times caught',g.caught],['Highest combo',g.max+'×']]
@@ -111,7 +115,7 @@ function move(e){
   $('nub').style.transform='translate('+joyX*r+'px,'+joyY*r+'px)'
 }
 function down(e){
-  if(mode!=='play')return
+  if(mode!=='play'||g.capture)return
   e.preventDefault()
   const el=e.currentTarget
   if(el.id==='stick'&&stick===null){stick=e.pointerId;move(e)}
@@ -146,18 +150,40 @@ window.addEventListener('keydown',e=>{
   if(mode!=='play')return
   if(e.code==='Escape'||e.code==='KeyP'){e.preventDefault();pause();return}
   if(!['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyE','Space'].includes(e.code))return
-  e.preventDefault();keys.add(e.code)
+  e.preventDefault()
+  if(g.capture||e.repeat)return
+  keys.add(e.code)
   if(!e.repeat&&e.code==='KeyE')power=true
   if(!e.repeat&&e.code==='Space')tap=true
 })
 window.addEventListener('keyup',e=>keys.delete(e.code))
 const held=(a,b)=>Number(keys.has(a)||keys.has(b))
 function draw(){
-  const near=render($('house'),g,touch)
+  const capturing=!!g.capture
+  $('game').classList.toggle('capturing',capturing)
+  $('arrest').hidden=!capturing
+  const paws=$('lives')
+  if(paws.dataset.count!==String(g.lives)){
+    paws.dataset.count=g.lives
+    paws.setAttribute('aria-label',g.lives+(g.lives===1?' life left':' lives left'))
+    Array.from(paws.children).forEach((paw,i)=>paw.classList.toggle('lost',i>=g.lives))
+  }
   const seconds=Math.ceil(g.time),active=Math.ceil(g.active),cd=Math.ceil(g.cool)
   label('timer',Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'))
   $('timer').classList.toggle('urgent',seconds<=10)
   label('score',number(g.score))
+  if(capturing){
+    // Paint the empty backdrop once and refresh it after a phone rotation.
+    const scene=g.capture,board=$('house')
+    if(scene.width!==board.clientWidth||scene.height!==board.clientHeight){
+      scene.width=board.clientWidth;scene.height=board.clientHeight
+      render(board,g,touch)
+    }
+    label('sentence',scene.message)
+    drawCuddle($('cuddle'),g)
+    return
+  }
+  const near=render($('house'),g,touch)
   const here=room(g.p.x,g.p.y)
   if(g.lastRoom!==here||g.mapCount!==g.crimes){
     label('roomName',rooms[here])
@@ -177,8 +203,9 @@ function draw(){
     room(g.p.x,g.p.y)===1?'ABORT THE CHICKEN!':'DAD IS COMING!'
   const notice=danger?dangerText:g.noteTime?g.notice:g.elapsed<4&&!g.crimes?intro:
     g.guilt&&g.sitting?(g.hiding?'Hidden!':'Perfectly innocent.'):''
-  label('notice',notice)
-  $('notice').classList.toggle('danger',!!danger||g.grace>3)
+  label('notice',g.grace?'Cuddle immunity · '+Math.ceil(g.grace)+'s':notice)
+  $('notice').classList.toggle('immune',g.grace>0)
+  $('notice').classList.toggle('danger',!!danger)
   const next=near||guide(g)
   const tip=near?near.action+'  +'+near.value:g.hiding?'Hiding under furniture':
     !next?'House demolished!':next.room!==here?'Next · '+rooms[next.room]:'Find a gold star'
@@ -197,11 +224,15 @@ function loop(now){
   if(dt===0)return
   last=now;power=tap=false
   // Split slow frames to prevent crossing a wall. Losing focus pauses the clock.
-  while(dt>0&&g.time>0){
+  const before=g.capture
+  while(dt>0&&!g.ended){
     const slice=Math.min(dt,1/60)
     step(g,input,slice);dt-=slice;input.power=false
+    // Don't carry a held swipe or joystick across either cut.
+    if(before!==g.capture){resetInput();break}
   }
-  music();draw()
-  if(g.time<=0)finish()
+  if(!g.capture)music()
+  draw()
+  if(g.ended)finish()
 }
 setupMenu(select);menu();requestAnimationFrame(loop)

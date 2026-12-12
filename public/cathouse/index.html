@@ -48,8 +48,13 @@
 </main>
 <section id="game" hidden>
   <canvas id="house" aria-label="Cat House game board"></canvas>
+  <div id="arrest" hidden>
+    <div id="sentence" role="status"></div>
+    <canvas id="cuddle" width="1100" height="970" aria-label="Dad lifts the protesting cat for mandatory cuddles"></canvas>
+  </div>
   <div id="hud">
-    <div id="points"><svg data-icon="paw"></svg><span id="score">0</span></div>
+    <div id="points"><svg data-icon="trophy"></svg><span id="score">0</span></div>
+    <div id="lives" role="img" aria-label="3 lives left"><svg data-icon="paw"></svg><svg data-icon="paw"></svg><svg data-icon="paw"></svg></div>
     <div id="timer">1:30</div>
     <div id="combo" hidden></div>
   </div>
@@ -74,7 +79,7 @@
     <p>Make the biggest mess in <strong>90 seconds</strong>! Find the gold stars and swipe. Chain crimes within 5 seconds for up to <strong>5×</strong> points.</p>
     <div class="row"><svg data-icon="paw"></svg><span><strong>Move & swipe</strong><br>Joystick + paw or arrows / WASD + Space. Hold to keep swiping.</span></div>
     <div class="row"><svg data-icon="bolt"></svg><span><strong>Special move</strong><br>Tap the bolt or press E. Recharges in 18 seconds.</span></div>
-    <div class="row"><b>!</b><span><strong>Dad is coming!</strong><br>Stop moving and swiping to look innocent. Sit by furniture to hide. Getting caught costs 4 seconds. Dodge the vacuum!</span></div>
+    <div class="row"><b>!</b><span><strong>Three paws, three lives</strong><br>Stay still to look innocent or hide by furniture. Dad’s cuddles cost a life. You get 3 safe seconds back at the start. Dodge the vacuum!</span></div>
     <button id="okay" class="go">Got it!</button>
   </section>
   <section id="rest" hidden>
@@ -84,6 +89,7 @@
     <button class="choose">Choose cat</button>
   </section>
   <section id="report" hidden>
+    <div id="gameOver" hidden>GAME OVER: INCARCERATED FOR CUDDLES.</div>
     <h2>Household Damage Report</h2>
     <div id="verdict"><canvas width="240" height="216" id="mug"></canvas><div><div id="rank"></div><div id="total"></div><small id="personal"></small></div></div>
     <dl id="facts"></dl>

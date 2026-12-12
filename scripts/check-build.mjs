@@ -94,7 +94,7 @@ const games = [
     path: 'cathouse',
     images: [],
     files: [
-      'index.html', 'style.css', 'game.js', 'cats.js', 'menu.js', 'engine.js', 'house.js', 'sound.js',
+      'index.html', 'style.css', 'game.js', 'cats.js', 'menu.js', 'engine.js', 'house.js', 'sound.js', 'cuddles.js',
       'paw.svg', 'pattern.svg', 'check.svg', 'dm-sans-latin-wght-normal.woff2', 'dm-sans-LICENSE.txt',
       'lilita.woff2', 'lilita-LICENSE.txt',
     ],

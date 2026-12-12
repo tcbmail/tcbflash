@@ -11,7 +11,9 @@
 | Special | E | Lightning bolt |
 | Pause | Esc or P | Pause button |
 
-Hold to keep swiping. Specials recharge in 18 seconds. The gold arrow points toward an available target or another room. The map marks your room in gold and cleared rooms in gray. Stand still and stop swiping for half a second to look innocent or hide near furniture. Dad investigates noises. Getting caught costs four seconds. The vacuum briefly interrupts movement.
+Hold to keep swiping. Specials recharge in 18 seconds. The gold arrow points toward an available target or another room. The map marks your room in gold and cleared rooms in gray. Stand still and stop swiping for half a second to look innocent or hide near furniture. Dad investigates noises. The vacuum briefly interrupts movement.
+
+Each cat has three paw prints. Every time Dad catches you, you lose a paw and get mandatory cuddles. The clock freezes during the pickup. You keep the score, damage and remaining time when you return to the living room with three seconds of immunity. The third capture ends the round with Dad still holding you. The animation lives in `cuddles.js`.
 
 ## Files and privacy
 

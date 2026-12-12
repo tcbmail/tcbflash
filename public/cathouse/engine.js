@@ -74,12 +74,28 @@ function route(g,a,b){
   return path
 }
 const actor=(x,y)=>({x,y,path:[],wait:0,face:1,moving:false})
+const spawn=()=>({x:320,y:268,face:1,dx:1,dy:0,moving:false})
+const sentences=[
+  'SENTENCED TO CUDDLES!',
+  'APPREHENDED BY THE FOOD DISPENSER!',
+  'UNAUTHORIZED AFFECTION!',
+  'YOUR CRIMINAL CAREER IS ON PAWS.'
+]
+// Draw without replacement. Tippy always gets his own line once in three arrests.
+function captions(k){
+  const deck=[...sentences]
+  const lines=[]
+  for(let i=0;i<3;i++)lines.push(deck.splice(Math.floor(Math.random()*deck.length),1)[0])
+  if(k.id===0)lines[Math.floor(Math.random()*3)]='TIPPY: PLEASE LIFT WITH YOUR LEGS.'
+  return lines
+}
 export function createRound(k,play=()=>{}){
   const items=objects(),blocks=walls.concat(items.filter(it=>it.w))
   const grid=Array.from({length:rows*cols},(_,id)=>{
     const p=centre(id);return !blocked(p.x,p.y,blocks,20)
   })
-  return {k,play,items,blocks,grid,p:{x:320,y:268,face:1,dx:1,dy:0},dad:actor(970,290),bot:actor(510,790),
+  return {k,play,items,blocks,grid,p:spawn(),dad:actor(970,290),bot:actor(510,790),
+    get lives(){return 3-this.caught},capture:null,captions:captions(k),ended:false,
     time:90,elapsed:0,score:0,cost:0,crimes:0,caught:0,combo:0,max:0,chain:0,tally:{},
     active:0,cool:0,swipe:0,still:0,sitting:false,hiding:false,stun:0,grace:0,guilt:0,
     notice:'',noteTime:0,warning:0,investigate:0,force:0,jump:null,effects:[],soundWait:0,repel:0}
@@ -119,9 +135,8 @@ export function guide(g){
   return {x:x+330,y:exit+d*(Math.abs(p.x-x-330)<58?85:-78),room:here+3*d}
 }
 function alertDad(g){
-  if(g.k.id===7&&g.active>0)return
+  if(g.grace>0||g.k.id===7&&g.active>0)return
   g.guilt=3.25
-  if(g.grace>0)return
   g.dad.path=route(g,g.dad,g.p);g.dad.wait=0;g.investigate=4.5
 }
 function smash(g,r=82,all=false,launch=false){
@@ -194,6 +209,35 @@ function patrol(g,a,speed,dt){
   a.moving=true
   if(f>=1||d<.1)a.path.pop()
 }
+function capture(g){
+  const heavy=g.k.id===0
+  const message=g.captions[g.caught++]
+  const lift=heavy?1.35:.74
+  g.capture={message,age:0,lift,duration:lift+(g.lives?1.7:2.45)}
+  g.guilt=g.warning=g.combo=g.chain=g.investigate=g.stun=g.swipe=g.force=g.noteTime=0
+  g.effects.length=0
+  g.dad.path.length=0;g.dad.wait=.7
+  g.play('caught')
+}
+// The cutaway has its own clock. Even a last-second arrest gets the complete
+// scene. Resume the same world, including broken objects and ability timers.
+function cuddle(g,dt){
+  const scene=g.capture,from=scene.age
+  scene.age=Math.min(scene.duration,from+dt)
+  const cue=(at,name)=>{
+    if(from<at&&scene.age>=at)g.play(name,g.k.id)
+  }
+  if(g.k.id===0){cue(.59,'heave');cue(.94,'sproing')}
+  cue(scene.lift,'lift')
+  cue(scene.lift+.37,'protest')
+  cue(scene.lift+1.01,'heart')
+  if(scene.age<scene.duration)return
+  if(!g.lives){g.ended=true;return}
+  g.capture=null
+  g.p=spawn();g.still=0;g.sitting=g.hiding=false
+  g.grace=3
+  g.play('return')
+}
 function hazards(g,dt){
   const {p,dad,bot}=g
   patrol(g,dad,g.investigate>0?146:89,dt)
@@ -208,18 +252,17 @@ function hazards(g,dt){
   if(d<224&&g.guilt>0&&!g.sitting){
     if(!g.warning){g.play('dad');g.warning=1.7}
     if(d<63&&room(p.x,p.y)===room(dad.x,dad.y)){
-      g.caught++;g.time=Math.max(0,g.time-4);g.grace=5;g.guilt=0
-      g.warning=0;g.stun=.65;g.combo=g.chain=0;g.investigate=0
-      dad.path.length=0;dad.wait=.7
-      g.play('caught');say(g,'YOU HAVE BEEN WITNESSED!  −4s',2.4)
-      fx(g,'score',p.x,p.y-55,'−4s','#ff7385',1.4)
+      capture(g)
     }
   }
 }
 export function step(g,input,dt){
-  if(g.time<=0)return
+  if(g.ended)return
+  if(g.capture){cuddle(g,dt);return}
   g.time=Math.max(0,g.time-dt);g.elapsed+=dt
+  if(g.time<=1e-9){g.time=0;g.ended=true;return}
   for(const k of ['active','cool','chain','swipe','grace','stun','guilt','noteTime','warning','investigate','force','soundWait','repel'])g[k]=Math.max(0,g[k]-dt)
+  if(g.grace<1e-9)g.grace=0
   if(!g.chain)g.combo=0
   g.effects=g.effects.filter(f=>(f.age+=dt)<f.life)
   const {p,k}=g,{x,y}=input,len=Math.hypot(x,y)

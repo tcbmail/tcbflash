@@ -46,7 +46,27 @@ export function play(name,n=0){
   switch(name){
     case 'meow':voice(560-n*19,1050-n*37);break
     case 'dad':voice(124,231);break
-    case 'caught':voice(240,130);voice(188,87,.21);break
+    case 'caught':voice(213,122);break
+    case 'heave':voice(102,174);break
+    case 'sproing':tone(290,69,.27,.34,'triangle');tone(73,166,.19,.21,'triangle',.15);break
+    case 'lift':tone(167,591,.32,.17,'triangle');break
+    case 'protest':{
+      // One long, very put-out mrrr-OW, with a wavering downward slide.
+      const f=n===0?354:545-n*13
+      for(let i=1;i<=4;i++){
+        const voice=ac.createOscillator(),amp=ac.createGain(),t=ac.currentTime
+        voice.type='triangle';voice.frequency.value=f*i*.66
+        for(const [at,mul] of [[.08,1.56],[.15,1.39],[.24,1.44],[.35,1.18],[.43,1.22],[.64,.57]])
+          voice.frequency.exponentialRampToValueAtTime(f*i*mul,t+at)
+        amp.gain.value=.0001; amp.gain.linearRampToValueAtTime(.27/i,t+.08)
+        amp.gain.linearRampToValueAtTime(.17/i,t+.43)
+        amp.gain.exponentialRampToValueAtTime(.0001,t+.65)
+        voice.connect(amp).connect(master);voice.start(t);voice.stop(t+.67)
+      }
+      break
+    }
+    case 'heart':tone(600,1200,.11,.13);tone(780,1560,.12,.1,'sine',.12);break
+    case 'return':tone(659,659,.17);tone(988,988,.22,.16,'sine',.1);break
     case 'miss':tone(4000,600,.16,.14,'noise');break
     case 'sneeze':tone(380,870,.25,.22);tone(6500,450,.6,.75,'noise',.13);break
     case 'flop':tone(255,38,.55,.65,'triangle');break

@@ -170,3 +170,44 @@ dd{text-align:right;font-weight:950}dt{font-weight:650}
   dialog .go{font-size:24px}
   .row{font-size:14px;margin-block:9px}
 }
+/* Keep the score, lives and timer visible while the house freezes for a cuddle. */
+#hud{position:absolute;inset:0;z-index:2;pointer-events:none}
+#lives{position:absolute;top:var(--top);left:calc(var(--side) + clamp(126px,20dvh,188px));display:flex;height:clamp(39px,6dvh,55px);align-items:center;gap:.4em;font-size:clamp(17px,3dvh,25px);background:var(--ink);padding:0 .74em;border-radius:32px;color:#ff7b8b;box-shadow:0 3px #110b224d}
+#lives svg{overflow:visible;stroke:var(--paper);stroke-width:2px;transform:rotate(-9deg)}
+#lives .lost{color:#4b445e;stroke:#968cac;animation:poof .43s ease-out}
+@keyframes poof{0%{transform:scale(1);color:#ff7b8b}37%{transform:scale(1.65) rotate(20deg);color:#fff5bf}65%{transform:scale(.4)}100%{transform:scale(1)}}
+#notice.immune{background:#98fff1;color:var(--ink)}
+#game.capturing :is(#notice,#combo,#location,#tip,#keys,#touch){display:none}
+#arrest{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,#2913479e,#191632e8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.5dvh,18px);padding:calc(var(--top) + clamp(56px,9dvh,87px)) var(--side) var(--bottom);pointer-events:none}
+#sentence{flex:none;text-align:center;padding:.32em .64em .42em;transform:rotate(-2deg);max-width:min(100%,19em);line-height:1.02;font-family:Lilita,system-ui,sans-serif;font-weight:400;font-size:clamp(23px,min(7.9vw,5dvh),48px);color:var(--ink);background:var(--gold);border:clamp(3px,.52dvh,6px) solid var(--ink);box-shadow:0 .11em var(--ink),inset 0 .1em #fff49c,inset 0 -.12em #ffac3c;border-radius:.66em;text-wrap:balance;animation:stamp .29s ease-out}
+@keyframes stamp{from{transform:scale(.72) rotate(-9deg);opacity:0}70%{transform:scale(1.015) rotate(-1deg)}}
+#cuddle{object-fit:contain;min-height:0;max-width:100%;width:min(100%,78dvh,765px);height:auto}
+#gameOver{background:var(--ink);color:var(--gold);border-radius:16px;padding:.42em .4em .5em;font:normal clamp(19px,5.8vw,25px)/1.08 Lilita,system-ui,sans-serif;text-wrap:balance;margin-bottom:14px;grid-column:1/-1}
+@media(max-width:810px){
+  #lives{left:var(--side);top:calc(var(--top) + clamp(39px,6dvh,55px) + 7px);height:29px;font-size:15px;padding:0 10px;gap:7px}
+  #combo{left:50%;transform:translateX(-50%) rotate(-3deg);font-size:13px}
+  #notice{top:calc(var(--top) + clamp(39px,6dvh,55px) + 45px);max-width:94%}
+  #location{font-size:13px}
+  #arrest{padding-top:calc(var(--top) + clamp(39px,6dvh,55px) + 56px)}
+}
+@media(max-width:355px) and (orientation:portrait){
+  #location{padding:.4em .45em;font-size:12px}
+  #lives{font-size:13px;gap:5px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #sentence{font-size:clamp(15px,5.6dvh,27px);max-width:100%}
+  #arrest{padding-top:calc(var(--top) + 45px);padding-bottom:6px;gap:3px}
+  #lives{top:var(--top);left:calc(var(--side) + 114px);font-size:14px;height:34px;gap:5px}
+  #combo{left:var(--side);transform:rotate(-3deg)}
+  #notice{top:calc(var(--top) + 44px);max-width:49%}
+  #gameOver{font-size:19px;margin-bottom:7px}
+}
+@media(max-height:660px) and (orientation:portrait){
+  #gameOver{font-size:17px;margin-bottom:8px}
+  #gameOver:not([hidden])~#defense{display:none}
+}
+@media(max-height:370px) and (orientation:landscape){
+  #gameOver:not([hidden])~#defense{display:none}
+  #report h2{font-size:21px}
+  #gameOver{font-size:16px}
+}
