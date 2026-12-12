@@ -91,6 +91,15 @@ for (const [name, expectedHash] of Object.entries(integrity.images)) {
 }
 const games = [
   {
+    path: 'cathouse',
+    images: [],
+    files: [
+      'index.html', 'style.css', 'game.js', 'cats.js', 'menu.js', 'engine.js', 'house.js', 'sound.js',
+      'paw.svg', 'pattern.svg', 'check.svg', 'dm-sans-latin-wght-normal.woff2', 'dm-sans-LICENSE.txt',
+      'lilita.woff2', 'lilita-LICENSE.txt',
+    ],
+  },
+  {
     path: 'diner',
     images: ['base', 'burger', 'cart', 'cheese', 'cook', 'ketchup', 'kitchen', 'mayo', 'mustard', 'patty', 'scrub', 'tomato', 'top'],
     files: ['index.html', 'diner.css', 'game.js', 'scene.js', 'sound.js'],
@@ -149,6 +158,7 @@ for (const game of games) {
     }
   }
 }
+await import('./check-cathouse.mjs');
 const social = await sharp(path.join(root, 'social-card.jpg')).metadata();
 assert.equal(social.width, 1200); assert.equal(social.height, 630);
 assert(pageHtml.get('/press/').includes('id="press-bio"'), 'Selectable short bio missing');

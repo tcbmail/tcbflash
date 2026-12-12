@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#47cec6">
+<title>Cat House: Maximum Catastrophe</title>
+<meta name="description" content="Ten cats. One house. Absolutely no accountability. Pick a cat and make a mess in 90 seconds!">
+<base href="/cathouse/">
+<link rel="icon" href="paw.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<symbol id="paw" viewBox="0 0 64 64"><ellipse cx="10" cy="25" rx="7" ry="10" transform="rotate(-22 10 25)"/><ellipse cx="23" cy="13" rx="7" ry="10"/><ellipse cx="41" cy="13" rx="7" ry="10"/><ellipse cx="54" cy="25" rx="7" ry="10" transform="rotate(22 54 25)"/><path d="M15 40 Q32 12 49 40 C64 60 43 61 37 58 Q32 56 27 58 C18 62 1 57 15 40"/></symbol>
+<symbol id="bolt" viewBox="0 0 32 32"><path d="M17 1H28L19 13H28L7 32L12 19H4Z" stroke-linejoin="round" stroke="currentColor" stroke-width="2"/></symbol>
+<symbol id="trophy" viewBox="0 0 32 32"><path d="M9 6H2Q2 16 12 16 M23 6H30Q30 16 20 16" fill="none" stroke="currentColor" stroke-width="3"/><path d="M7 2H25Q25 17 18 19L19 25H23L25 30H7L9 25H13L14 19Q7 17 7 2"/><path d="M16 5L18 9L21 9L18 12L19 15L16 13L13 15L14 12L11 9L14 9Z" fill="#bd671e"/></symbol>
+<symbol id="sound" viewBox="0 0 32 32"><path d="M2 10H9L17 3V29L9 22H2Z"/><path d="M21 10Q27 16 21 22 M25 5Q36 16 25 27" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="3"/></symbol>
+<symbol id="silent" viewBox="0 0 32 32"><path d="M2 10H9L17 3V29L9 22H2Z"/><path d="M21 12L29 20 M29 12L21 20" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+<symbol id="play" viewBox="0 0 32 32"><path d="M6 4Q6 1 10 3L29 14Q32 16 29 18L10 29Q6 31 6 28Z"/></symbol>
+<symbol id="pauseIcon" viewBox="0 0 32 32"><rect x="5" y="4" width="8" height="24" rx="3"/><rect x="19" y="4" width="8" height="24" rx="3"/></symbol>
+<symbol id="share" viewBox="0 0 32 32"><circle cx="23" cy="6" r="5"/><circle cx="23" cy="26" r="5"/><circle cx="7" cy="16" r="5"/><path d="M23 6L7 16L23 26" fill="none" stroke="currentColor" stroke-width="4"/></symbol>
+</defs></svg>
+<main id="menu">
+  <div id="record"><svg data-icon="trophy"></svg> Best <span id="best">0</span></div>
+  <section id="mast">
+    <h1 aria-label="Cat House: Maximum Catastrophe"><canvas id="logo" width="1300" height="392"></canvas></h1>
+    <p>Ten cats. One house. Absolutely no accountability.</p>
+  </section>
+  <section id="pick">
+    <aside>
+      <div id="spot">
+        <canvas id="hero" width="720" height="690"></canvas>
+        <div id="name"></div>
+      </div>
+      <div id="bio" aria-live="polite">
+        <h2><svg data-icon="bolt"></svg><span id="power"></span></h2>
+        <div id="desc"></div>
+      </div>
+    </aside>
+    <div class="team">
+      <h2 class="heading">Choose your cat</h2>
+      <div id="roster"></div>
+      <button class="go" id="start"><svg data-icon="play"></svg>Start chaos!</button>
+    </div>
+  </section>
+</main>
+<section id="game" hidden>
+  <canvas id="house" aria-label="Cat House game board"></canvas>
+  <div id="hud">
+    <div id="points"><svg data-icon="paw"></svg><span id="score">0</span></div>
+    <div id="timer">1:30</div>
+    <div id="combo" hidden></div>
+  </div>
+  <div id="notice"></div>
+  <div id="location"><span id="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="roomName"></span></div>
+  <div id="tip"></div>
+  <div id="keys"><span><b>WASD</b> Move</span><span><b>Space</b> Swipe</span><span><b>E</b> <span id="keyPower"></span></span><span>Stay still to look innocent</span></div>
+  <div id="touch">
+    <div id="stick"><div id="nub"></div></div>
+    <button id="action" aria-label="Swipe"><svg data-icon="paw"></svg></button>
+    <button id="special" aria-label="Special power"><svg data-icon="bolt"></svg><span id="cool"></span></button>
+  </div>
+</section>
+<div id="tools">
+  <button id="help" aria-label="How to play">?</button>
+  <button id="pause" aria-label="Pause" hidden><svg data-icon="pauseIcon"></svg></button>
+  <button id="mute" aria-label="Mute sound"><svg data-icon="sound"></svg></button>
+</div>
+<dialog id="modal">
+  <section id="guide">
+    <h2>How to play</h2>
+    <p>Make the biggest mess in <strong>90 seconds</strong>! Find the gold stars and swipe. Chain crimes within 5 seconds for up to <strong>5×</strong> points.</p>
+    <div class="row"><svg data-icon="paw"></svg><span><strong>Move & swipe</strong><br>Joystick + paw or arrows / WASD + Space. Hold to keep swiping.</span></div>
+    <div class="row"><svg data-icon="bolt"></svg><span><strong>Special move</strong><br>Tap the bolt or press E. Recharges in 18 seconds.</span></div>
+    <div class="row"><b>!</b><span><strong>Dad is coming!</strong><br>Stop moving and swiping to look innocent. Sit by furniture to hide. Getting caught costs 4 seconds. Dodge the vacuum!</span></div>
+    <button id="okay" class="go">Got it!</button>
+  </section>
+  <section id="rest" hidden>
+    <h2>Pawsed</h2><p id="quip"></p>
+    <button class="go" id="resume">Resume</button>
+    <button id="restart">Restart round</button>
+    <button class="choose">Choose cat</button>
+  </section>
+  <section id="report" hidden>
+    <h2>Household Damage Report</h2>
+    <div id="verdict"><canvas width="240" height="216" id="mug"></canvas><div><div id="rank"></div><div id="total"></div><small id="personal"></small></div></div>
+    <dl id="facts"></dl>
+    <p id="defense"></p>
+    <button class="go" id="replay">Play again!</button>
+    <div class="pair"><button class="choose">Choose cat</button><button id="shareScore"><svg data-icon="share"></svg>Share</button></div>
+    <input id="manual" aria-label="Share text" hidden readonly>
+  </section>
+</dialog>
+<script type="module" src="game.js"></script>
+</body>
+</html>

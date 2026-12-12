@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340"><g opacity=".085" fill="#11677c">
+<g id="print" transform="rotate(-30 50 65)"><ellipse cx="31" cy="54" rx="5" ry="8"/><ellipse cx="43" cy="45" rx="6" ry="9"/><ellipse cx="57" cy="45" rx="6" ry="9"/><ellipse cx="69" cy="54" rx="5" ry="8"/><path d="M36 66 Q50 43 64 66 Q76 85 51 79 Q24 86 36 66"/></g>
+<use href="#print" transform="translate(257 115) rotate(48) scale(.84)"/><use href="#print" transform="translate(133 218) scale(.62)"/>
+<g stroke="#11677c" id="fish" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" transform="translate(206 55) rotate(28)"><path d="M0 0Q23 -26 29 0Q23 26 0 0 M65 0L79 -11V11Z M28 0H69M39 -9V9 M51 -7V7"/><circle cx="16" r="3" fill="#fff" stroke="none"/></g>
+<use href="#fish" transform="translate(-129 212) rotate(-9 206 55) scale(.85)"/>
+<path d="M150 114l4 12 12 4-12 4-4 12-4-12-12-4 12-4z M305 272l4 12 12 4-12 4-4 12-4-12-12-4 12-4z"/><circle cx="115" cy="33" r="6"/><circle cx="39" cy="164" r="7"/><circle cx="220" cy="305" r="5"/><circle cx="309" cy="124" r="4"/></g></svg>
