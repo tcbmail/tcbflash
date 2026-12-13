@@ -11,9 +11,11 @@
 | Special | E | Lightning bolt |
 | Pause | Esc or P | Pause button |
 
-Hold to keep swiping. Specials recharge in 18 seconds. The gold arrow points toward an available target or another room. The map marks your room in gold and cleared rooms in gray. Stand still and stop swiping for half a second to look innocent or hide near furniture. Dad investigates noises. The vacuum briefly interrupts movement.
+Hold to keep swiping. Specials recharge in 18 seconds. The gold arrow points toward an available target or another room. The map marks your room in gold and cleared rooms in gray. Standing still near cover lets you hide for two seconds. Dad pursues you through doorways even if you have done nothing wrong. He speeds up as time passes and after every capture. A crash gives him a short burst of speed. The vacuum briefly interrupts movement.
 
-Each cat has three paw prints. Every time Dad catches you, you lose a paw and get mandatory cuddles. The clock freezes during the pickup. You keep the score, damage and remaining time when you return to the living room with three seconds of immunity. The third capture ends the round with Dad still holding you. The animation lives in `cuddles.js`.
+Every game starts with three paw prints. On contact, play freezes in the room where Dad catches you. He bends, lifts your cat and holds it against his chest for two seconds. Tippy takes two tries. Then you lose one paw. You keep your score, damage and remaining time. You return to the living room with three seconds of immunity and Dad returns to the kitchen.
+
+The third capture ends the round with Dad still holding you. Running out of time also ends a round. The Household Damage Report waits for you to select Play again or choose a cat. The pickup uses the player's position and elevation in `engine.js` to animate Dad's arms in `cuddles.js`.
 
 ## Files and privacy
 

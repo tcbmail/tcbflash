@@ -2,6 +2,7 @@
 // Objects are separate so the player can walk behind them and damage persists.
 import {pen,ink,milk,cat,cats} from './cats.js'
 import {W,H,origin,targets,guide} from './engine.js'
+import {drawDad,catScale,protest} from './cuddles.js'
 const wood='#ac6149',honey='#ec9c61',white='#fffdf0',blue='#80deeb',red='#fa5661',gold='#ffcf36'
 const shade='rgba(56,28,62,.19)'
 const schemes=[
@@ -382,38 +383,6 @@ function star(c,x,y,r,fill){
   const {at,path}=pen(c)
   at(x,y,0,r/15,r/15,()=>path('M0 -16 L5 -6 L16 -5 L8 3 L10 14 L0 9 L-10 14 L-8 3 L-16 -5 L-5 -6Z',fill,ink,2.6))
 }
-function dad(c,g){
-  const {x,y,face,moving}=g.dad,t=g.elapsed,alert=g.investigate>0
-  const {oval:o,box:b,path:p,line:l,at}=pen(c)
-  const skin='#f6b380',hair='#774139',pjs='#4077ac',foot=moving?Math.sin(t*13)*6:0
-  o(x+2,y+2,31,10,shade)
-  at(x,y-Math.abs(foot*.55),0,face,1,()=>{
-    for(let d of [-1,1])at(d*12,foot*d,0,1,1,()=>{
-      b(-9,-38,18,37,6,'#345681')
-      b(-10,-9,25,14,7,'#985f58')
-    })
-    b(-26,-84,52,59,13,pjs)
-    l('M0 -64V-29 M-25 -32H24',milk,2)
-    for(let d of [-1,1])at(d*26,-67,d*.2+foot*.055,1,1,()=>{
-      o(0,26,9,11,skin,ink);b(-9,-8,18,31,8,pjs);l('M-6 16 H6',milk,2)
-    })
-    for(let j=-1;j<=1;j++)o(6,j*9-45,2,2,milk)
-    at(3,-94,Math.sin(t*5)*.055,1,1,()=>{
-      o(-26,4,9,11,skin,ink);b(-28,-29,58,60,21,skin)
-      p('M-27 1 Q-47 -28 -29 -36 Q-31 -50 -16 -41 Q-5 -54 5 -43 Q25 -51 30 -35 Q45 -25 30 -14 Q14 -12 3 -23 Q-6 -12 -17 -15 L-20 2Z',hair,ink,3.5)
-      l('M-22 -30 Q-8 -23 4 -34','#ab6550',4)
-      for(let j of [-1,1]){
-        o(5+j*14,-1,12,11,white,ink);o(7+j*14,0,4,6,ink)
-        if(alert)at(6+j*14,-14,-j*.33,1,1,()=>l('M-8 0H8',ink,4))
-      }
-      l('M2 -2 H8')
-      if(alert)o(6,21,5,6,'#90334a',ink,2)
-      p('M6 10 Q16 4 27 15 Q16 20 6 15 Q-4 20 -14 15 Q-4 4 6 10Z',hair,ink,2)
-      o(6,8,7,5,'#ee9169',ink,2)
-    })
-    if(alert){o(4,-161,16,17,red,ink);l('M4 -170V-159',white,5);o(4,-152,2.8,2.8,white)}
-  })
-}
 function vacuum(c,g){
   const {x,y,face}=g.bot,t=g.elapsed
   const {at,oval:o,box:b,line:l}=pen(c)
@@ -431,7 +400,18 @@ function vacuum(c,g){
   })
 }
 function player(c,g){
-  const {p,k,elapsed:t}=g,{at,oval:o,path,line}=pen(c)
+  const {p,k,elapsed:t,capture:s}=g,{at,oval:o,path,line}=pen(c)
+  const scale=catScale(k)
+  if(s){
+    const pose=protest(s)?'protest':s.reach>.8?'held':'normal'
+    const dangle=Math.min(1,p.z/25)
+    const tilt=.035*s.sway+.024*s.shake
+    if(p.z<15)o(p.x,p.y+5,30,11,'rgba(56,28,62,'+(.19*(1-dangle))+')')
+    at(p.x,p.y-p.z-122*scale,tilt,-p.face*scale,scale,()=>{
+      cat(c,k,t+s.age,0,pose,false,dangle)
+    })
+    return
+  }
   const lift=g.jump?Math.sin(g.active/.58*Math.PI)*114:g.stun?5*Math.abs(Math.sin(t*17)):0
   const flop=k.id===0?Math.sin(g.active/.55*Math.PI):0
   o(p.x,p.y+5,30,11,shade)
@@ -445,7 +425,6 @@ function player(c,g){
   c.save()
   if(g.hiding||g.active&&k.id===7)c.globalAlpha=.53
   at(p.x,p.y-lift,(g.stun?Math.sin(t*30)*.17:0),p.face===1?-1:1,1,()=>{
-    const scale=k.id===0?.316:.303
     at(0,-scale*122+flop*17,p.moving?Math.sin(t*16)*.06:0,scale*(1+flop*.47),scale*(1-flop*.46),()=>{
       cat(c,k,t,p.moving?1:0,g.swipe?'swat':g.sitting?'sit':'normal')
     })
@@ -497,12 +476,23 @@ export function render(canvas,g,touch){
   if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height}
   const {p,elapsed:t}=g
   const tall=vh>vw*1.14
-  const zoom=tall?Math.min(vw/448,vh/680):Math.min(vw/839,vh/(touch?451:596),2.1)
+  const normal=tall?Math.min(vw/448,vh/680):Math.min(vw/839,vh/(touch?451:596),2.1)
+  const s=g.capture
+  // Zoom the same room continuously from the point of contact. Leave room
+  // for the HUD and caption even on a short landscape screen.
+  const focus=s?Math.min(1,s.age/.57):0
+  const f=focus*focus*(3-2*focus)
+  const close=Math.min((vh-Math.min(160,vh*.32))/208,vw/194)
+  const zoom=normal+(close-normal)*f
   const w=vw/zoom,h=vh/zoom
   const marginX=touch&&!tall?91:28,marginY=touch&&tall?Math.max(93,182/zoom-62):touch?115:72
   const shake=g.force*17
-  const left=clamp(p.x-w/2,-marginX,3*W-w+marginX)+Math.sin(t*85)*shake
-  const top=clamp(p.y-h*(touch?(tall?.39:.51):.505),-marginY,2*H-h+(touch?(tall?Math.max(200,185/zoom):104):65))+Math.cos(t*87)*shake
+  let left=clamp(p.x-w/2,-marginX,3*W-w+marginX)+Math.sin(t*85)*shake
+  let top=clamp(p.y-h*(touch?(tall?.39:.51):.505),-marginY,2*H-h+(touch?(tall?Math.max(200,185/zoom):104):65))+Math.cos(t*87)*shake
+  if(s){
+    left+=f*(g.dad.x+(1-s.rise)*s.side*14-w/2-left)
+    top+=f*(g.dad.y-87-h*.49-top)
+  }
   c.setTransform(dpr*zoom,0,0,dpr*zoom,-left*dpr*zoom,-top*dpr*zoom)
   c.fillStyle='#383458';c.fillRect(left-5,top-5,w+10,h+10)
   for(let i=0;i<6;i++){
@@ -521,9 +511,15 @@ export function render(canvas,g,touch){
     c.globalAlpha=1
   }}))
   layers.push({y:g.bot.y,draw:()=>vacuum(c,g)})
-  if(!g.capture)layers.push({y:g.dad.y,draw:()=>dad(c,g)},{y:g.jump?2000:p.y,draw:()=>player(c,g)})
+  if(!g.capture)layers.push({y:g.dad.y,draw:()=>drawDad(c,g)},{y:g.jump?2000:p.y,draw:()=>player(c,g)})
   layers.sort((a,b)=>a.y-b.y).forEach(layer=>layer.draw())
-  if(g.capture)return
+  if(s){
+    // Frozen furnishings stay behind the actors throughout the catch.
+    c.fillStyle='rgba(37,29,55,'+(.43*f)+')'
+    c.fillRect(left-5,top-5,w+10,h+10)
+    drawDad(c,g,player)
+    return
+  }
   const near=targets(g)[0],{oval:o,at,path}=pen(c)
   for(const it of visible){
     if(it.broken)continue
@@ -554,4 +550,15 @@ export function render(canvas,g,touch){
     o(p.x,p.y-29,44,55,null,'#b085f9',3)
   }
   return near
+}
+
+export function custodyPortrait(canvas,g){
+  const c=canvas.getContext('2d')
+  c.clearRect(0,0,canvas.width,canvas.height)
+  c.save()
+  c.translate(canvas.width/2,6)
+  c.scale(1.65,1.65)
+  c.translate(-g.dad.x,455*.39-g.dad.y)
+  drawDad(c,g,player)
+  c.restore()
 }

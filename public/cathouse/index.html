@@ -50,7 +50,6 @@
   <canvas id="house" aria-label="Cat House game board"></canvas>
   <div id="arrest" hidden>
     <div id="sentence" role="status"></div>
-    <canvas id="cuddle" width="1100" height="970" aria-label="Dad lifts the protesting cat for mandatory cuddles"></canvas>
   </div>
   <div id="hud">
     <div id="points"><svg data-icon="trophy"></svg><span id="score">0</span></div>
@@ -61,7 +60,7 @@
   <div id="notice"></div>
   <div id="location"><span id="mini" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><span id="roomName"></span></div>
   <div id="tip"></div>
-  <div id="keys"><span><b>WASD</b> Move</span><span><b>Space</b> Swipe</span><span><b>E</b> <span id="keyPower"></span></span><span>Stay still to look innocent</span></div>
+  <div id="keys"><span><b>WASD</b> Move</span><span><b>Space</b> Swipe</span><span><b>E</b> <span id="keyPower"></span></span><span>Hide briefly by furniture</span></div>
   <div id="touch">
     <div id="stick"><div id="nub"></div></div>
     <button id="action" aria-label="Swipe"><svg data-icon="paw"></svg></button>
@@ -79,7 +78,7 @@
     <p>Make the biggest mess in <strong>90 seconds</strong>! Find the gold stars and swipe. Chain crimes within 5 seconds for up to <strong>5×</strong> points.</p>
     <div class="row"><svg data-icon="paw"></svg><span><strong>Move & swipe</strong><br>Joystick + paw or arrows / WASD + Space. Hold to keep swiping.</span></div>
     <div class="row"><svg data-icon="bolt"></svg><span><strong>Special move</strong><br>Tap the bolt or press E. Recharges in 18 seconds.</span></div>
-    <div class="row"><b>!</b><span><strong>Three paws, three lives</strong><br>Stay still to look innocent or hide by furniture. Dad’s cuddles cost a life. You get 3 safe seconds back at the start. Dodge the vacuum!</span></div>
+    <div class="row"><b>!</b><span><strong>Three paws, three lives</strong><br>Dad gets faster! Hide briefly by furniture. Each cuddle costs a paw. You get 3 safe seconds after respawning. Lose all 3 paws and it’s game over.</span></div>
     <button id="okay" class="go">Got it!</button>
   </section>
   <section id="rest" hidden>
@@ -90,7 +89,7 @@
   </section>
   <section id="report" hidden>
     <div id="gameOver" hidden>GAME OVER: INCARCERATED FOR CUDDLES.</div>
-    <h2>Household Damage Report</h2>
+    <h2 id="reportTitle" tabindex="-1">Household Damage Report</h2>
     <div id="verdict"><canvas width="240" height="216" id="mug"></canvas><div><div id="rank"></div><div id="total"></div><small id="personal"></small></div></div>
     <dl id="facts"></dl>
     <p id="defense"></p>

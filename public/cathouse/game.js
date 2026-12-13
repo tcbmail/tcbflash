@@ -1,8 +1,7 @@
 import {cats} from './cats.js'
 import {setupMenu,showCat,hero,mug} from './menu.js'
-import {createRound,step,room,rooms,dist,summary,guide} from './engine.js'
-import {render} from './house.js'
-import {drawCuddle,custodyPortrait} from './cuddles.js'
+import {createRound,step,room,rooms,dist,summary,guide,protectedCat} from './engine.js'
+import {render,custodyPortrait} from './house.js'
 import {unlock,play,mute,music} from './sound.js'
 
 const $=id=>document.getElementById(id),modal=$('modal')
@@ -74,7 +73,7 @@ function finish(){
   const personal=Math.max(read(k.name),g.score)
   save(k.name,personal)
   $('gameOver').hidden=g.lives>0
-  if(!g.lives)custodyPortrait($('mug'),k)
+  if(!g.lives)custodyPortrait($('mug'),g)
   else mug(k)
   label('rank',rank);label('total',number(g.score)+' pts')
   label('personal',isBest?'New household record!':k.name+'’s best · '+number(personal))
@@ -88,6 +87,8 @@ function finish(){
   $('manual').hidden=true
   $('shareScore').lastChild.nodeValue='Share'
   view('report')
+  // A held action key must never activate the dialog's first button.
+  $('reportTitle').focus({preventScroll:true})
 }
 $('shareScore').onclick=async()=>{
   const url='https://tcbflash.com/cathouse'
@@ -101,7 +102,7 @@ $('help').onclick=()=>view('guide')
 $('okay').onclick=()=>modal.close()
 $('pause').onclick=pause;$('resume').onclick=resume
 document.querySelectorAll('.choose').forEach(el=>el.onclick=menu)
-modal.oncancel=e=>{e.preventDefault();if(mode==='pause')resume();else if(mode==='menu')modal.close();else menu()}
+modal.oncancel=e=>{e.preventDefault();if(mode==='pause')resume();else if(mode==='menu')modal.close()}
 window.addEventListener('blur',pause)
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
 
@@ -138,7 +139,11 @@ document.addEventListener('pointerdown',e=>{
 })
 $('game').oncontextmenu=e=>e.preventDefault()
 window.addEventListener('keydown',e=>{
-  if(modal.open)return
+  if(modal.open){
+    if(mode==='report'&&(e.code==='Space'||e.key==='Enter')&&
+      (e.repeat||document.activeElement.tagName!=='BUTTON'))e.preventDefault()
+    return
+  }
   if(mode==='menu'){
     if(e.code.startsWith('Arrow')){
       e.preventDefault()
@@ -172,18 +177,12 @@ function draw(){
   label('timer',Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0'))
   $('timer').classList.toggle('urgent',seconds<=10)
   label('score',number(g.score))
+  const near=render($('house'),g,touch)
   if(capturing){
-    // Paint the empty backdrop once and refresh it after a phone rotation.
-    const scene=g.capture,board=$('house')
-    if(scene.width!==board.clientWidth||scene.height!==board.clientHeight){
-      scene.width=board.clientWidth;scene.height=board.clientHeight
-      render(board,g,touch)
-    }
-    label('sentence',scene.message)
-    drawCuddle($('cuddle'),g)
+    label('sentence',g.capture.message)
+    $('arrest').dataset.phase=g.capture.phase
     return
   }
-  const near=render($('house'),g,touch)
   const here=room(g.p.x,g.p.y)
   if(g.lastRoom!==here||g.mapCount!==g.crimes){
     label('roomName',rooms[here])
@@ -197,12 +196,12 @@ function draw(){
   label('keyPower',k.skill+(active?' · '+active+'s!':cd?' · '+cd+'s':''))
   label('cool',active||cd||'')
   $('special').className=active?'on':cd?'wait':''
-  const danger=g.guilt>0&&!g.grace&&!g.sitting&&dist(g.p,g.dad)<224
+  const danger=!protectedCat(g)&&dist(g.p,g.dad)<224
   const intro=touch?'Move with the stick. Tap the paw!':'Move with WASD. Swipe with Space!'
-  const dangerText=dist(g.p,g.dad)<115?'ACT NATURAL! Stop moving!':
+  const dangerText=dist(g.p,g.dad)<115?'RUN FOR IT!':
     room(g.p.x,g.p.y)===1?'ABORT THE CHICKEN!':'DAD IS COMING!'
   const notice=danger?dangerText:g.noteTime?g.notice:g.elapsed<4&&!g.crimes?intro:
-    g.guilt&&g.sitting?(g.hiding?'Hidden!':'Perfectly innocent.'):''
+    g.hiding?'Hidden… for now.':''
   label('notice',g.grace?'Cuddle immunity · '+Math.ceil(g.grace)+'s':notice)
   $('notice').classList.toggle('immune',g.grace>0)
   $('notice').classList.toggle('danger',!!danger)
@@ -225,6 +224,7 @@ function loop(now){
   last=now;power=tap=false
   // Split slow frames to prevent crossing a wall. Losing focus pauses the clock.
   const before=g.capture
+  if(before)dt=Math.min(dt,.1) // Don't skip the lift on a stalled frame.
   while(dt>0&&!g.ended){
     const slice=Math.min(dt,1/60)
     step(g,input,slice);dt-=slice;input.power=false

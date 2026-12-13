@@ -74,7 +74,13 @@ function route(g,a,b){
   return path
 }
 const actor=(x,y)=>({x,y,path:[],wait:0,face:1,moving:false})
-const spawn=()=>({x:320,y:268,face:1,dx:1,dy:0,moving:false})
+const spawn=()=>({x:320,y:268,z:0,face:1,dx:1,dy:0,moving:false})
+const dadSpawn=()=>({...actor(970,290),face:-1,replan:0})
+const ease=(v,a,b)=>{
+  const n=Math.min(1,Math.max(0,(v-a)/(b-a)))
+  return n*n*(3-2*n)
+}
+const mix=(a,b,f)=>a+(b-a)*f
 const sentences=[
   'SENTENCED TO CUDDLES!',
   'APPREHENDED BY THE FOOD DISPENSER!',
@@ -94,10 +100,10 @@ export function createRound(k,play=()=>{}){
   const grid=Array.from({length:rows*cols},(_,id)=>{
     const p=centre(id);return !blocked(p.x,p.y,blocks,20)
   })
-  return {k,play,items,blocks,grid,p:spawn(),dad:actor(970,290),bot:actor(510,790),
+  return {k,play,items,blocks,grid,p:spawn(),dad:dadSpawn(),bot:actor(510,790),
     get lives(){return 3-this.caught},capture:null,captions:captions(k),ended:false,
     time:90,elapsed:0,score:0,cost:0,crimes:0,caught:0,combo:0,max:0,chain:0,tally:{},
-    active:0,cool:0,swipe:0,still:0,sitting:false,hiding:false,stun:0,grace:0,guilt:0,
+    active:0,cool:0,swipe:0,still:0,sitting:false,hiding:false,stun:0,grace:0,
     notice:'',noteTime:0,warning:0,investigate:0,force:0,jump:null,effects:[],soundWait:0,repel:0}
 }
 const quips=['Furniture has left the chat.','No remorse detected.','The defendant pleads adorable.',
@@ -136,8 +142,9 @@ export function guide(g){
 }
 function alertDad(g){
   if(g.grace>0||g.k.id===7&&g.active>0)return
-  g.guilt=3.25
-  g.dad.path=route(g,g.dad,g.p);g.dad.wait=0;g.investigate=4.5
+  // A crash gives Dad a burst of speed. He also follows a quiet cat.
+  g.investigate=2.4
+  g.dad.replan=0
 }
 function smash(g,r=82,all=false,launch=false){
   const victims=targets(g,r)
@@ -192,68 +199,128 @@ function power(g){
       if(best>125)break
     }
   }
-  if(k.id===7)g.guilt=0
 }
-function patrol(g,a,speed,dt){
-  a.moving=false
-  if(a.wait>0){a.wait-=dt;return}
-  if(!a.path.length){
-    const free=()=>({x:50+Math.random()*(W*3-100),y:95+Math.random()*(H*2-160)})
-    a.path=route(g,a,free())
-    a.wait=a===g.dad?1.45:.22
-    return
-  }
-  const goal=a.path.at(-1),d=dist(goal,a),f=Math.min(1,speed*dt/(d||1))
+function advance(a,goal,speed,dt){
+  const d=dist(goal,a),f=Math.min(1,speed*dt/(d||1))
   if(Math.abs(goal.x-a.x)>2)a.face=Math.sign(goal.x-a.x)
   a.x+=(goal.x-a.x)*f;a.y+=(goal.y-a.y)*f
-  a.moving=true
-  if(f>=1||d<.1)a.path.pop()
+  a.moving=d>.1
+  return f>=1||d<.1
+}
+function patrol(g,bot,dt){
+  if(bot.wait>0){bot.wait-=dt;return}
+  if(!bot.path.length){
+    bot.path=route(g,bot,{x:50+Math.random()*(W*3-100),y:95+Math.random()*(H*2-160)})
+    bot.wait=.22
+    return
+  }
+  if(advance(bot,bot.path.at(-1),117,dt))bot.path.pop()
+}
+
+// Chase the current player, re-routing through doors when line of travel is
+// blocked. Never use screen distance alone to grab someone across a wall.
+function clear(g,a,b,r){
+  const count=Math.ceil(dist(a,b)/7)
+  for(let i=1;i<=count;i++){
+    if(blocked(mix(a.x,b.x,i/count),mix(a.y,b.y,i/count),g.blocks,r))return false
+  }
+  return true
+}
+export function pursuitSpeed(g){
+  return Math.min(264,119+g.elapsed*1.55+g.caught*24+Math.min(19,g.crimes)+
+    (g.investigate>0?24:0))
+}
+export function protectedCat(g){
+  return g.grace>0||g.hiding||g.jump!==null||(g.active>0&&g.k.id===7)
+}
+function pursue(g,dt){
+  const {p,dad}=g
+  dad.moving=false
+  if(protectedCat(g)){dad.replan=0;return}
+  const speed=pursuitSpeed(g)
+  dad.replan-=dt
+  if(dad.replan<=0){
+    dad.path=clear(g,dad,p,17)?[]:route(g,dad,p)
+    dad.replan=.23-g.caught*.04
+  }
+  if(dad.path.length){
+    if(advance(dad,dad.path.at(-1),speed,dt))dad.path.pop()
+  }else if(clear(g,dad,p,15)){
+    advance(dad,p,speed,dt)
+  }else dad.replan=0
+  const distance=dist(p,dad)
+  if(distance<224&&!g.warning){g.play('dad');g.warning=2.3}
+  if(distance<=42&&clear(g,dad,p,7))capture(g)
 }
 function capture(g){
-  const heavy=g.k.id===0
-  const message=g.captions[g.caught++]
-  const lift=heavy?1.35:.74
-  g.capture={message,age:0,lift,duration:lift+(g.lives?1.7:2.45)}
-  g.guilt=g.warning=g.combo=g.chain=g.investigate=g.stun=g.swipe=g.force=g.noteTime=0
+  const {p,dad}=g
+  const lift=g.k.id===0?1.52:.8
+  g.capture={
+    message:g.captions[g.caught],age:0,lift,hold:lift+.72,
+    catX:p.x,catY:p.y,dadX:dad.x,dadY:dad.y,side:p.x>=dad.x?1:-1
+  }
+  g.warning=g.combo=g.chain=g.investigate=g.stun=g.swipe=g.force=g.noteTime=0
   g.effects.length=0
-  g.dad.path.length=0;g.dad.wait=.7
+  dad.path.length=0
+  p.moving=dad.moving=g.sitting=g.hiding=false
+  positionPickup(g)
   g.play('caught')
 }
-// The cutaway has its own clock. Even a last-second arrest gets the complete
-// scene. Resume the same world, including broken objects and ability timers.
+
+// Keep the player on the actual floor until both hands arrive. Once gripped,
+// the player's world position and elevation share the arms' moving anchor.
+function positionPickup(g){
+  const {capture:s,p,dad}=g,t=s.age,heavy=g.k.id===0
+  const approach=ease(t,0,.38)
+  const reach=ease(t,.25,.76)
+  const lift=ease(t,s.lift,s.hold)
+  const attempt=heavy?ease(t,.77,1.07)-ease(t,1.07,1.34):0
+  const exert=heavy&&t>.75&&t<s.hold
+  const shake=exert?Math.sin(t*62)*1.3:0
+  const held=Math.max(0,t-s.hold)
+  const sway=Math.sin(held*5)*3.7
+  const bounce=Math.sin(held*15)*Math.exp(-held*5)*5
+  dad.x=mix(s.dadX,s.catX-s.side*29,approach)
+  dad.y=mix(s.dadY,s.catY-2,approach)
+  const grip={
+    x:mix(s.catX,dad.x,lift)+sway+shake,
+    y:mix(s.catY,dad.y,lift),
+    z:lift*(heavy?62:67)+attempt*16+bounce+shake+Math.abs(sway)*.6
+  }
+  Object.assign(s,{reach,rise:lift,attempt,exert,shake,sway,bounce,grip,
+    phase:t>=s.hold?'hold':t>=s.lift?'lift':'reach'})
+  Object.assign(p,grip)
+}
 function cuddle(g,dt){
   const scene=g.capture,from=scene.age
-  scene.age=Math.min(scene.duration,from+dt)
+  scene.age=Math.min(scene.hold+2,from+dt)
+  positionPickup(g)
   const cue=(at,name)=>{
     if(from<at&&scene.age>=at)g.play(name,g.k.id)
   }
-  if(g.k.id===0){cue(.59,'heave');cue(.94,'sproing')}
+  if(g.k.id===0){cue(.78,'heave');cue(1.19,'sproing')}
   cue(scene.lift,'lift')
-  cue(scene.lift+.37,'protest')
-  cue(scene.lift+1.01,'heart')
-  if(scene.age<scene.duration)return
+  cue(scene.hold,'protest')
+  cue(scene.hold+.69,'heart')
+  cue(scene.hold+1.18,'protest')
+  if(scene.age<scene.hold+2)return
+  g.caught++
   if(!g.lives){g.ended=true;return}
   g.capture=null
-  g.p=spawn();g.still=0;g.sitting=g.hiding=false
+  Object.assign(g.p,spawn())
+  g.dad=dadSpawn()
+  g.still=0;g.sitting=g.hiding=false
   g.grace=3
   g.play('return')
 }
 function hazards(g,dt){
-  const {p,dad,bot}=g
-  patrol(g,dad,g.investigate>0?146:89,dt)
-  patrol(g,bot,117,dt)
-  if(g.jump||g.grace>0)return
-  if(dist(p,bot)<44&&!g.hiding&&g.repel<=0){
+  pursue(g,dt)
+  if(g.capture)return
+  const {bot,p}=g
+  patrol(g,bot,dt)
+  if(!g.jump&&!g.grace&&dist(p,bot)<44&&!g.hiding&&g.repel<=0){
     g.repel=3.8;g.stun=.56;g.force=.22;bot.path.length=0
     g.play('beep');say(g,'Unauthorized vacuum ride!',1.5)
-  }
-  if(g.active>0&&g.k.id===7)return
-  const d=dist(p,dad)
-  if(d<224&&g.guilt>0&&!g.sitting){
-    if(!g.warning){g.play('dad');g.warning=1.7}
-    if(d<63&&room(p.x,p.y)===room(dad.x,dad.y)){
-      capture(g)
-    }
   }
 }
 export function step(g,input,dt){
@@ -261,7 +328,7 @@ export function step(g,input,dt){
   if(g.capture){cuddle(g,dt);return}
   g.time=Math.max(0,g.time-dt);g.elapsed+=dt
   if(g.time<=1e-9){g.time=0;g.ended=true;return}
-  for(const k of ['active','cool','chain','swipe','grace','stun','guilt','noteTime','warning','investigate','force','soundWait','repel'])g[k]=Math.max(0,g[k]-dt)
+  for(const k of ['active','cool','chain','swipe','grace','stun','noteTime','warning','investigate','force','soundWait','repel'])g[k]=Math.max(0,g[k]-dt)
   if(g.grace<1e-9)g.grace=0
   if(!g.chain)g.combo=0
   g.effects=g.effects.filter(f=>(f.age+=dt)<f.life)
@@ -285,7 +352,7 @@ export function step(g,input,dt){
     else if(input.swipe)smash(g,k.id===5&&g.active?161:82,k.id===5&&g.active)
   }
   g.still=p.moving||g.swipe||g.jump||g.stun?0:g.still+dt
-  g.sitting=g.still>.45
+  g.sitting=g.still>.45&&g.still<2.45
   g.hiding=g.sitting&&g.items.some(b=>b.traits.includes('H')&&gap(p.x,p.y,b)<52)
   hazards(g,dt)
 }
