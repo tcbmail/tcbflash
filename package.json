@@ -15,12 +15,14 @@
     "check:build": "node scripts/check-build.mjs && node cookbook/check.mjs && node mombook/check.mjs",
     "build:review": "npm run build",
     "preview:review": "vite preview",
-    "preview:local": "powershell -NoProfile -File scripts/preview-local.ps1"
+    "preview:local": "powershell -NoProfile -File scripts/preview-local.ps1",
+    "check:interactions": "node scripts/check-interactions.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",
     "@fontsource-variable/newsreader": "^5.3.0",
     "html-validate": "^11.9.0",
+    "playwright": "1.62.1",
     "sharp": "^0.35.5",
     "vite": "^7.3.6"
   }

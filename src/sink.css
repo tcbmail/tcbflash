@@ -1,0 +1,43 @@
+.sink {
+  width:min(100%,680px);
+  margin:clamp(30px,3vw,54px) auto;
+  color:var(--ink);
+}
+.sink svg {display:block;width:100%;height:auto}
+.sink text {font:italic 540 25px var(--serif)}
+.sink figcaption {text-align:center;color:#635548}
+.sink .sink-drop {transform-origin:288px 210px}
+.sink .sink-pool,.sink .sink-ripple {transform-origin:288px 302px}
+@media (max-width:520px) {
+  .sink text {font-size:30px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .sink.shown .sink-line {stroke-dasharray:1;animation:sink-ink 1.3s cubic-bezier(.3,.05,.35,1) both}
+  .sink.shown .sink-pipe {animation-delay:.35s}
+  .sink.shown .sink-finish {animation:sink-wash .7s .85s both}
+  .sink.shown .sink-notes {animation:sink-wash .45s 1.32s both}
+  .sink.shown .sink-drop {animation:sink-fall 1.14s 1.5s 3 both}
+  .sink.shown .sink-pool {animation:sink-spread 3.42s 1.5s both}
+  .sink.shown .sink-ripple {animation:sink-wave 1.14s 1.5s 3 both}
+}
+@keyframes sink-ink {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes sink-wash {from{opacity:0}to{opacity:1}}
+@keyframes sink-fall {
+  0%,100% {transform:scale(.56)}
+  43% {transform:scale(.8,1.04);animation-timing-function:cubic-bezier(.48,.01,.8,.48)}
+  67% {transform:translateY(73px) scale(.93,.96);opacity:1}
+  70% {transform:translateY(87px) scale(1.5,.24);opacity:0}
+  71% {transform:scale(.05);opacity:0}
+  75% {opacity:1}
+}
+@keyframes sink-spread {
+  0%,22% {transform:scale(0)}
+  29%,55% {transform:scale(.47)}
+  62%,88% {transform:scale(.75)}
+  100% {transform:scale(1)}
+}
+@keyframes sink-wave {
+  0%,66% {opacity:0;transform:scale(.08)}
+  69% {opacity:1}
+  100% {transform:scale(1.56);opacity:0}
+}

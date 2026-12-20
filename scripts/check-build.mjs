@@ -3,17 +3,66 @@ import { readFile, readdir, stat } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
 import sharp from 'sharp';
+import { chapters } from './cinema.mjs';
 import { pages, blocksFor, plainBlock, legacyDestinations, escapeHtml, headingAliases } from './editorial-pages.mjs';
 
 const root = path.resolve('dist');
 const hash = bytes => createHash('sha256').update(bytes).digest('hex');
 const integrity = JSON.parse(await readFile('content/editorial-integrity.json', 'utf8'));
+const cinema = JSON.parse(await readFile('content/cinema-assets.json', 'utf8'));
+const cinemaFiles = new Set();
+const responsiveWidths = new Map();
 const normalize = text => text.replace(/\s+/g, ' ').trim();
 const decode = text => text.replace(/<[^>]*>/g, '').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"');
 const pageHtml = new Map();
 const titles = new Set();
 let checkedBlocks = 0;
 let checkedPaths = 0;
+let checkedCandidates = 0;
+
+// Keep new derivatives separate from the supplied, byte-locked photographs.
+const socialFile = 'social-card.jpg';
+const cinemaNames = Object.keys(cinema).filter(name => name !== socialFile).sort();
+assert(Object.hasOwn(cinema, socialFile) && cinemaNames.length, 'Incomplete cinema manifest');
+assert.deepEqual((await readdir(path.join(root, 'assets/cinema'))).sort(), cinemaNames, 'Missing or unexpected cinema asset');
+for (const [name, asset] of Object.entries(cinema)) {
+  const isSocial = name === socialFile;
+  assert(isSocial || /^[a-z0-9][a-z0-9_.-]*\.(webp|avif)$/i.test(name), 'Invalid cinema filename: ' + name);
+  assert(isSocial ? asset.kind === 'social' : ['illustration', 'photograph', 'portrait'].includes(asset.kind), 'Unexpected asset kind: ' + name);
+  const relative = isSocial ? name : 'assets/cinema/' + name;
+  const bytes = await readFile(path.join(root, relative));
+  assert.equal(hash(bytes), asset.sha256, 'Cinema asset changed: ' + relative);
+  const meta = await sharp(bytes).metadata();
+  const mime = isSocial ? 'image/jpeg' : 'image/' + path.extname(name).slice(1).toLowerCase();
+  assert.equal(meta.mediaType, mime, 'Incorrect format: ' + relative);
+  assert.deepEqual([meta.width, meta.height], [asset.width, asset.height], 'Incorrect dimensions: ' + relative);
+  assert(!meta.exif && !meta.xmp && !meta.iptc, 'Private image metadata: ' + relative);
+  cinemaFiles.add(relative);
+  if (!isSocial) responsiveWidths.set('/' + relative, meta.width);
+}
+
+// Vite emits paths relative to each HTML document, including nested pages.
+function checkSourceSets(html, pagePath) {
+  for (const match of html.matchAll(/\b(?:image)?srcset\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
+    const descriptors = new Set();
+    let unit;
+    const list = match[1] ?? match[2] ?? match[3];
+    for (const candidate of list.split(',')) {
+      const [src, descriptor = '1x', ...extra] = candidate.trim().split(/\s+/);
+      const label = pagePath + ' -> ' + candidate.trim();
+      assert(src && !extra.length && /^(?:[1-9]\d*w|(?:\d*\.)?\d+x)$/.test(descriptor), 'Invalid srcset: ' + label);
+      const url = new URL(src, 'https://tcbflash.com' + pagePath);
+      assert(url.origin === 'https://tcbflash.com' && !url.username && !url.password && responsiveWidths.has(url.pathname), 'Unknown srcset asset: ' + label);
+      unit ??= descriptor.at(-1);
+      assert.equal(descriptor.at(-1), unit, 'Mixed srcset units: ' + label);
+      const value = Number(descriptor.slice(0, -1));
+      assert(value > 0 && !descriptors.has(value), 'Invalid or repeated srcset size: ' + label);
+      if (descriptor.endsWith('w')) assert.equal(value, responsiveWidths.get(url.pathname), 'Incorrect srcset width: ' + label);
+      descriptors.add(value);
+      checkedCandidates++;
+    }
+  }
+}
 
 for (const page of pages) {
   const markdownBytes = page.file ? await readFile(path.join('content', page.file)) : null;
@@ -81,6 +130,18 @@ for (const [oldHash, target] of Object.entries(legacyDestinations)) {
   assert(html, 'Legacy destination missing: ' + oldHash);
   if (url.hash) assert(html.includes('id="' + url.hash.slice(1) + '"'), 'Legacy anchor missing: ' + oldHash);
 }
+// The reel requests its full-resolution frames on demand. Check those assets
+// and chapter destinations in addition to the ordinary static links above.
+assert.equal(chapters.length, 9);
+assert.equal(new Set(chapters.map(chapter => chapter[0])).size, chapters.length);
+for (const [id, , , , href] of chapters) {
+  for (const width of [720, 1600]) for (const format of ['avif', 'webp']) {
+    assert.equal(cinema[id + '-' + width + '.' + format]?.kind, 'illustration', 'Missing chapter art: ' + id);
+  }
+  const target = new URL(href, 'https://tcbflash.com');
+  assert.equal(target.origin, 'https://tcbflash.com');
+  assert(pageHtml.get(target.pathname)?.includes('id="' + target.hash.slice(1) + '"'), 'Missing chapter anchor: ' + href);
+}
 const images = (await readdir(path.join(root, 'assets/photos'))).sort();
 assert.deepEqual(images, Object.keys(integrity.images).sort(), 'Unexpected layout media in deployable tree');
 for (const [name, expectedHash] of Object.entries(integrity.images)) {
@@ -88,7 +149,10 @@ for (const [name, expectedHash] of Object.entries(integrity.images)) {
   assert.equal(hash(await readFile(file)), expectedHash, 'Supplied image changed: ' + name);
   const metadata = await sharp(file).metadata();
   assert(!metadata.exif && !metadata.xmp && !metadata.iptc, 'Private image metadata');
+  responsiveWidths.set('/assets/photos/' + name, metadata.width);
 }
+for (const [pagePath, html] of pageHtml) checkSourceSets(html, pagePath);
+assert(checkedCandidates > 0, 'No responsive image sources in editorial pages');
 const games = [
   {
     path: 'cathouse',
@@ -126,8 +190,9 @@ for (const file of allFiles) {
   const relative = file.replaceAll('\\', '/');
   const game = relative.split('/')[0];
   if (Object.hasOwn(gameFiles, game)) gameFiles[game].push(relative);
-  if (/\.(jpe?g|webp)$/i.test(relative)) {
-    assert(relative === 'social-card.jpg' || relative.startsWith('assets/photos/') || gameImages.has(relative) || cookbookImages.has(relative) || lindaImages.has(relative), 'Unexpected image in build: ' + relative);
+  assert(!/(^|\/)(\.private|review|originals?|\.git)(\/|$)|\.(heic|tiff?|psd|raw|dng)$|(?:cinema-assets|editorial-integrity)\.json$/i.test(relative), 'Private/source asset in build: ' + relative);
+  if (/\.(jpe?g|webp|avif)$/i.test(relative)) {
+    assert(cinemaFiles.has(relative) || relative.startsWith('assets/photos/') || gameImages.has(relative) || cookbookImages.has(relative) || lindaImages.has(relative), 'Unexpected image in build: ' + relative);
   }
   if (gameImages.has(relative)) {
     const metadata = await sharp(absolute).metadata();
@@ -163,4 +228,4 @@ const social = await sharp(path.join(root, 'social-card.jpg')).metadata();
 assert.equal(social.width, 1200); assert.equal(social.height, 630);
 assert(pageHtml.get('/press/').includes('id="press-bio"'), 'Selectable short bio missing');
 assert(!(await readdir(path.join(root, 'press'))).some(file => file !== 'index.html'), 'Standalone press asset in build');
-console.log(JSON.stringify({ result: 'PASS', pages: pages.length, verbatimCopyBlocks: checkedBlocks, ordinaryLinkAndAssetPaths: checkedPaths, legacyBookmarks: Object.keys(legacyDestinations).length, unchangedSuppliedImages: images.length, dinerFiles: gameFiles.diner.length, toiletFiles: gameFiles.toilet.length, unapprovedEditorialDrafts: true }));
+console.log(JSON.stringify({ result: 'PASS', pages: pages.length, verbatimCopyBlocks: checkedBlocks, ordinaryLinkAndAssetPaths: checkedPaths, legacyBookmarks: Object.keys(legacyDestinations).length, unchangedSuppliedImages: images.length, cinemaFiles: cinemaFiles.size, responsiveCandidates: checkedCandidates, dinerFiles: gameFiles.diner.length, toiletFiles: gameFiles.toilet.length, unapprovedEditorialDrafts: true }));
