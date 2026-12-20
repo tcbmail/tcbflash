@@ -20,7 +20,25 @@ A friend needed an online store for his computer business. I took the job and ta
 
 Property work grew into a construction business. Through Silver Hammer Construction I worked on building, remodeling and running rental properties on the Gulf Coast. After Hurricane Katrina we helped rebuild The Waverly, a 128-unit apartment property in Bay St. Louis, Mississippi. There were a lot of people involved in putting that place back together. The decisions I was particularly interested in were the ones you get to make differently once you’ve had to maintain what somebody else built.
 
-Take the cabinet under a kitchen sink. You can buy a handsome one, install it perfectly, and still lose the bottom of it to a slow leak nobody spots until they reach in for something. Once you’ve dealt with that in a rental, you look at the cabinet, the counter and the plumbing as one decision. At The Waverly I wanted durable floors, cabinets that would hold up, and plumbing details that gave the next fellow doing maintenance a fighting chance. He didn’t necessarily need to know who’d made the choice. Ideally he’d never have a reason to think about it.
+## THE CABINET UNDER THE SINK
+
+If you've spent much time maintaining apartments, you've probably noticed how many perfectly good kitchen cabinets have rotten bottoms.
+
+The culprit is usually a remarkably inexpensive piece of plumbing.
+
+A conventional sink drain uses slip-joint washers and threaded nuts. They work perfectly well until somebody bumps the plumbing while putting something under the sink. A slight misalignment can produce a slow drip. The maintenance guy comes along and tightens everything up. The next time it leaks, somebody tightens it a little more. Eventually, the cabinet is ruined over a fitting that costs next to nothing.
+
+That drove me nuts.
+
+At The Waverly, I used a glued-together P-trap with flexible rubber couplings called Ferncos at either end. Think of a short piece of radiator hose with a hose clamp on each end. One connected the assembly to the sink, the other to the drain coming out of the wall.
+
+You could practically kick the damn thing without making it leak.
+
+If you needed to snake the drain, you loosened the clamps and removed the whole assembly. But you had to intend to take it apart.
+
+Multiply that little decision by 128 apartments and years of maintenance, and suddenly it's a fairly worthwhile thing to spend an afternoon thinking about.
+
+I doubt anybody who lived there ever gave their P-trap a second thought. That was precisely the idea.
 
 I’ve been back to see The Waverly. It still looked good. The way I think about that project now is to take all those apartments and consider how many nights families have spent in them. People came home, cooked something, put their kids to bed and got up for work the next morning. None of those families needed to know which contractor chose the cabinets. They needed homes. After that storm somebody had to make those apartments fit to live in again, and I’m proud I got to be one of the people who did it.
 

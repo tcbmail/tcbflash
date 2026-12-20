@@ -16,7 +16,8 @@
     "build:review": "npm run build",
     "preview:review": "vite preview",
     "preview:local": "powershell -NoProfile -File scripts/preview-local.ps1",
-    "check:interactions": "node scripts/check-interactions.mjs"
+    "check:interactions": "node scripts/check-interactions.mjs",
+    "check:sink": "node scripts/check-sink.mjs"
   },
   "devDependencies": {
     "@fontsource-variable/dm-sans": "^5.3.0",

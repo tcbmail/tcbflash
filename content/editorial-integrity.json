@@ -3,7 +3,7 @@
   "sourcePacket": "TCBFlash-Editorial-Handoff-v2.zip",
   "copy": {
     "01-home.md": "28cc9e1b6a3c4d2b031f729d127b99ff6c223eb3185073ad3f57575caf1eb4ea",
-    "02-story.md": "79bd420be12489a07fb9737aa794e3aa3316600aa7bf547d7002fcfb9378e2f1",
+    "02-story.md": "83a286efa9c37a2f0cec90091e50f39a0de7fad0a45940faa721ebf28c628989",
     "03-carmen.md": "a2027df585ac61254709933aaebb58f060789a0f9aa01118634505162c56d04a",
     "04-vision.md": "9a9cc9f0788f3bf36cc33305bfebcb561887013d27b65f1f23adc1a0cf2c90ae",
     "05-hour.md": "90fed527b933bb36ca450ad7e9c4966f7e5583c351965c8dbebda35e7114ac67",
@@ -17,5 +17,11 @@
     "river.webp": "19e9705a4605902601a3d0426a16e747bd1b50f699bb721b02e59142f03b6c71",
     "salvage.webp": "d3cf4ccef64d7ec364fcb7b9e923044efb897840bd9699c485bc3c204b022861",
     "waverly.webp": "6a40cd731358126e7151c556528e523250c0553bdf28261d83fbe405b6e4c6c5"
+  },
+  "waverlyRevision": {
+    "scope": "Ben approved replacing the under-sink paragraph with THE CABINET UNDER THE SINK in the local preview only.",
+    "previousStorySha256": "79bd420be12489a07fb9737aa794e3aa3316600aa7bf547d7002fcfb9378e2f1",
+    "replacedParagraph": "Take the cabinet under a kitchen sink. You can buy a handsome one, install it perfectly, and still lose the bottom of it to a slow leak nobody spots until they reach in for something. Once you’ve dealt with that in a rental, you look at the cabinet, the counter and the plumbing as one decision. At The Waverly I wanted durable floors, cabinets that would hold up, and plumbing details that gave the next fellow doing maintenance a fighting chance. He didn’t necessarily need to know who’d made the choice. Ideally he’d never have a reason to think about it.",
+    "approvedPassageSha256": "980ba3320a2f754c3f0872728370faaaf38aea839d5c50fb876c903f55c238b5"
   }
 }

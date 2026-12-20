@@ -1,4 +1,4 @@
-import { sink } from './sink.mjs';
+import { sink, fitting } from './sink.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pages, copyPages, blocksFor, renderBlock, escapeHtml, slug, headingAliases } from './editorial-pages.mjs';
@@ -88,16 +88,22 @@ function storyBody(blocks) {
     <section class="spread growing" id="ames"><div><p class="eyebrow">Ames, Iowa</p>${b(1,'initial')}</div>${network()}</section>
     <section class="spread travel" id="london">${plate('london','A red double-decker bus on a London street at dusk','London, 1998 &nbsp; / &nbsp; Editorial recreation')}<div>${b(2)}${b(3)}</div></section>
     <section>${scene(4,'citrix','Fort Lauderdale &nbsp; / &nbsp; Citrix','Illustrated turn-of-the-century computer lab')}${copy(5,6,7,8)}</section>
-    <section>${scene(9,'coast','Bay St. Louis, Mississippi','Illustration of tools and timber framing in the sun')}<div class="column">${b(10)}${b(11)}${sink()}</div>
-      <div class="spread waverly">${plate('waverly','The Waverly name set in tile','The Waverly, Bay St. Louis, Mississippi · 2009.')}<div>${b(12)}</div></div>
+    <section>${scene(9,'coast','Bay St. Louis, Mississippi','Illustration of tools and timber framing in the sun')}<div class="column">${b(10)}</div>
+      <div class="cabinet-story">
+        <div class="cabinet-title">${b(11)}${fitting()}</div>
+        <div class="cabinet-reading">${b(12)}${b(13)}${b(14)}${b(15,'cabinet-aside')}${b(16)}</div>
+      </div>
+      ${sink(b(17,'sink-quote'),b(18))}
+      <div class="column cabinet-return">${b(19)}${b(20)}</div>
+      <div class="spread waverly">${plate('waverly','The Waverly name set in tile','The Waverly, Bay St. Louis, Mississippi · 2009.')}<div>${b(21)}</div></div>
     </section>
-    <section>${scene(13,'yard','Ten Motors &amp; Junkyarder','Illustration of sunlit trucks in a salvage yard')}
-      <div class="spread salvage"><div>${b(14)}<div id="parts-desk">${b(15)}</div></div>
+    <section>${scene(22,'yard','Ten Motors &amp; Junkyarder','Illustration of sunlit trucks in a salvage yard')}
+      <div class="spread salvage"><div>${b(23)}<div id="parts-desk">${b(24)}</div></div>
       <div class="stack">${plate('salvage','Ben beside weathered salvage equipment','In the salvage yard · 2019.')}${plate('package','A wrapped part on a scale','Ready to ship · 2016.')}</div></div>
       ${alternator()}
     </section>
-    <section>${scene(16,'office','Missouri &nbsp; / &nbsp; FlashForce','Illustrated office in a small workshop')}
-      <div class="spread return">${plate('computer','Ben at a computer in 2008','At the keyboard · 2008.')}<div>${b(17)}${b(18)}${b(19)}
+    <section>${scene(25,'office','Missouri &nbsp; / &nbsp; FlashForce','Illustrated office in a small workshop')}
+      <div class="spread return">${plate('computer','Ben at a computer in 2008','At the keyboard · 2008.')}<div>${b(26)}${b(27)}${b(28)}
       <a class="text-link" href="/carmen/">The eleven o’clock test ${arrow}</a></div></div>
     </section>
     <section class="chronology" data-retained-copy="${chronologyFile}">${chronology.map((block, i) => renderBlock(block, i).replace('data-copy-block=', 'data-retained-block=')).join('')}</section>

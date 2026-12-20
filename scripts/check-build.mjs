@@ -90,6 +90,24 @@ for (const page of pages) {
   }
 }
 
+// Ben approved one replacement in the Story. Keep the original byte check on
+// everything around it, in addition to checking the complete revised source.
+{
+  const revision = integrity.waverlyRevision;
+  const story = await readFile('content/02-story.md', 'utf8');
+  const passage = blocksFor(story).slice(11, 21).join('\n\n');
+  assert.equal(hash(passage), revision.approvedPassageSha256, 'Waverly passage changed');
+  assert.equal(hash(story.replace(passage, revision.replacedParagraph)), revision.previousStorySha256,
+    'Story changed outside the approved Waverly passage');
+  const html = pageHtml.get('/story/');
+  const panel = html.indexOf('id="under-the-sink"');
+  assert(panel > html.indexOf('data-copy-block="16"') && panel < html.indexOf('data-copy-block="17"'));
+  const cabinets = [...html.matchAll(/class="sink-cabinet"/g)];
+  assert.equal(cabinets.length, 2);
+  assert(cabinets.every(({index}) => index > html.indexOf('data-copy-block="18"') &&
+    index < html.indexOf('data-copy-block="19"')), 'Comparison is out of narrative order');
+}
+
 for (const [file, expectedHash] of Object.entries(integrity.retainedCopy)) {
   const bytes = await readFile(path.join('content', file));
   assert.equal(hash(bytes), expectedHash, 'Retained chronology changed');
