@@ -1,6 +1,7 @@
 import { initAlternator } from './alternator.js';
 import { initFilm } from './motion.js';
 import { initSink } from './sink.js';
+import { initDusk } from './dusk.js';
 import { legacyDestinations } from '../scripts/editorial-pages.mjs';
 
 // Compatibility for old one-page bookmarks. All current navigation is ordinary HTML.
@@ -53,3 +54,4 @@ if(dialog?.showModal){
 initAlternator();
 initFilm();
 initSink();
+initDusk();

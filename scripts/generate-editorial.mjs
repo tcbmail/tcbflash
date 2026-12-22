@@ -1,4 +1,5 @@
 import { sink, fitting } from './sink.mjs';
+import { dusk } from './dusk.mjs';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import path from 'node:path';
 import { pages, copyPages, blocksFor, renderBlock, escapeHtml, slug, headingAliases } from './editorial-pages.mjs';
@@ -95,7 +96,7 @@ function storyBody(blocks) {
       </div>
       ${sink(b(17,'sink-quote'),b(18))}
       <div class="column cabinet-return">${b(19)}${b(20)}</div>
-      <div class="spread waverly">${plate('waverly','The Waverly name set in tile','The Waverly, Bay St. Louis, Mississippi · 2009.')}<div>${b(21)}</div></div>
+      ${dusk(b(21))}
     </section>
     <section>${scene(22,'yard','Ten Motors &amp; Junkyarder','Illustration of sunlit trucks in a salvage yard')}
       <div class="spread salvage"><div>${b(23)}<div id="parts-desk">${b(24)}</div></div>

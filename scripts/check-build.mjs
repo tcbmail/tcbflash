@@ -106,6 +106,21 @@ for (const page of pages) {
   assert.equal(cabinets.length, 2);
   assert(cabinets.every(({index}) => index > html.indexOf('data-copy-block="18"') &&
     index < html.indexOf('data-copy-block="19"')), 'Comparison is out of narrative order');
+  const dusk = html.indexOf('id="seventeen-years-later"');
+  assert(dusk > html.indexOf('data-copy-block="20"') && dusk < html.indexOf('data-copy-block="21"'));
+  assert.equal(html.match(/\bdata-window\b/g)?.length, 128, 'One window per apartment');
+  assert(html.includes((128 * 365 * 17).toLocaleString('en-US') + ' possible apartment-nights'));
+  const archive = html.match(/class="dusk-archive" src="([^"]+)"/);
+  assert(archive && new URL(archive[1], 'https://tcbflash.com/story/').href ===
+    'https://tcbflash.com/assets/photos/waverly.webp', 'Use the original 2009 photograph');
+  assert(!html.includes('cloudinary.com'), 'The reference photographs must stay private');
+  assert.equal(html.match(/href="https:\/\/www\.waverlyms\.com\/apartments\/ms\/bay-saint-louis\/gallery"/g)?.length, 1);
+  for (const size of [320, 640]) for (const format of ['avif', 'webp']) {
+    assert.equal(cinema['monument-' + size + '.' + format]?.kind, 'illustration');
+  }
+  for (const size of [720, 1200, 1838]) for (const format of ['avif', 'webp']) {
+    assert.equal(cinema['courtyard-' + size + '.' + format]?.kind, 'illustration');
+  }
 }
 
 for (const [file, expectedHash] of Object.entries(integrity.retainedCopy)) {
@@ -123,6 +138,8 @@ for (const page of pages) {
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     const value = match[1];
     if (value.startsWith('mailto:')) { assert.equal(value, 'mailto:info@tcbflash.com'); continue; }
+    if (page.key === 'story' && match[0].startsWith('href=') &&
+        value === 'https://www.waverlyms.com/apartments/ms/bay-saint-louis/gallery') continue;
     if (value.startsWith('https://')) { assert(['https://flashforce.ai/', 'https://tcbflash.com' + page.path].includes(value), 'Unexpected external destination'); continue; }
     const url = new URL(value, 'https://tcbflash.com' + page.path);
     let target = path.join(root, url.pathname);

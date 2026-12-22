@@ -502,5 +502,65 @@
     "height": 630,
     "kind": "social",
     "sha256": "0ad46b3de6b9ea79065a7805aaf67d3114d6814042dc7fa5745d71f441b1732a"
+  },
+  "courtyard-720.avif": {
+    "width": 720,
+    "height": 335,
+    "kind": "illustration",
+    "sha256": "ccf0eb3c845469162306b022dabb9fc8120ba06ef7e60632d32c84b83a3ea0b5"
+  },
+  "courtyard-720.webp": {
+    "width": 720,
+    "height": 335,
+    "kind": "illustration",
+    "sha256": "e430cf2b80de366a327984add5da49dffdb46f88ba41d79a49c16a02c7915725"
+  },
+  "courtyard-1200.avif": {
+    "width": 1200,
+    "height": 559,
+    "kind": "illustration",
+    "sha256": "3bd836a6318a6282d69c11f319ccd003a0f2c131098b8bc6e5ba4f4a8d5ebf9b"
+  },
+  "courtyard-1200.webp": {
+    "width": 1200,
+    "height": 559,
+    "kind": "illustration",
+    "sha256": "af27cfc4cf1d1f998c361ca042c012dc5ad15b76e370866acf924393dadcb054"
+  },
+  "courtyard-1838.avif": {
+    "width": 1838,
+    "height": 856,
+    "kind": "illustration",
+    "sha256": "72542b5eedfd0280cf9cb18be2b1021e8116168fc80c95d4f7c1bd0c7b771e04"
+  },
+  "courtyard-1838.webp": {
+    "width": 1838,
+    "height": 856,
+    "kind": "illustration",
+    "sha256": "39657b8fefdaaf2289a7f6a24bbcf36887c3a62af7cfdb8f763b86d0dfbc2df8"
+  },
+  "monument-320.avif": {
+    "width": 320,
+    "height": 320,
+    "kind": "illustration",
+    "sha256": "3a6b4b9ca87a03a2b793384b7f010cbdb355b3d4e622c4ca19a0acc8f83016df"
+  },
+  "monument-320.webp": {
+    "width": 320,
+    "height": 320,
+    "kind": "illustration",
+    "sha256": "81642f0399257c66e2afb496c6b79921acfb2b8075ca73c13529714b03ca99ae"
+  },
+  "monument-640.avif": {
+    "width": 640,
+    "height": 640,
+    "kind": "illustration",
+    "sha256": "e8c4dce3c3c037af490bb720ec057bedf777a3a75c172d52150d0c4663c570e4"
+  },
+  "monument-640.webp": {
+    "width": 640,
+    "height": 640,
+    "kind": "illustration",
+    "sha256": "1c742d54dab9236064d99467c58bd20adab1706f0d83987e893a4262f5ad174c"
   }
 }

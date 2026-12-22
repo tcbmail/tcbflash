@@ -147,7 +147,6 @@
 .travel {background:#e7e1d6;grid-template-columns:.94fr 1.06fr}
 .travel img {aspect-ratio:5/6;object-fit:cover;object-position:38%}
 .print figcaption,.crt figcaption {font-size:11px}
-.waverly {background:#ded9cb}
 .stack {position:relative;padding:0 0 8% 20%}
 .stack .print:first-child figcaption {margin-left:25%;text-align:right}
 .stack .print:first-child {transform:rotate(2deg)}
